@@ -64,7 +64,7 @@ export default function Results() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={`Search ${PLACEMENTS.length} link placements...`}
-            className="w-full rounded-full border border-slate-200 bg-slate-50 pl-10 pr-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-slate-950"
+            className="w-full rounded-full liquid-glass pl-10 pr-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/15"
           />
         </div>
 
@@ -72,7 +72,7 @@ export default function Results() {
           {filteredPlacements.map((domain) => (
             <div
               key={domain}
-              className="bg-white border border-slate-200/80 px-3 py-3 rounded-xl flex items-center justify-center text-center text-xs font-semibold text-slate-700 hover:border-slate-950 hover:text-slate-950 transition-colors"
+              className="liquid-glass rounded-full px-3.5 py-2.5 flex items-center justify-center text-center text-xs font-semibold text-slate-700 hover:text-slate-950 hover:scale-[1.02] transition-all duration-200"
             >
               {domain}
             </div>

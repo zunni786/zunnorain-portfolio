@@ -1,7 +1,7 @@
 import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
-import { Award, Calendar, ArrowRight } from 'lucide-react';
-import { BRAND, TOOLS, CERTIFICATIONS } from '@/src/constants';
+import { Award, Calendar, ArrowRight, Mail } from 'lucide-react';
+import { BRAND, TOOLS, CERTIFICATIONS, PRACTICAL_COURSES } from '@/src/constants';
 import Button from '@/src/components/Button';
 import GlassCard from '@/src/components/GlassCard';
 import SectionHeading from '@/src/components/SectionHeading';
@@ -26,10 +26,10 @@ export default function About() {
                 {BRAND.title}
               </h1>
               <p className="max-w-xl text-base md:text-lg text-slate-600 leading-relaxed">
-                I&apos;m {BRAND.name} — helping SaaS companies, AI tools, and B2B teams earn high-authority backlinks through manual outreach and white-hat off-page strategy.
+                I&apos;m {BRAND.name} — helping brands earn DR 90+ editorial placements, listicle mentions, and top organic rankings across Google Search, ChatGPT, Claude, Perplexity, and Grok.
               </p>
               <p className="max-w-xl text-sm md:text-base text-slate-600 leading-relaxed">
-                Every placement is vetted for editorial standards, topical relevance, and genuine organic search impact — with zero shortcuts or automated spam.
+                Alongside white-hat off-page outreach and vibe-coded link tracking tools, I handle SEO content, keyword research, Core Web Vitals, and server log file analysis.
               </p>
 
               <div className="flex flex-wrap gap-3 pt-1">
@@ -38,26 +38,26 @@ export default function About() {
                     Work With Me <ArrowRight className="ml-2 w-4 h-4" />
                   </Button>
                 </Link>
-                <a href={`mailto:${BRAND.email}`}>
+                <a href={`mailto:${BRAND.email}`} aria-label="Send email">
                   <Button variant="outline" size="lg">
-                    Send an Email
+                    <Mail className="w-4 h-4 mr-2" /> Send an Email
                   </Button>
                 </a>
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-4">
-                <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-4">
-                  <p className="text-xs uppercase tracking-wider text-slate-500 font-semibold">Focus</p>
-                  <p className="mt-2 text-xl font-bold text-slate-950">Off-Page SEO</p>
-                </div>
-                <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-4">
-                  <p className="text-xs uppercase tracking-wider text-slate-500 font-semibold">Niches</p>
-                  <p className="mt-2 text-xl font-bold text-slate-950">SaaS + AI</p>
-                </div>
-                <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-4">
+                <GlassCard hover={false} className="p-4">
+                  <p className="text-xs uppercase tracking-wider text-slate-500 font-semibold">Authority</p>
+                  <p className="mt-1.5 text-xl font-bold text-slate-950">DR 90+ Links</p>
+                </GlassCard>
+                <GlassCard hover={false} className="p-4">
+                  <p className="text-xs uppercase tracking-wider text-slate-500 font-semibold">AI Search</p>
+                  <p className="mt-1.5 text-xl font-bold text-slate-950">AEO &amp; GEO</p>
+                </GlassCard>
+                <GlassCard hover={false} className="p-4">
                   <p className="text-xs uppercase tracking-wider text-slate-500 font-semibold">Method</p>
-                  <p className="mt-2 text-xl font-bold text-slate-950">100% White-Hat</p>
-                </div>
+                  <p className="mt-1.5 text-xl font-bold text-slate-950">100% White-Hat</p>
+                </GlassCard>
               </div>
             </motion.div>
 
@@ -67,7 +67,7 @@ export default function About() {
               transition={{ duration: 0.45, delay: 0.1 }}
               className="lg:col-span-5"
             >
-              <div className="overflow-hidden rounded-3xl border border-slate-200 bg-slate-50 shadow-sm">
+              <div className="liquid-glass overflow-hidden rounded-3xl p-2">
                 <picture>
                   <source srcSet="/profile.avif" type="image/avif" />
                   <source srcSet="/profile.webp" type="image/webp" />
@@ -76,7 +76,7 @@ export default function About() {
                     alt="Portrait of Zunnorain Ali"
                     loading="lazy"
                     decoding="async"
-                    className="w-full h-auto object-cover"
+                    className="w-full h-auto object-cover rounded-2xl"
                   />
                 </picture>
               </div>
@@ -85,15 +85,33 @@ export default function About() {
         </div>
       </section>
 
+      {/* Practical Courses */}
+      <section className="container mx-auto px-6 max-w-6xl">
+        <SectionHeading subtitle="Hands-On Mentorship" title="Practical Courses" />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {PRACTICAL_COURSES.map((course) => (
+            <GlassCard key={course.mentor} className="flex flex-col justify-between gap-4">
+              <div className="space-y-2">
+                <span className="inline-block rounded-full bg-slate-950 text-white px-3 py-1 text-[11px] font-semibold">
+                  {course.mentor}
+                </span>
+                <h3 className="text-xl font-bold text-slate-950 pt-1">{course.title}</h3>
+                <p className="text-sm text-slate-600 leading-relaxed">{course.focus}</p>
+              </div>
+            </GlassCard>
+          ))}
+        </div>
+      </section>
+
       {/* Certifications */}
       <section className="container mx-auto px-6 max-w-6xl">
-        <SectionHeading subtitle="Credentials" title="Licenses & Certifications" />
+        <SectionHeading subtitle="Credentials" title="Certified & Trained With" />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {CERTIFICATIONS.map((cert, i) => (
             <GlassCard key={i} delay={i * 0.05} className="flex flex-col justify-between">
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <div className="w-11 h-11 rounded-xl bg-slate-100 flex items-center justify-center">
+                  <div className="w-11 h-11 rounded-2xl bg-slate-100 flex items-center justify-center">
                     <Award className="w-5 h-5 text-slate-900" />
                   </div>
                   <div className="text-xs font-semibold uppercase tracking-wider text-slate-500 flex items-center">
@@ -108,7 +126,7 @@ export default function About() {
                   {cert.skills.map((skill, idx) => (
                     <span
                       key={idx}
-                      className="px-2.5 py-1 rounded-full bg-slate-100 text-[11px] font-medium text-slate-700"
+                      className="px-3 py-1 rounded-full bg-slate-100/90 text-[11px] font-medium text-slate-700"
                     >
                       {skill}
                     </span>
@@ -126,40 +144,14 @@ export default function About() {
         </div>
       </section>
 
-      {/* Philosophy */}
-      <section className="container mx-auto px-6 max-w-6xl">
-        <SectionHeading subtitle="Philosophy" title="Why Work With Me" />
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {[
-            {
-              title: 'Quality Over Volume',
-              desc: 'I prioritize placements on relevant, authoritative domains that improve rankings rather than chasing vanity link counts.',
-            },
-            {
-              title: 'White-Hat Only',
-              desc: 'Manual outreach and editorial collaboration only — no PBNs, no link farms, and no tactics that put your domain at risk.',
-            },
-            {
-              title: 'Strategic Alignment',
-              desc: 'Every outreach campaign aligns with your target pages, keyword gaps, and commercial search intent.',
-            },
-          ].map((item, i) => (
-            <GlassCard key={i} delay={i * 0.05}>
-              <h3 className="text-lg font-bold text-slate-950 mb-2.5">{item.title}</h3>
-              <p className="text-sm text-slate-600 leading-relaxed">{item.desc}</p>
-            </GlassCard>
-          ))}
-        </div>
-      </section>
-
       {/* Tools Stack */}
       <section className="container mx-auto px-6 max-w-6xl">
-        <SectionHeading subtitle="Stack" title="Tools I Work With" />
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <SectionHeading subtitle="Stack" title="Tools & Vibe-Coded Workflows" />
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-3.5">
           {TOOLS.map((tool, i) => (
             <div
               key={i}
-              className="bg-white border border-slate-200/80 p-5 rounded-2xl flex items-center justify-center text-center text-sm font-semibold text-slate-800 hover:border-slate-900 transition-colors"
+              className="liquid-glass rounded-full px-4 py-3.5 flex items-center justify-center text-center text-xs sm:text-sm font-semibold text-slate-800 hover:scale-[1.02] transition-transform"
             >
               {tool}
             </div>
@@ -171,7 +163,7 @@ export default function About() {
       <section className="container mx-auto px-6 max-w-4xl text-center">
         <SectionHeading subtitle="Connect" title="Let's Discuss Your Growth Goals" />
         <p className="text-slate-600 max-w-xl mx-auto mb-8 text-base">
-          Whether you run a SaaS product or lead SEO at an agency, I can support your off-page outreach.
+          Whether you need DR 90+ listicle placements, LLM citation strategy, or technical CWV support, let&apos;s connect.
         </p>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
           <Link to="/contact">

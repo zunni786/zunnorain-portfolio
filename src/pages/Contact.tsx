@@ -35,7 +35,7 @@ export default function Contact() {
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">Contact</p>
           <h1 className="text-4xl md:text-5xl font-bold text-slate-950">Let&apos;s Talk Growth</h1>
           <p className="text-base md:text-lg text-slate-600 leading-relaxed">
-            Reach out directly by email, WhatsApp, or LinkedIn — or send your project details below.
+            Reach out directly via email, WhatsApp, or LinkedIn — or send your project details below.
           </p>
         </motion.div>
       </section>
@@ -48,16 +48,16 @@ export default function Contact() {
             <div className="space-y-3">
               <h2 className="text-2xl font-bold text-slate-950">Direct Contact</h2>
               <p className="text-slate-600 text-base leading-relaxed">
-                Open for monthly off-page retainers, link building sprints, and agency partnerships.
+                Open for monthly retainers, DR 90+ outreach, link collaborations, and technical SEO sprints.
               </p>
             </div>
 
             <div className="space-y-4">
               <a
                 href={`mailto:${BRAND.email}`}
-                className="flex items-center p-4 rounded-2xl border border-slate-200/80 bg-white hover:border-slate-950 transition-colors group"
+                className="liquid-glass flex items-center p-4 rounded-3xl hover:scale-[1.01] transition-all group"
               >
-                <div className="w-11 h-11 rounded-xl bg-slate-100 flex items-center justify-center mr-4 group-hover:bg-slate-950 group-hover:text-white transition-colors">
+                <div className="w-11 h-11 rounded-2xl bg-slate-100 flex items-center justify-center mr-4 group-hover:bg-slate-950 group-hover:text-white transition-colors">
                   <Mail className="w-5 h-5" />
                 </div>
                 <div>
@@ -70,9 +70,9 @@ export default function Contact() {
                 href={`https://wa.me/${BRAND.whatsapp.replace(/\D/g, '')}`}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center p-4 rounded-2xl border border-slate-200/80 bg-white hover:border-slate-950 transition-colors group"
+                className="liquid-glass flex items-center p-4 rounded-3xl hover:scale-[1.01] transition-all group"
               >
-                <div className="w-11 h-11 rounded-xl bg-slate-100 flex items-center justify-center mr-4 group-hover:bg-slate-950 group-hover:text-white transition-colors">
+                <div className="w-11 h-11 rounded-2xl bg-slate-100 flex items-center justify-center mr-4 group-hover:bg-slate-950 group-hover:text-white transition-colors">
                   <MessageSquare className="w-5 h-5" />
                 </div>
                 <div>
@@ -85,9 +85,9 @@ export default function Contact() {
                 href={BRAND.linkedin}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center p-4 rounded-2xl border border-slate-200/80 bg-white hover:border-slate-950 transition-colors group"
+                className="liquid-glass flex items-center p-4 rounded-3xl hover:scale-[1.01] transition-all group"
               >
-                <div className="w-11 h-11 rounded-xl bg-slate-100 flex items-center justify-center mr-4 group-hover:bg-slate-950 group-hover:text-white transition-colors">
+                <div className="w-11 h-11 rounded-2xl bg-slate-100 flex items-center justify-center mr-4 group-hover:bg-slate-950 group-hover:text-white transition-colors">
                   <Linkedin className="w-5 h-5" />
                 </div>
                 <div>
@@ -97,7 +97,7 @@ export default function Contact() {
               </a>
             </div>
 
-            <GlassCard hover={false} className="bg-slate-50/70">
+            <GlassCard hover={false}>
               <h4 className="text-slate-950 font-bold mb-1.5 flex items-center text-sm">
                 <Globe className="w-4 h-4 mr-2 text-slate-900" /> Global Availability
               </h4>
@@ -121,7 +121,7 @@ export default function Contact() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="John Doe"
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-950 focus:outline-none focus:border-slate-950 transition-colors"
+                    className="w-full bg-white/80 border border-slate-200/80 rounded-2xl px-4 py-2.5 text-sm text-slate-950 focus:outline-none focus:border-slate-950 transition-colors"
                   />
                 </div>
                 <div className="space-y-1.5">
@@ -134,7 +134,7 @@ export default function Contact() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="john@company.com"
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-950 focus:outline-none focus:border-slate-950 transition-colors"
+                    className="w-full bg-white/80 border border-slate-200/80 rounded-2xl px-4 py-2.5 text-sm text-slate-950 focus:outline-none focus:border-slate-950 transition-colors"
                   />
                 </div>
               </div>
@@ -149,7 +149,7 @@ export default function Contact() {
                     value={company}
                     onChange={(e) => setCompany(e.target.value)}
                     placeholder="Acme Inc."
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-950 focus:outline-none focus:border-slate-950 transition-colors"
+                    className="w-full bg-white/80 border border-slate-200/80 rounded-2xl px-4 py-2.5 text-sm text-slate-950 focus:outline-none focus:border-slate-950 transition-colors"
                   />
                 </div>
                 <div className="space-y-1.5">
@@ -161,7 +161,7 @@ export default function Contact() {
                     value={website}
                     onChange={(e) => setWebsite(e.target.value)}
                     placeholder="https://acme.com"
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-950 focus:outline-none focus:border-slate-950 transition-colors"
+                    className="w-full bg-white/80 border border-slate-200/80 rounded-2xl px-4 py-2.5 text-sm text-slate-950 focus:outline-none focus:border-slate-950 transition-colors"
                   />
                 </div>
               </div>
@@ -175,8 +175,8 @@ export default function Contact() {
                   required
                   value={goals}
                   onChange={(e) => setGoals(e.target.value)}
-                  placeholder="Share your target pages, timeline, and off-page SEO goals..."
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-950 focus:outline-none focus:border-slate-950 transition-colors resize-none"
+                  placeholder="Share your target pages, timeline, and SEO goals..."
+                  className="w-full bg-white/80 border border-slate-200/80 rounded-2xl px-4 py-2.5 text-sm text-slate-950 focus:outline-none focus:border-slate-950 transition-colors resize-none"
                 />
               </div>
 

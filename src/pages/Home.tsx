@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, lazy, Suspense } from 'react';
 import { motion } from 'motion/react';
 import { ArrowRight, Check, Mail, Facebook, Instagram, Linkedin, Star, Search } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -7,14 +7,17 @@ import Button from '@/src/components/Button';
 import GlassCard from '@/src/components/GlassCard';
 import SectionHeading from '@/src/components/SectionHeading';
 import Robot3DViewer from '@/src/components/Robot3DViewer';
-import CaseStudyAnalyticsPanel from '@/src/components/CaseStudyAnalyticsPanel';
+import CertifiedGlobe from '@/src/components/CertifiedGlobe';
 import { cn } from '@/src/lib/utils';
 
+const CaseStudyAnalyticsPanel = lazy(() => import('@/src/components/CaseStudyAnalyticsPanel'));
+
 const HERO_BULLETS = [
-  'On-Page & Off-Page SEO: topical keyword clusters, competitor audits & DR 50+ outreach',
-  'AEO & GEO optimization: answer-based semantic content created with content writers',
-  'Technical dev-side support: Core Web Vitals optimization & server log file analysis',
-  'Automated content publication pipelines with Ahrefs, Semrush & Search Console tracking',
+  'White-hat manual outreach, DR 90+ editorial placements, top-tier listicles & free content collaborations',
+  'Full SEO content strategy & keyword research built for topical clusters and commercial intent',
+  'AEO, GEO & LLM optimization to rank across ChatGPT, Claude, Perplexity, and Grok',
+  'Custom vibe-coded tools to track off-page links, link exchanges, free links & content collaborations',
+  'Technical Core Web Vitals optimization, dev-side SEO fixes & server log file analysis',
 ];
 
 export default function Home() {
@@ -38,25 +41,22 @@ export default function Home() {
   return (
     <div className="bg-white space-y-24 md:space-y-28 pb-24">
       {/* Hero Section: Left SEO Specialist & Off-Page Expert | Right Clean 3D Robot */}
-      <section className="relative bg-white pt-4 pb-10 lg:pt-6 lg:pb-14 overflow-x-clip">
+      <section className="relative bg-white pt-4 pb-8 lg:pt-6 lg:pb-12 overflow-x-clip">
         <div className="container mx-auto px-6 max-w-6xl">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-start">
             {/* Left Column: Aligned horizontally with Robot's head */}
             <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45 }}
-              className="lg:col-span-5 pt-2 lg:pt-2 space-y-6"
+              initial={{ opacity: 0, y: 14, scale: 0.985 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ type: 'spring', stiffness: 260, damping: 22 }}
+              className="lg:col-span-5 pt-2 lg:pt-7 space-y-6"
             >
-              <div className="space-y-3">
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
-                  {BRAND.name} · On-Page, Off-Page &amp; Technical SEO
-                </p>
-                <h1 className="text-3xl sm:text-4xl lg:text-[40px] font-bold text-slate-950 leading-[1.12] tracking-tight">
+              <div className="space-y-3.5">
+                <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-slate-950 leading-[1.12] tracking-tight">
                   SEO Specialist &amp; <span className="whitespace-nowrap">Off-Page</span> Expert
                 </h1>
                 <p className="text-base text-slate-600 leading-relaxed max-w-md">
-                  Full-stack SEO for SaaS, AI tools, and in-house web properties — combining white-hat link building, topical clusters, AEO/GEO content, and technical performance.
+                  SEO content, keyword research, DR 90+ editorial placements, and AEO/GEO optimization built to rank across Google Search, ChatGPT, Claude, Perplexity, and Grok.
                 </p>
               </div>
 
@@ -75,50 +75,45 @@ export default function Home() {
                     Book a Strategy Call <ArrowRight className="ml-2 w-4 h-4" />
                   </Button>
                 </Link>
-                <Link to="/case-studies">
-                  <Button variant="outline" size="md">
-                    Case Studies
-                  </Button>
-                </Link>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-slate-100 max-w-md">
+              {/* Icon-only email & social redirect row */}
+              <div className="flex items-center gap-2.5 pt-2">
                 <a
                   href={`mailto:${BRAND.email}`}
-                  className="text-xs font-medium text-slate-600 hover:text-slate-950 transition-colors inline-flex items-center gap-1.5 mr-2"
+                  aria-label="Send email"
+                  title="Send email"
+                  className="social-icon"
                 >
-                  <Mail className="w-3.5 h-3.5" />
-                  <span>{BRAND.email}</span>
+                  <Mail className="w-4 h-4" />
                 </a>
-                <div className="flex items-center gap-2">
-                  <a
-                    href="https://www.facebook.com/zunnorainrajpoot7"
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label="Facebook"
-                    className="social-icon !w-8 !h-8"
-                  >
-                    <Facebook className="w-3.5 h-3.5" />
-                  </a>
-                  <a
-                    href="https://www.instagram.com/zunnorainrajpoot7/"
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label="Instagram"
-                    className="social-icon !w-8 !h-8"
-                  >
-                    <Instagram className="w-3.5 h-3.5" />
-                  </a>
-                  <a
-                    href={BRAND.linkedin}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label="LinkedIn"
-                    className="social-icon !w-8 !h-8"
-                  >
-                    <Linkedin className="w-3.5 h-3.5" />
-                  </a>
-                </div>
+                <a
+                  href="https://www.facebook.com/zunnorainrajpoot7"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Facebook"
+                  className="social-icon"
+                >
+                  <Facebook className="w-4 h-4" />
+                </a>
+                <a
+                  href="https://www.instagram.com/zunnorainrajpoot7/"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Instagram"
+                  className="social-icon"
+                >
+                  <Instagram className="w-4 h-4" />
+                </a>
+                <a
+                  href={BRAND.linkedin}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="LinkedIn"
+                  className="social-icon"
+                >
+                  <Linkedin className="w-4 h-4" />
+                </a>
               </div>
             </motion.div>
 
@@ -132,26 +127,10 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Certifications Strip */}
-      <section className="container mx-auto px-6 max-w-6xl">
-        <div className="border-y border-slate-200/80 py-10">
-          <p className="text-center text-slate-400 text-xs font-semibold uppercase tracking-[0.22em] mb-7">
-            Certified &amp; Trained With
-          </p>
-          <div className="flex flex-wrap justify-center items-center gap-8 md:gap-14">
-            {['Semrush', 'Coursera', 'HubSpot', 'AIChief', 'Ahrefs'].map((brand) => (
-              <span
-                key={brand}
-                className="text-lg md:text-xl font-display font-bold text-slate-800 tracking-tight"
-              >
-                {brand}
-              </span>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* Orbital Half-Circular Globe Showcase: Certified & Trained With */}
+      <CertifiedGlobe />
 
-      {/* Core Expertise: On-Page, Off-Page, Technical & AEO/GEO */}
+      {/* Core Expertise: On-Page, Off-Page, AEO/GEO & Vibe-Coded Tracking Tools */}
       <section className="container mx-auto px-6 max-w-6xl">
         <SectionHeading
           subtitle="Full-Stack SEO"
@@ -160,12 +139,12 @@ export default function Home() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {SERVICES.slice(0, 6).map((service, index) => (
             <GlassCard key={service.id} delay={index * 0.05}>
-              <div className="w-11 h-11 rounded-xl bg-slate-950 text-white flex items-center justify-center mb-5">
+              <div className="w-11 h-11 rounded-2xl bg-slate-950 text-white flex items-center justify-center mb-5 shadow-xs">
                 <service.icon className="w-5 h-5" />
               </div>
               <h3 className="text-lg font-bold text-slate-950 mb-2.5">{service.title}</h3>
               <p className="text-sm text-slate-600 leading-relaxed mb-5">{service.description}</p>
-              <ul className="space-y-2 border-t border-slate-100 pt-4">
+              <ul className="space-y-2 border-t border-slate-100/90 pt-4">
                 {service.features.map((feature, i) => (
                   <li key={i} className="flex items-center text-xs font-medium text-slate-700">
                     <span className="w-1.5 h-1.5 rounded-full bg-slate-900 mr-2.5" />
@@ -186,15 +165,12 @@ export default function Home() {
       </section>
 
       {/* Results Snapshot */}
-      <section className="bg-slate-50/70 border-y border-slate-200/70 py-16">
+      <section className="py-12">
         <div className="container mx-auto px-6 max-w-6xl">
           <SectionHeading subtitle="Track Record" title="Measured Campaign Results" />
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {RESULTS_STATS.map((stat, index) => (
-              <div
-                key={index}
-                className="bg-white border border-slate-200/80 rounded-2xl p-6 text-center space-y-2 shadow-2xs"
-              >
+              <GlassCard key={index} delay={index * 0.05} className="text-center py-8 space-y-2">
                 <div className="text-4xl md:text-5xl font-display font-bold text-slate-950">
                   {stat.value}
                 </div>
@@ -202,13 +178,13 @@ export default function Home() {
                   {stat.label}
                 </div>
                 <p className="text-slate-500 text-xs">{stat.subtext}</p>
-              </div>
+              </GlassCard>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Selected Link Placements (200+ Sites) */}
+      {/* Selected Link Placements (252 Sites) */}
       <section className="container mx-auto px-6 max-w-6xl">
         <SectionHeading
           subtitle={`Authority · ${PLACEMENTS.length} Verified Sites`}
@@ -223,7 +199,7 @@ export default function Home() {
               value={placementSearch}
               onChange={(e) => setPlacementSearch(e.target.value)}
               placeholder={`Search across ${PLACEMENTS.length} placements...`}
-              className="w-full rounded-full border border-slate-200 bg-slate-50 pl-10 pr-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-slate-950"
+              className="w-full rounded-full liquid-glass pl-10 pr-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/15"
             />
           </div>
         )}
@@ -232,7 +208,7 @@ export default function Home() {
           {visiblePlacements.map((domain) => (
             <div
               key={domain}
-              className="bg-white border border-slate-200/80 px-3 py-3 rounded-xl flex items-center justify-center text-center text-xs font-semibold text-slate-700 hover:border-slate-950 hover:text-slate-950 transition-colors"
+              className="liquid-glass rounded-full px-3.5 py-2.5 flex items-center justify-center text-center text-xs font-semibold text-slate-700 hover:text-slate-950 hover:scale-[1.02] transition-all duration-200"
             >
               {domain}
             </div>
@@ -273,10 +249,10 @@ export default function Home() {
               type="button"
               onClick={() => setActiveStudyId(study.id)}
               className={cn(
-                'px-4 py-2 rounded-full text-xs font-semibold border transition-colors cursor-pointer',
+                'px-4 py-2 rounded-full text-xs font-semibold transition-all duration-200 cursor-pointer',
                 activeStudyId === study.id
-                  ? 'bg-slate-950 text-white border-slate-950'
-                  : 'bg-white text-slate-700 border-slate-200 hover:border-slate-950'
+                  ? 'bg-slate-950 text-white shadow-sm'
+                  : 'liquid-glass text-slate-700 hover:text-slate-950'
               )}
             >
               {study.name}
@@ -288,7 +264,7 @@ export default function Home() {
           <div className="grid grid-cols-1 lg:grid-cols-12">
             <div className="lg:col-span-5 p-8 md:p-10 space-y-6">
               <div className="flex items-center gap-2.5 flex-wrap">
-                <span className="px-3 py-1 rounded-full bg-slate-100 text-slate-800 text-xs font-semibold uppercase tracking-wider">
+                <span className="px-3 py-1 rounded-full bg-slate-100/90 text-slate-800 text-xs font-semibold uppercase tracking-wider">
                   {activeStudy.clientType}
                 </span>
                 <span className="text-xs font-mono text-slate-500">{activeStudy.duration}</span>
@@ -322,8 +298,16 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="lg:col-span-7 bg-slate-50/70 border-t lg:border-t-0 lg:border-l border-slate-200/80 p-6 md:p-8 flex items-center">
-              <CaseStudyAnalyticsPanel study={activeStudy} layout="tabs" />
+            <div className="lg:col-span-7 bg-slate-50/50 border-t lg:border-t-0 lg:border-l border-slate-200/60 p-6 md:p-8 flex items-center min-h-[340px]">
+              <Suspense
+                fallback={
+                  <div className="w-full h-[260px] flex items-center justify-center">
+                    <div className="w-6 h-6 rounded-full border-2 border-slate-200 border-t-slate-900 animate-spin" />
+                  </div>
+                }
+              >
+                <CaseStudyAnalyticsPanel study={activeStudy} layout="tabs" />
+              </Suspense>
             </div>
           </div>
         </GlassCard>
@@ -381,24 +365,24 @@ export default function Home() {
 
       {/* Final CTA */}
       <section className="container mx-auto px-6 max-w-6xl">
-        <div className="rounded-3xl bg-slate-50 border border-slate-200/90 py-14 px-6 md:px-12 text-center space-y-5">
+        <GlassCard hover={false} className="py-14 px-6 md:px-12 text-center space-y-5">
           <h2 className="text-3xl md:text-4xl font-bold text-slate-950">
             Ready to Scale On-Page, Technical &amp; Off-Page SEO?
           </h2>
           <p className="text-slate-600 text-base max-w-xl mx-auto">
-            Let&apos;s discuss manual outreach, topical keyword clusters, Core Web Vitals, and AEO/GEO growth for your site.
+            Let&apos;s discuss DR 90+ placements, listicle collaborations, Core Web Vitals, and AEO/GEO growth across search and AI engines.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
             <Link to="/contact">
               <Button size="lg">Book a Strategy Call</Button>
             </Link>
-            <a href={`mailto:${BRAND.email}`}>
+            <a href={`mailto:${BRAND.email}`} aria-label="Send an email">
               <Button variant="outline" size="lg">
-                Send an Email
+                <Mail className="w-4 h-4 mr-2" /> Send an Email
               </Button>
             </a>
           </div>
-        </div>
+        </GlassCard>
       </section>
     </div>
   );

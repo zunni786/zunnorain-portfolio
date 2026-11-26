@@ -23,7 +23,7 @@ export default function Services() {
             On-Page, Off-Page &amp; Technical SEO Services
           </h1>
           <p className="text-base md:text-lg text-slate-600 leading-relaxed">
-            End-to-end organic growth covering manual link building, topical keyword clusters, Core Web Vitals, log file analysis, and AEO/GEO semantic content.
+            DR 90+ editorial placements, listicle collaborations, vibe-coded link tracking tools, keyword research, Core Web Vitals, and AEO/GEO visibility for ChatGPT, Claude, Perplexity, and Grok.
           </p>
         </motion.div>
       </section>
@@ -34,7 +34,7 @@ export default function Services() {
           {SERVICES.map((service, i) => (
             <GlassCard key={service.id} delay={i * 0.05} className="p-7 md:p-8">
               <div className="flex flex-col sm:flex-row sm:items-start gap-5">
-                <div className="w-12 h-12 shrink-0 rounded-xl bg-slate-950 text-white flex items-center justify-center">
+                <div className="w-12 h-12 shrink-0 rounded-2xl bg-slate-950 text-white flex items-center justify-center shadow-xs">
                   <service.icon className="w-6 h-6" />
                 </div>
                 <div className="space-y-4">
@@ -62,28 +62,31 @@ export default function Services() {
         <SectionHeading subtitle="Capabilities" title="Specialized SEO Execution" />
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           {[
+            'DR 90+ Listicle Articles',
+            'Free Content Collaborations',
+            'AEO & GEO (ChatGPT / Claude)',
+            'Perplexity & Grok Citations',
+            'Vibe-Coded Link Trackers',
+            'Core Web Vitals & Log Files',
             'Topical Keyword Clusters',
-            'AEO & GEO Optimization',
-            'Core Web Vitals (CWV)',
-            'Log File Analysis',
-            'Content Publication Automation',
-            'Answer-Based Writer Briefs',
-            'Dev-Side SEO Collaboration',
-            'Competitor Gap Audits',
+            'Content Automation Pipelines',
           ].map((item, i) => (
-            <GlassCard key={i} delay={i * 0.03} className="text-center py-6">
-              <span className="text-sm font-semibold text-slate-900">{item}</span>
-            </GlassCard>
+            <div
+              key={i}
+              className="liquid-glass rounded-full px-4 py-4 text-center text-xs sm:text-sm font-semibold text-slate-900"
+            >
+              {item}
+            </div>
           ))}
         </div>
       </section>
 
       {/* CTA */}
       <section className="container mx-auto px-6 max-w-5xl">
-        <div className="rounded-3xl bg-slate-50 border border-slate-200/90 py-14 px-6 text-center space-y-5">
+        <GlassCard hover={false} className="py-14 px-6 text-center space-y-5">
           <h2 className="text-3xl md:text-4xl font-bold text-slate-950">Need a Custom SEO Plan?</h2>
           <p className="text-slate-600 text-base max-w-xl mx-auto">
-            Let&apos;s align on-page clusters, technical performance, and manual outreach with your growth goals.
+            Let&apos;s align keyword clusters, DR 90+ outreach, technical CWV, and LLM visibility with your goals.
           </p>
           <div className="pt-1">
             <Link to="/contact">
@@ -92,7 +95,7 @@ export default function Services() {
               </Button>
             </Link>
           </div>
-        </div>
+        </GlassCard>
       </section>
     </div>
   );
