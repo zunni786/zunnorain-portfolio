@@ -1,5 +1,4 @@
 import { ButtonHTMLAttributes, ReactNode } from 'react';
-import { motion } from 'motion/react';
 import { cn } from '@/src/lib/utils';
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -18,11 +17,11 @@ export default function Button({
 }: ButtonProps) {
   const variants = {
     primary:
-      'bg-slate-950 text-white hover:bg-slate-800 shadow-[0_8px_20px_-6px_rgba(15,23,42,0.35)]',
+      'bg-slate-950 text-white hover:bg-slate-800 shadow-[0_8px_20px_-6px_rgba(15,23,42,0.3)]',
     secondary:
-      'liquid-glass text-slate-900 hover:bg-white/95',
+      'liquid-glass text-slate-900 hover:bg-white',
     outline:
-      'bg-white/75 backdrop-blur-xl border border-slate-200/90 text-slate-900 hover:border-slate-900 hover:bg-white shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_4px_14px_-4px_rgba(15,23,42,0.06)]',
+      'bg-white border border-slate-200/90 text-slate-900 hover:border-slate-900 hover:bg-slate-50 shadow-2xs',
     ghost: 'bg-transparent text-slate-700 hover:text-slate-950 hover:bg-slate-100/70',
   };
 
@@ -33,19 +32,16 @@ export default function Button({
   };
 
   return (
-    <motion.button
-      whileHover={{ y: -1.5, scale: 1.02 }}
-      whileTap={{ scale: 0.96, scaleX: 1.025, scaleY: 0.965 }}
-      transition={{ type: 'spring', stiffness: 400, damping: 22 }}
+    <button
       className={cn(
-        'relative inline-flex items-center justify-center rounded-full transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-slate-900/20 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer transform-gpu',
+        'relative inline-flex items-center justify-center rounded-full transition-all duration-200 hover:-translate-y-0.5 active:scale-95 focus:outline-none focus:ring-2 focus:ring-slate-900/20 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer',
         variants[variant],
         sizes[size],
         className
       )}
-      {...(props as any)}
+      {...props}
     >
       {children}
-    </motion.button>
+    </button>
   );
 }

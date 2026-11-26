@@ -7,7 +7,7 @@ import Button from '@/src/components/Button';
 import GlassCard from '@/src/components/GlassCard';
 import SectionHeading from '@/src/components/SectionHeading';
 import Robot3DViewer from '@/src/components/Robot3DViewer';
-import CertifiedGlobe from '@/src/components/CertifiedGlobe';
+import CertifiedMarquee from '@/src/components/CertifiedMarquee';
 import { cn } from '@/src/lib/utils';
 
 const CaseStudyAnalyticsPanel = lazy(() => import('@/src/components/CaseStudyAnalyticsPanel'));
@@ -30,7 +30,7 @@ export default function Home() {
     if (query) {
       return PLACEMENTS.filter((domain) => domain.toLowerCase().includes(query));
     }
-    return showAllPlacements ? PLACEMENTS : PLACEMENTS.slice(0, 24);
+    return showAllPlacements ? PLACEMENTS : PLACEMENTS.slice(0, 30);
   }, [showAllPlacements, placementSearch]);
 
   const activeStudy = useMemo(
@@ -46,9 +46,9 @@ export default function Home() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-start">
             {/* Left Column: Aligned horizontally with Robot's head */}
             <motion.div
-              initial={{ opacity: 0, y: 14, scale: 0.985 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ type: 'spring', stiffness: 260, damping: 22 }}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.35, ease: 'easeOut' }}
               className="lg:col-span-5 pt-2 lg:pt-7 space-y-6"
             >
               <div className="space-y-3.5">
@@ -127,18 +127,18 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Orbital Half-Circular Globe Showcase: Certified & Trained With */}
-      <CertifiedGlobe />
+      {/* Clean Brand Marquee + Practical Courses */}
+      <CertifiedMarquee />
 
-      {/* Core Expertise: On-Page, Off-Page, AEO/GEO & Vibe-Coded Tracking Tools */}
+      {/* Core Expertise */}
       <section className="container mx-auto px-6 max-w-6xl">
         <SectionHeading
           subtitle="Full-Stack SEO"
           title="Core On-Page, Off-Page & Technical SEO Services"
         />
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {SERVICES.slice(0, 6).map((service, index) => (
-            <GlassCard key={service.id} delay={index * 0.05}>
+          {SERVICES.slice(0, 6).map((service) => (
+            <GlassCard key={service.id}>
               <div className="w-11 h-11 rounded-2xl bg-slate-950 text-white flex items-center justify-center mb-5 shadow-xs">
                 <service.icon className="w-5 h-5" />
               </div>
@@ -170,7 +170,7 @@ export default function Home() {
           <SectionHeading subtitle="Track Record" title="Measured Campaign Results" />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {RESULTS_STATS.map((stat, index) => (
-              <GlassCard key={index} delay={index * 0.05} className="text-center py-8 space-y-2">
+              <GlassCard key={index} className="text-center py-8 space-y-2">
                 <div className="text-4xl md:text-5xl font-display font-bold text-slate-950">
                   {stat.value}
                 </div>
@@ -184,10 +184,10 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Selected Link Placements (252 Sites) */}
+      {/* Selected Link Placements — 200+ Partners with 500+ Quality Placements & Soft Merged Fade */}
       <section className="container mx-auto px-6 max-w-6xl">
         <SectionHeading
-          subtitle={`Authority · ${PLACEMENTS.length} Verified Sites`}
+          subtitle="200+ Partners · 500+ Quality Placements"
           title="Selected Link Placements"
         />
 
@@ -198,41 +198,62 @@ export default function Home() {
               type="text"
               value={placementSearch}
               onChange={(e) => setPlacementSearch(e.target.value)}
-              placeholder={`Search across ${PLACEMENTS.length} placements...`}
+              placeholder="Search across 500+ quality placements..."
               className="w-full rounded-full liquid-glass pl-10 pr-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/15"
             />
           </div>
         )}
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
-          {visiblePlacements.map((domain) => (
-            <div
-              key={domain}
-              className="liquid-glass rounded-full px-3.5 py-2.5 flex items-center justify-center text-center text-xs font-semibold text-slate-700 hover:text-slate-950 hover:scale-[1.02] transition-all duration-200"
+        <div className="relative">
+          <div
+            className={cn(
+              'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 transition-all duration-300',
+              !showAllPlacements && 'max-h-[250px] overflow-hidden'
+            )}
+          >
+            {visiblePlacements.map((domain) => (
+              <div
+                key={domain}
+                className="liquid-glass rounded-full px-3.5 py-2.5 flex items-center justify-center text-center text-xs font-semibold text-slate-700 hover:text-slate-950 hover:-translate-y-0.5 transition-all duration-200"
+              >
+                {domain}
+              </div>
+            ))}
+          </div>
+
+          {/* Subtle white merge gradient at the bottom when collapsed; clicking reveals the rest */}
+          {!showAllPlacements && (
+            <button
+              type="button"
+              onClick={() => setShowAllPlacements(true)}
+              aria-label="Reveal remaining placements"
+              className="group absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-white via-white/92 to-transparent flex items-end justify-center pb-2 cursor-pointer"
             >
-              {domain}
-            </div>
-          ))}
+              <span className="text-xs font-semibold text-slate-500 group-hover:text-slate-950 transition-colors">
+                Click to reveal more placements ↓
+              </span>
+            </button>
+          )}
         </div>
 
-        <div className="flex flex-wrap items-center justify-center gap-3 mt-10">
-          <Button
-            variant="secondary"
-            onClick={() => {
-              setShowAllPlacements((prev) => !prev);
-              setPlacementSearch('');
-            }}
-          >
-            {showAllPlacements
-              ? 'Show Compact Grid (24)'
-              : `View All ${PLACEMENTS.length} Placements`}
-          </Button>
-          <Link to="/results">
-            <Button variant="outline">
-              Full Placements Directory <ArrowRight className="ml-2 w-4 h-4" />
+        {showAllPlacements && (
+          <div className="flex flex-wrap items-center justify-center gap-3 mt-8">
+            <Button
+              variant="secondary"
+              onClick={() => {
+                setShowAllPlacements(false);
+                setPlacementSearch('');
+              }}
+            >
+              Show Less
             </Button>
-          </Link>
-        </div>
+            <Link to="/results">
+              <Button variant="outline">
+                Full Placements Directory <ArrowRight className="ml-2 w-4 h-4" />
+              </Button>
+            </Link>
+          </div>
+        )}
       </section>
 
       {/* Featured Case Studies with GSC, Ahrefs & Semrush Views */}

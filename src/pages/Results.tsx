@@ -53,7 +53,7 @@ export default function Results() {
       {/* Placement Highlights */}
       <section className="container mx-auto px-6 max-w-6xl">
         <SectionHeading
-          subtitle={`Placements · ${PLACEMENTS.length} Domains`}
+          subtitle="200+ Partners · 500+ Quality Placements"
           title="Where I've Secured Links"
         />
 
@@ -63,7 +63,7 @@ export default function Results() {
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder={`Search ${PLACEMENTS.length} link placements...`}
+            placeholder="Search across 500+ quality placements..."
             className="w-full rounded-full liquid-glass pl-10 pr-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/15"
           />
         </div>

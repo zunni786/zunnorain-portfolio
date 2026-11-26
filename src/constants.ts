@@ -143,19 +143,15 @@ export const RESULTS_STATS = [
   { label: 'Page 1 Rankings', value: '100+', subtext: 'Keywords moved from page 3+' },
 ];
 
-export const ORBIT_CREDENTIALS = [
-  { name: 'Semrush', tag: 'Certified' },
-  { name: 'Ahrefs', tag: 'Trained' },
-  { name: 'Moz', tag: 'SEO Stack' },
-  { name: 'HubSpot', tag: 'Academy' },
-  { name: 'Ghufran Hadi', tag: 'Practical Course' },
-  { name: 'Ghulam Ali SEO', tag: 'Practical Course' },
-  { name: 'Coursera', tag: 'Certified' },
-  { name: 'AIChief', tag: 'AI & GEO' },
-  { name: 'Semrush', tag: 'Technical SEO' },
-  { name: 'Ahrefs', tag: 'Backlinks' },
-  { name: 'Moz', tag: 'Domain Metrics' },
-  { name: 'HubSpot', tag: 'Content SEO' },
+export const CERTIFIED_BRANDS = [
+  { name: 'Semrush', accent: '#FF642D' },
+  { name: 'Ahrefs', accent: '#1A73E8' },
+  { name: 'Moz', accent: '#0077CC' },
+  { name: 'HubSpot', accent: '#FF7A59' },
+  { name: 'Coursera', accent: '#0056D2' },
+  { name: 'AIChief', accent: '#0F172A' },
+  { name: 'Ghufran Hadi', accent: '#10B981' },
+  { name: 'Ghulam Ali SEO', accent: '#6366F1' },
 ];
 
 export const PRACTICAL_COURSES = [

@@ -10,7 +10,7 @@ import CaseStudyAnalyticsPanel from '@/src/components/CaseStudyAnalyticsPanel';
 import { cn } from '@/src/lib/utils';
 
 export default function CaseStudies() {
-  const [selectedId, setSelectedId] = useState<string>('all');
+  const [selectedId, setSelectedId] = useState<string>(CASE_STUDIES[0].id);
 
   const visibleStudies = useMemo(
     () =>
