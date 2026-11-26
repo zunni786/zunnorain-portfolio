@@ -19,12 +19,12 @@ import {
 
 export const BRAND = {
   name: "Zunnorain Ali",
-  title: "SEO Outreach Specialist & Link Builder",
+  title: "SEO Specialist & Off-Page Expert",
   email: "zunnorainrajpoot7@gmail.com",
   whatsapp: "+92 325 6186169",
   linkedin: "https://www.linkedin.com/in/zunnorain-ali/",
   location: "Pakistan (Serving Global Clients)",
-  tagline: "Helping SaaS, AI tools, and B2B brands scale through strategic SEO outreach and high-authority link building.",
+  tagline: "Helping SaaS, AI tools, and B2B brands grow organic authority through white-hat outreach and editorial link building.",
 };
 
 export const NAVIGATION = [

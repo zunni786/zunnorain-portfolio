@@ -8,34 +8,36 @@ interface SectionHeadingProps {
   className?: string;
 }
 
-export default function SectionHeading({ 
-  title, 
-  subtitle, 
-  align = 'center', 
-  className 
+export default function SectionHeading({
+  title,
+  subtitle,
+  align = 'center',
+  className,
 }: SectionHeadingProps) {
   return (
-    <div className={cn(
-      "mb-12 md:mb-16 space-y-4",
-      align === 'center' ? "text-center mx-auto max-w-3xl" : "text-left",
-      className
-    )}>
+    <div
+      className={cn(
+        'mb-10 md:mb-12 space-y-3',
+        align === 'center' ? 'text-center mx-auto max-w-2xl' : 'text-left',
+        className
+      )}
+    >
       {subtitle && (
         <motion.span
-          initial={{ opacity: 0, y: 10 }}
+          initial={{ opacity: 0, y: 8 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="inline-block text-sm font-bold tracking-[0.2em] uppercase text-brand-primary"
+          className="inline-block text-xs font-semibold tracking-[0.18em] uppercase text-slate-500"
         >
           {subtitle}
         </motion.span>
       )}
       <motion.h2
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0, y: 12 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        transition={{ delay: 0.1 }}
-        className="text-3xl md:text-4xl lg:text-5xl font-bold text-gradient"
+        transition={{ delay: 0.05 }}
+        className="text-3xl md:text-4xl font-bold text-slate-950 tracking-tight"
       >
         {title}
       </motion.h2>

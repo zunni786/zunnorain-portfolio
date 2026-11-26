@@ -1,6 +1,6 @@
+import { ReactNode } from 'react';
 import { motion } from 'motion/react';
 import { cn } from '@/src/lib/utils';
-import { ReactNode } from 'react';
 
 interface GlassCardProps {
   children: ReactNode;
@@ -13,17 +13,16 @@ interface GlassCardProps {
 export default function GlassCard({ children, className, hover = true, delay = 0 }: GlassCardProps) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 14 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.55, delay }}
-      whileHover={hover ? { y: -6, scale: 1.01, rotateX: 0.4, rotateY: 0.4 } : undefined}
+      transition={{ duration: 0.4, delay }}
+      whileHover={hover ? { y: -3 } : undefined}
       className={cn(
-        "glass-panel rounded-2xl p-6 transition-all duration-300",
-        hover && "hover:border-white/20 hover:shadow-brand-primary/10 hover:shadow-2xl",
+        'glass-panel rounded-2xl p-6 transition-all duration-200',
+        hover && 'hover:border-slate-300 hover:shadow-md',
         className
       )}
-      style={{ transformStyle: 'preserve-3d', backfaceVisibility: 'hidden' }}
     >
       {children}
     </motion.div>

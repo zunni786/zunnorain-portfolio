@@ -1,47 +1,51 @@
 import { motion } from 'motion/react';
+import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 import { SERVICES } from '@/src/constants';
 import GlassCard from '@/src/components/GlassCard';
 import SectionHeading from '@/src/components/SectionHeading';
 import Button from '@/src/components/Button';
-import { ArrowRight } from 'lucide-react';
 
 export default function Services() {
   return (
-    <div className="pb-32 space-y-32">
+    <div className="bg-white pb-24 space-y-24">
       {/* Header */}
-      <section className="container mx-auto px-6 pt-20 text-center">
+      <section className="container mx-auto px-6 max-w-6xl pt-8 text-center">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          className="max-w-3xl mx-auto space-y-6"
+          className="max-w-2xl mx-auto space-y-4"
         >
-          <h1 className="text-5xl md:text-7xl font-bold text-gradient">
-            Strategic SEO Services
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+            Services
+          </p>
+          <h1 className="text-4xl md:text-5xl font-bold text-slate-950">
+            Strategic SEO &amp; Off-Page Services
           </h1>
-          <p className="text-xl text-slate-400 leading-relaxed">
-            Comprehensive SEO outreach and link building solutions designed for high-growth brands and agencies.
+          <p className="text-base md:text-lg text-slate-600 leading-relaxed">
+            Focused outreach, editorial link building, and on-page support built for SaaS, AI, and B2B growth.
           </p>
         </motion.div>
       </section>
 
       {/* Main Services */}
-      <section className="container mx-auto px-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <section className="container mx-auto px-6 max-w-6xl">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {SERVICES.map((service, i) => (
-            <GlassCard key={service.id} delay={i * 0.1} className="p-8 md:p-12">
-              <div className="flex flex-col md:flex-row md:items-start gap-8">
-                <div className="w-16 h-16 shrink-0 rounded-2xl brand-gradient flex items-center justify-center shadow-xl shadow-brand-primary/20">
-                  <service.icon className="w-8 h-8 text-white" />
+            <GlassCard key={service.id} delay={i * 0.05} className="p-7 md:p-8">
+              <div className="flex flex-col sm:flex-row sm:items-start gap-5">
+                <div className="w-12 h-12 shrink-0 rounded-xl bg-slate-950 text-white flex items-center justify-center">
+                  <service.icon className="w-6 h-6" />
                 </div>
-                <div className="space-y-6">
-                  <h3 className="text-2xl md:text-3xl font-bold text-white">{service.title}</h3>
-                  <p className="text-slate-400 text-lg leading-relaxed">
+                <div className="space-y-4">
+                  <h3 className="text-xl font-bold text-slate-950">{service.title}</h3>
+                  <p className="text-slate-600 text-sm md:text-base leading-relaxed">
                     {service.description}
                   </p>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 border-t border-slate-100">
                     {service.features.map((feature, idx) => (
-                      <div key={idx} className="flex items-center text-slate-300">
-                        <div className="w-1.5 h-1.5 rounded-full bg-brand-primary mr-3" />
+                      <div key={idx} className="flex items-center text-xs font-medium text-slate-700">
+                        <span className="w-1.5 h-1.5 rounded-full bg-slate-900 mr-2.5" />
                         {feature}
                       </div>
                     ))}
@@ -54,40 +58,41 @@ export default function Services() {
       </section>
 
       {/* Additional Expertise */}
-      <section className="container mx-auto px-6">
-        <SectionHeading 
-          subtitle="More" 
-          title="Other Specialized Support" 
-        />
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <section className="container mx-auto px-6 max-w-6xl">
+        <SectionHeading subtitle="Capabilities" title="Specialized Off-Page Support" />
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           {[
-            "Link Insertions",
-            "Blogger Outreach",
-            "Link Prospecting",
-            "Internal Linking",
-            "Anchor Text Strategy",
-            "Schema Markup",
-            "Content Writing",
-            "SEO Audits"
+            'Link Insertions',
+            'Blogger Outreach',
+            'Link Prospecting',
+            'Internal Linking',
+            'Anchor Text Strategy',
+            'Schema Markup',
+            'Content Writing',
+            'SEO Audits',
           ].map((item, i) => (
-            <GlassCard key={i} delay={i * 0.05} className="text-center py-8">
-              <span className="text-lg font-bold text-white">{item}</span>
+            <GlassCard key={i} delay={i * 0.03} className="text-center py-6">
+              <span className="text-sm font-semibold text-slate-900">{item}</span>
             </GlassCard>
           ))}
         </div>
       </section>
 
       {/* CTA */}
-      <section className="container mx-auto px-6">
-        <GlassCard className="py-20 text-center space-y-8 border-white/5" hover={false}>
-          <h2 className="text-3xl md:text-5xl font-bold text-white">
-            Need a Custom SEO Plan?
-          </h2>
-          <p className="text-slate-400 text-xl max-w-2xl mx-auto">
-            Let's build a strategy that aligns with your specific growth goals and budget.
+      <section className="container mx-auto px-6 max-w-5xl">
+        <div className="rounded-3xl bg-slate-50 border border-slate-200/90 py-14 px-6 text-center space-y-5">
+          <h2 className="text-3xl md:text-4xl font-bold text-slate-950">Need a Custom SEO Plan?</h2>
+          <p className="text-slate-600 text-base max-w-xl mx-auto">
+            Let&apos;s align an outreach and link-building roadmap with your target pages and monthly budget.
           </p>
-          <Button size="lg">Get a Custom Outreach Plan <ArrowRight className="ml-2 w-5 h-5" /></Button>
-        </GlassCard>
+          <div className="pt-1">
+            <Link to="/contact">
+              <Button size="lg">
+                Get a Custom Outreach Plan <ArrowRight className="ml-2 w-4 h-4" />
+              </Button>
+            </Link>
+          </div>
+        </div>
       </section>
     </div>
   );

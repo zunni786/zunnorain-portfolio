@@ -4,40 +4,61 @@ import { BRAND, NAVIGATION } from '@/src/constants';
 
 export default function Footer() {
   return (
-    <footer className="bg-bg-deep border-t border-white/5 pt-20 pb-10">
-      <div className="container mx-auto px-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
-          <div className="space-y-6">
-            <Link to="/" className="text-2xl font-display font-bold text-white tracking-tighter">
-              ZUNNORAIN ALI
+    <footer className="bg-white border-t border-slate-200 pt-16 pb-10 text-slate-600">
+      <div className="container mx-auto px-6 max-w-6xl">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-14">
+          <div className="space-y-5">
+            <Link to="/" className="text-xl font-display font-bold text-slate-950 tracking-tight">
+              Zunnorain Ali
             </Link>
-            <p className="text-slate-400 max-w-xs leading-relaxed">
-              Premium SEO Outreach & Link Building for SaaS, AI tools, and growth-focused B2B brands.
+            <p className="text-sm text-slate-600 max-w-xs leading-relaxed">
+              {BRAND.title} helping SaaS, AI, and B2B teams build lasting organic authority.
             </p>
-            <div className="flex space-x-4">
-              <a href="https://www.facebook.com/zunnorainrajpoot7" target="_blank" rel="noreferrer" className="social-icon">
-                <Facebook className="w-5 h-5" />
+            <div className="flex space-x-3">
+              <a
+                href="https://www.facebook.com/zunnorainrajpoot7"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Facebook"
+                className="social-icon"
+              >
+                <Facebook className="w-4 h-4" />
               </a>
-              <a href="https://www.instagram.com/zunnorainrajpoot7/" target="_blank" rel="noreferrer" className="social-icon">
-                <Instagram className="w-5 h-5" />
+              <a
+                href="https://www.instagram.com/zunnorainrajpoot7/"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Instagram"
+                className="social-icon"
+              >
+                <Instagram className="w-4 h-4" />
               </a>
-              <a href={BRAND.linkedin} target="_blank" rel="noreferrer" className="social-icon">
-                <Linkedin className="w-5 h-5" />
+              <a
+                href={BRAND.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="LinkedIn"
+                className="social-icon"
+              >
+                <Linkedin className="w-4 h-4" />
               </a>
-              <a href={`mailto:${BRAND.email}`} className="social-icon">
-                <Mail className="w-5 h-5" />
+              <a href={`mailto:${BRAND.email}`} aria-label="Email" className="social-icon">
+                <Mail className="w-4 h-4" />
               </a>
             </div>
           </div>
 
           <div>
-            <h4 className="text-white font-bold mb-6">Quick Links</h4>
-            <ul className="space-y-4">
+            <h4 className="text-sm font-semibold text-slate-950 mb-5">Navigation</h4>
+            <ul className="space-y-3 text-sm">
               {NAVIGATION.map((item) => (
                 <li key={item.path}>
-                  <Link to={item.path} className="text-slate-400 hover:text-brand-primary transition-colors flex items-center group">
+                  <Link
+                    to={item.path}
+                    className="text-slate-600 hover:text-slate-950 transition-colors inline-flex items-center group"
+                  >
                     {item.name}
-                    <ArrowUpRight className="w-3 h-3 ml-1 opacity-0 group-hover:opacity-100 transition-all" />
+                    <ArrowUpRight className="w-3 h-3 ml-1 opacity-0 group-hover:opacity-100 transition-opacity" />
                   </Link>
                 </li>
               ))}
@@ -45,42 +66,64 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="text-white font-bold mb-6">Services</h4>
-            <ul className="space-y-4">
-              <li><Link to="/services" className="text-slate-400 hover:text-brand-primary transition-colors">SEO Outreach</Link></li>
-              <li><Link to="/services" className="text-slate-400 hover:text-brand-primary transition-colors">Link Building</Link></li>
-              <li><Link to="/services" className="text-slate-400 hover:text-brand-primary transition-colors">Guest Posting</Link></li>
-              <li><Link to="/services" className="text-slate-400 hover:text-brand-primary transition-colors">Keyword Research</Link></li>
+            <h4 className="text-sm font-semibold text-slate-950 mb-5">Off-Page Focus</h4>
+            <ul className="space-y-3 text-sm">
+              <li>
+                <Link to="/services" className="text-slate-600 hover:text-slate-950 transition-colors">
+                  SEO Outreach
+                </Link>
+              </li>
+              <li>
+                <Link to="/services" className="text-slate-600 hover:text-slate-950 transition-colors">
+                  Link Building
+                </Link>
+              </li>
+              <li>
+                <Link to="/services" className="text-slate-600 hover:text-slate-950 transition-colors">
+                  Guest Posting
+                </Link>
+              </li>
+              <li>
+                <Link to="/services" className="text-slate-600 hover:text-slate-950 transition-colors">
+                  Competitor Backlink Audits
+                </Link>
+              </li>
             </ul>
           </div>
 
           <div>
-            <h4 className="text-white font-bold mb-6">Contact</h4>
-            <ul className="space-y-4">
-              <li className="flex items-center space-x-3 text-slate-400">
-                <Mail className="w-4 h-4 text-brand-primary" />
-                <span>{BRAND.email}</span>
+            <h4 className="text-sm font-semibold text-slate-950 mb-5">Contact</h4>
+            <ul className="space-y-3 text-sm">
+              <li className="flex items-center space-x-2.5 text-slate-600">
+                <Mail className="w-4 h-4 text-slate-900 shrink-0" />
+                <a href={`mailto:${BRAND.email}`} className="hover:text-slate-950 transition-colors break-all">
+                  {BRAND.email}
+                </a>
               </li>
-              <li className="flex items-center space-x-3 text-slate-400">
-                <Phone className="w-4 h-4 text-brand-primary" />
-                <span>{BRAND.whatsapp}</span>
+              <li className="flex items-center space-x-2.5 text-slate-600">
+                <Phone className="w-4 h-4 text-slate-900 shrink-0" />
+                <a
+                  href={`https://wa.me/${BRAND.whatsapp.replace(/\D/g, '')}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:text-slate-950 transition-colors"
+                >
+                  {BRAND.whatsapp}
+                </a>
               </li>
-              <li className="pt-4">
-                <p className="text-xs text-slate-500 uppercase tracking-widest font-bold">Availability</p>
-                <p className="text-white text-sm">Open for new retainers</p>
+              <li className="pt-2">
+                <p className="text-xs text-slate-400 uppercase tracking-wider font-semibold">Availability</p>
+                <p className="text-slate-900 text-sm font-medium mt-0.5">Open for new retainers</p>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-          <p className="text-slate-500 text-sm">
+        <div className="border-t border-slate-200 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+          <p>
             © {new Date().getFullYear()} {BRAND.name}. All rights reserved.
           </p>
-          <div className="flex space-x-8 text-sm text-slate-500">
-            <Link to="#" className="hover:text-white transition-colors">Privacy Policy</Link>
-            <Link to="#" className="hover:text-white transition-colors">Terms of Service</Link>
-          </div>
+          <p>{BRAND.location}</p>
         </div>
       </div>
     </footer>
