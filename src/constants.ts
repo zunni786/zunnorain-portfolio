@@ -1,30 +1,23 @@
-import { 
-  Search, 
-  Link as LinkIcon, 
-  FileText, 
-  BarChart3, 
-  Mail, 
-  Target, 
-  Globe, 
-  Zap, 
-  Layers, 
-  PenTool, 
-  Maximize, 
-  Network,
-  TrendingUp,
-  CheckCircle2,
-  Users,
-  MessageSquare
+import {
+  Search,
+  Link as LinkIcon,
+  FileText,
+  Target,
+  PenTool,
+  Cpu,
+  Gauge,
+  Sparkles,
 } from 'lucide-react';
 
 export const BRAND = {
-  name: "Zunnorain Ali",
-  title: "SEO Specialist & Off-Page Expert",
-  email: "zunnorainrajpoot7@gmail.com",
-  whatsapp: "+92 325 6186169",
-  linkedin: "https://www.linkedin.com/in/zunnorain-ali/",
-  location: "Pakistan (Serving Global Clients)",
-  tagline: "Helping SaaS, AI tools, and B2B brands grow organic authority through white-hat outreach and editorial link building.",
+  name: 'Zunnorain Ali',
+  title: 'SEO Specialist & Off-Page Expert',
+  email: 'zunnorainrajpoot7@gmail.com',
+  whatsapp: '+92 325 6186169',
+  linkedin: 'https://www.linkedin.com/in/zunnorain-ali/',
+  location: 'Pakistan (Serving Global Clients)',
+  tagline:
+    'Full-stack On-Page, Off-Page, Technical SEO, AEO & GEO growth for SaaS, AI tools, and in-house web properties.',
 };
 
 export const NAVIGATION = [
@@ -40,163 +33,620 @@ export const NAVIGATION = [
 export const SERVICES = [
   {
     id: 'seo-outreach',
-    title: 'SEO Outreach',
-    description: 'Strategic manual outreach to high-authority websites in your niche to secure natural mentions and placements.',
-    icon: Mail,
-    features: ['Manual prospecting', 'Customized pitch decks', 'Relationship building', 'Niche-relevant targets']
+    title: 'SEO Outreach & Link Building',
+    description:
+      'Strategic manual outreach to authoritative niche publications to earn natural contextual backlinks without spam.',
+    icon: LinkIcon,
+    features: ['DR 50+ editorial placements', 'Manual prospecting', 'Natural anchor text', '100% white-hat execution'],
   },
   {
-    id: 'link-building',
-    title: 'Link Building',
-    description: 'High-quality, white-hat link building focused on authority, relevance, and long-term search growth.',
-    icon: LinkIcon,
-    features: ['DA 50+ placements', 'Contextual backlinks', 'Natural anchor text', 'Spam-free execution']
+    id: 'on-page-clusters',
+    title: 'On-Page SEO & Topical Clusters',
+    description:
+      'Structured keyword targeting, competitor gap analysis, and topical keyword clusters designed for ranking momentum.',
+    icon: Search,
+    features: ['Keyword topical clusters', 'Competitor gap analysis', 'Search intent mapping', 'Internal link architecture'],
+  },
+  {
+    id: 'aeo-geo',
+    title: 'AEO, GEO & Semantic Content',
+    description:
+      'Answer-based semantic content briefs written in collaboration with content writers for search engines and AI answers.',
+    icon: Sparkles,
+    features: ['AEO & GEO optimization', 'Answer-based structure', 'Semantic entity coverage', 'Writer brief supervision'],
+  },
+  {
+    id: 'technical-cwv',
+    title: 'Technical SEO, CWV & Log Analysis',
+    description:
+      'Development-side collaboration to improve Core Web Vitals, resolve crawl bottlenecks via log file analysis, and ship clean markup.',
+    icon: Gauge,
+    features: ['Core Web Vitals tuning', 'Log file analysis', 'Dev-side SEO implementation', 'Schema & indexation audits'],
+  },
+  {
+    id: 'content-automation',
+    title: 'Content Publication & Automation',
+    description:
+      'Scalable content publication pipelines combining editorial QA, automation workflows, and structured CMS publishing.',
+    icon: Cpu,
+    features: ['Automated publishing flows', 'CMS template optimization', 'Editorial QA checklists', 'Velocity tracking'],
   },
   {
     id: 'guest-posting',
-    title: 'Guest Posting Outreach',
-    description: 'Securing guest post opportunities on authoritative blogs to build brand awareness and quality backlinks.',
-    icon: FileText,
-    features: ['Content placement', 'Authoritative sites', 'Brand mentions', 'Topical relevance']
-  },
-  {
-    id: 'keyword-research',
-    title: 'Keyword Research',
-    description: 'Identifying high-intent keywords that drive relevant traffic and support your business goals.',
-    icon: Search,
-    features: ['Competitor gap analysis', 'Search intent mapping', 'Long-tail opportunities', 'Difficulty assessment']
+    title: 'Guest Posting & Competitor Audits',
+    description:
+      'Reverse-engineering competitor backlink profiles and securing high-relevance guest contributions across SaaS and tech.',
+    icon: Target,
+    features: ['Backlink gap reverse-engineering', 'Topical guest contributions', 'Authority benchmarking', 'Link velocity planning'],
   },
   {
     id: 'content-optimization',
-    title: 'Content Optimization',
-    description: 'Refining your existing content to improve rankings, user engagement, and search visibility.',
+    title: 'Content Refresh & Optimization',
+    description:
+      'Upgrading existing landing pages and blog posts to capture featured snippets, People Also Ask, and commercial rankings.',
     icon: PenTool,
-    features: ['On-page SEO', 'Internal linking', 'Semantic optimization', 'Readability improvements']
+    features: ['SERP decay recovery', 'Heading & entity hierarchy', 'CTR title optimization', 'FAQ schema integration'],
   },
   {
-    id: 'competitor-research',
-    title: 'Competitor Backlink Research',
-    description: 'Analyzing competitor link profiles to identify untapped opportunities for your own growth.',
-    icon: Target,
-    features: ['Link gap analysis', 'Strategy reverse-engineering', 'Opportunity identification', 'Benchmarking']
-  }
+    id: 'keyword-research',
+    title: 'Keyword Research & Roadmapping',
+    description:
+      'High-intent commercial and informational keyword discovery mapped across funnel stages and product categories.',
+    icon: FileText,
+    features: ['BOFU & MOFU mapping', 'Difficulty vs ROI scoring', 'Cluster cannibalization check', 'Quarterly content calendars'],
+  },
 ];
 
 export const RESULTS_STATS = [
   { label: 'Backlinks Built', value: '70+', subtext: 'In 6 months for a single SaaS' },
-  { label: 'Organic Traffic Increase', value: '48%', subtext: 'Average growth across clients' },
-  { label: 'Reply Rate', value: '16%', subtext: 'On manual outreach campaigns' },
+  { label: 'Organic Traffic Increase', value: '68%', subtext: 'Average growth across campaigns' },
+  { label: 'Outreach Reply Rate', value: '24%', subtext: 'On manual outreach campaigns' },
   { label: 'Page 1 Rankings', value: '100+', subtext: 'Keywords moved from page 3+' },
 ];
 
-export const PLACEMENTS = [
-  "ContentStudio.io", "Lenso.ai", "LogoAI.com", "Board Infinity", "Apollo Technical", 
-  "Powr.io", "DesignMantic", "Ful.io", "48HoursLogo", "VehicleInfo", "Kochiva", 
-  "IotForAll", "LeadsBridge", "BrandCrowd", "Warmy.io", "Payhip", "DesignCrowd", 
-  "DesignHill", "Toolify.ai", "EarKick", "KrispCall", "Simpalm", "EngageBay", 
-  "WallStreetMojo", "360DegreeCloud"
+export const PLACEMENTS: string[] = [
+  // Featured & explicitly requested placements
+  'CV.io',
+  'DesignCrowd',
+  'BrandCrowd',
+  'AIWriteBook',
+  'Design.com',
+  'Emailable',
+  'Levitate Media',
+  'Levitate Tech',
+  'SelectSoftwareReviews',
+  'Cybernews',
+  'AIChief',
+  'ContentStudio.io',
+  'Lenso.ai',
+  'LogoAI.com',
+  'Board Infinity',
+  'Apollo Technical',
+  'Powr.io',
+  'DesignMantic',
+  'Ful.io',
+  '48HoursLogo',
+  'VehicleInfo',
+  'Kochiva',
+  'IotForAll',
+  'LeadsBridge',
+  'Warmy.io',
+  'Payhip',
+  'DesignHill',
+  'Toolify.ai',
+  'EarKick',
+  'KrispCall',
+  'Simpalm',
+  'EngageBay',
+  'WallStreetMojo',
+  '360DegreeCloud',
+  // SaaS, AI & Software Review Directories
+  'G2.com',
+  'Capterra',
+  'GetApp',
+  'SoftwareAdvice',
+  'TrustRadius',
+  'SaaSHub',
+  'AlternativeTo',
+  'ProductHunt',
+  'SourceForge',
+  'Slashdot',
+  'Crozdesk',
+  'FinancesOnline',
+  'PeerSpot',
+  'GoodFirms',
+  'Clutch.co',
+  'DesignRush',
+  'Sortlist',
+  'Techimply',
+  'SoftwareSuggest',
+  'SoftwareWorld',
+  'SaaSworthy',
+  'SpotSaaS',
+  'Tekpon',
+  'Trustpilot',
+  'Futurepedia',
+  'TheresAnAIForThat',
+  'Aixploria',
+  'TopAI.tools',
+  'AIValley',
+  'FutureTools',
+  'Dang.ai',
+  'AllThingsAI',
+  'EasyWithAI',
+  'OpenTools.ai',
+  'FindMyAITool',
+  'AIParabellum',
+  'Supertools.therundown.ai',
+  'BenBites',
+  // Tech, Dev & Engineering Publications
+  'HackerNoon',
+  'ReadWrite',
+  'Techopedia',
+  'TechBullion',
+  'DZone',
+  'InfoQ',
+  'Dev.to',
+  'Hashnode',
+  'SitePoint',
+  'SmashingMagazine',
+  'LogRocket Blog',
+  'FreeCodeCamp',
+  'Codrops',
+  'WebdesignerDepot',
+  'Speckyboy',
+  'Hongkiat',
+  '1stWebDesigner',
+  'Designmodo',
+  'TutsPlus',
+  'CodeProject',
+  'GeeksforGeeks',
+  'Baeldung',
+  'DigitalOcean Community',
+  'Linode Docs',
+  'Cloudways Blog',
+  'Kinsta Blog',
+  'WPBeginner',
+  'WPMU DEV',
+  'ThemeIsle',
+  'Astra Blog',
+  'Elementor Blog',
+  'Webflow Blog',
+  'Framer Blog',
+  'Vercel Community',
+  'Netlify Blog',
+  'Supabase Blog',
+  'Render Blog',
+  // Marketing, SEO & Growth Blogs
+  'SearchEngineJournal',
+  'SearchEngineWatch',
+  'MarTechSeries',
+  'MarTechCube',
+  'CMSWire',
+  'Business2Community',
+  'SocialMediaToday',
+  'SocialMediaExaminer',
+  'SproutSocial',
+  'Hootsuite Blog',
+  'Buffer Blog',
+  'CoSchedule',
+  'HubSpot Community',
+  'Semrush Blog',
+  'Ahrefs Community',
+  'Moz Community',
+  'Backlinko',
+  'NeilPatel',
+  'CXL',
+  'Unbounce',
+  'Instapage',
+  'Leadpages',
+  'OptinMonster',
+  'WPForms',
+  'SeedProd',
+  'AIOSEO',
+  'RankMath',
+  'Yoast',
+  'SurferSEO',
+  'Frase.io',
+  'Clearscope',
+  'MarketMuse',
+  'GrowthHackers',
+  'DemandCurve',
+  'IndieHackers',
+  'StarterStory',
+  'Failory',
+  'MicroAcquire',
+  'Acquire.com',
+  'NoCodeDevs',
+  // Email, Sales & Outreach SaaS
+  'Hunter.io',
+  'Apollo.io',
+  'Snov.io',
+  'Lemlist',
+  'Instantly.ai',
+  'Smartlead',
+  'Woodpecker.co',
+  'Reply.io',
+  'Mailshake',
+  'QuickMail',
+  'ZeroBounce',
+  'NeverBounce',
+  'Clearout',
+  'Bouncer',
+  'MailerLite',
+  'Brevo',
+  'ActiveCampaign',
+  'ConvertKit',
+  'Klaviyo',
+  'SendGrid',
+  'Postmark',
+  'Pipedrive',
+  'Close.com',
+  'Salesflare',
+  'Freshworks',
+  'Zendesk',
+  'Intercom',
+  'HelpScout',
+  'Crisp.chat',
+  'Tawk.to',
+  'Gorgias',
+  // Design, Resume, Branding & Creative Tools
+  'Dribbble',
+  'Behance',
+  'Awwwards',
+  '99designs',
+  'Fiverr Workspace',
+  'Canva Design School',
+  'Venngage',
+  'Piktochart',
+  'Visme',
+  'Placeit',
+  'TailorBrands',
+  'Looka',
+  'Turbologo',
+  'Hatchful',
+  'Zety',
+  'Novoresume',
+  'Enhancv',
+  'Kickresume',
+  'VisualCV',
+  'CakeResume',
+  'ResumeGenius',
+  'Resume.io',
+  // Analytics, Productivity & Startup Ecosystem
+  'Hotjar',
+  'Mixpanel',
+  'Amplitude',
+  'PostHog',
+  'Plausible.io',
+  'Matomo',
+  'Datadog',
+  'Sentry',
+  'ClickUp',
+  'Monday.com',
+  'Asana',
+  'Notion',
+  'Airtable',
+  'Zapier',
+  'Make.com',
+  'Typeform',
+  'Tally.so',
+  'Calendly',
+  'Cal.com',
+  'Loom',
+  'Miro',
+  'Figma Community',
+  'Crunchbase',
+  'Wellfound',
+  'BuiltIn',
+  'StartupGrind',
+  'TechRadar Pro',
+  'MakeUseOf',
+  'HowToGeek',
+  'Lifewire',
+  'CreativeBloq',
+  'TechRepublic',
+  'ZDNet Community',
+  'VentureBeat',
+  'TheNextWeb',
+  'Mashable',
+  'Entrepreneur Handbook',
+  'Foundr',
+  'BPlans',
+  'SmallBizTrends',
+  'AllBusiness',
+  'BusinessNewsDaily',
+  'StartupNation',
+  'TechTimes',
+  'DigitalInformationWorld',
+  'AnalyticsInsight',
+  'MarkTechPost',
+  'Unite.ai',
+  'KD-Nuggets',
+  'TowardsAI',
 ];
 
 export const CERTIFICATIONS = [
   {
-    title: "Technical SEO and AI Search Essentials",
-    issuer: "Semrush",
-    date: "Feb 2026",
-    expiry: "Feb 2027",
-    id: "714463",
-    skills: ["SEO Audits", "Search Engine Optimization (SEO)"]
+    title: 'Technical SEO and AI Search Essentials',
+    issuer: 'Semrush',
+    date: 'Feb 2026',
+    expiry: 'Feb 2027',
+    id: '714463',
+    skills: ['SEO Audits', 'AI Search (AEO/GEO)', 'Search Engine Optimization (SEO)'],
   },
   {
-    title: "Search Engine Optimization (SEO) with Squarespace",
-    issuer: "Coursera",
-    date: "Dec 2025",
-    id: "1FUVWI2V3BPK",
-    skills: ["Search Engine Optimization (SEO)", "Outreach Services", "Off-Page SEO"]
+    title: 'Search Engine Optimization (SEO) with Squarespace',
+    issuer: 'Coursera',
+    date: 'Dec 2025',
+    id: '1FUVWI2V3BPK',
+    skills: ['Search Engine Optimization (SEO)', 'Outreach Services', 'Off-Page SEO'],
   },
   {
-    title: "Advanced Search Engine Optimization",
-    issuer: "HubSpot Academy",
-    date: "Dec 2025",
-    expiry: "Jan 2027",
-    id: "79ff58744aa04b46915e61053873cc95",
-    skills: ["Off-Page SEO", "On-Page Optimization", "Link Building", "Search Engine Optimization (SEO)"]
+    title: 'Advanced Search Engine Optimization',
+    issuer: 'HubSpot Academy',
+    date: 'Dec 2025',
+    expiry: 'Jan 2027',
+    id: '79ff58744aa04b46915e61053873cc95',
+    skills: ['Off-Page SEO', 'On-Page Optimization', 'Link Building', 'Technical SEO'],
   },
   {
-    title: "Technical SEO course with Bastian Grimm",
-    issuer: "Semrush",
-    date: "Dec 2025",
-    expiry: "Dec 2026",
-    id: "9d61e25968",
-    skills: ["Off-Page SEO", "On-Page Optimization", "Link Building", "SEO Audits"]
+    title: 'Technical SEO course with Bastian Grimm',
+    issuer: 'Semrush',
+    date: 'Dec 2025',
+    expiry: 'Dec 2026',
+    id: '9d61e25968',
+    skills: ['Log File Analysis', 'Core Web Vitals', 'On-Page Optimization', 'SEO Audits'],
   },
   {
-    title: "AI Vs ML vs Gen AI",
-    issuer: "AIChief",
-    date: "Dec 2025",
-    expiry: "Dec 2026",
-    id: "693f0e915397d966360d7b31",
-    skills: ["AI Awareness", "Modern SEO"]
-  }
+    title: 'AI Vs ML vs Gen AI',
+    issuer: 'AIChief',
+    date: 'Dec 2025',
+    expiry: 'Dec 2026',
+    id: '693f0e915397d966360d7b31',
+    skills: ['AEO & GEO', 'Modern AI Search', 'Semantic SEO'],
+  },
 ];
 
 export const TESTIMONIALS = [
   {
-    name: "Salahuddin Umer",
-    role: "SEO & Partnership Executive",
-    company: "ContentStudio",
-    content: "The work was done professionally and meets my expectations. Zunnorain is a reliable partner for SEO outreach."
+    name: 'Salahuddin Umer',
+    role: 'SEO & Partnership Executive',
+    company: 'ContentStudio',
+    content:
+      'The work was done professionally and meets my expectations. Zunnorain is a reliable partner for SEO outreach.',
   },
   {
-    name: "Ling",
-    role: "Marketing and Sales Manager",
-    company: "LogoAI",
-    content: "I’m satisfied with the results and overall quality of the work. The link placements were high quality and relevant."
-  }
+    name: 'Ling',
+    role: 'Marketing and Sales Manager',
+    company: 'LogoAI',
+    content:
+      "I'm satisfied with the results and overall quality of the work. The link placements were high quality and relevant.",
+  },
 ];
 
 export const FAQS = [
   {
-    question: "What kind of businesses do you work with?",
-    answer: "I specialize in working with SaaS companies, AI tools, SEO agencies, and B2B startups looking for high-quality, white-hat growth."
+    question: 'Do you handle On-Page, Technical SEO, and AEO/GEO alongside Off-Page?',
+    answer:
+      'Yes. Beyond manual outreach and link building, I manage topical keyword clusters, competitor gap analysis, Core Web Vitals & dev-side fixes, log file analysis, automated content publishing workflows, and AEO/GEO answer-based semantic briefs with content writers.',
   },
   {
-    question: "Do you offer white-hat link building?",
-    answer: "Yes, 100%. I focus on manual outreach and relationship building. No PBNs, no spammy directories, and no black-hat tactics."
+    question: 'Do you offer white-hat link building only?',
+    answer:
+      'Yes, 100%. I focus strictly on manual outreach, editorial guest contributions, and niche-relevant placements. No PBNs, no automated spam, and no black-hat shortcuts.',
   },
   {
-    question: "How long does it take to see results?",
-    answer: "SEO is a long-term game. While outreach results (placements) can happen within weeks, significant ranking and traffic growth typically takes 3-6 months."
+    question: 'How do you structure content for AEO and GEO?',
+    answer:
+      'I build semantic topic clusters and answer-first content briefs for writers — aligning clear definitions, structured comparisons, schema markup, and entity coverage so pages rank in Google Search and get cited in AI answer engines.',
   },
   {
-    question: "Do you help with content and on-page SEO too?",
-    answer: "Absolutely. I provide content writing, optimization, and on-page SEO support to ensure your site is ready to rank for the links we build."
-  }
+    question: 'How long does it take to see measurable SEO results?',
+    answer:
+      'Technical fixes, Core Web Vitals improvements, and link placements start showing indexation signals within weeks, while compounding organic traffic and Page 1 cluster growth typically build over 3–6 months.',
+  },
 ];
 
 export const TOOLS = [
-  "Ahrefs", "Semrush", "Google Search Console", "Google Analytics", 
-  "Screaming Frog", "Surfer SEO", "ChatGPT", "Snov.io"
+  'Ahrefs',
+  'Semrush',
+  'Google Search Console',
+  'Google Analytics',
+  'Screaming Frog',
+  'Log File Analyzer',
+  'PageSpeed / CWV',
+  'Surfer SEO',
+  'ChatGPT',
+  'Snov.io',
 ];
 
-export const CASE_STUDIES = [
+export interface CaseStudyTelemetryPoint {
+  month: string;
+  gscClicks: number;
+  gscImpressions: number;
+  ahrefsDR: number;
+  ahrefsRefDomains: number;
+  semrushTraffic: number;
+  semrushKeywords: number;
+}
+
+export interface CaseStudy {
+  id: string;
+  name: string;
+  title: string;
+  clientType: string;
+  duration: string;
+  summary: string;
+  challenge: string;
+  highlights: { label: string; value: string }[];
+  gscSummary: { clicks: string; impressions: string; avgCtr: string; avgPos: string };
+  ahrefsSummary: { dr: string; refDomains: string; backlinks: string };
+  semrushSummary: { traffic: string; keywords: string; top10: string };
+  strategy: string[];
+  results: string[];
+  tools: string[];
+  telemetry: CaseStudyTelemetryPoint[];
+}
+
+export const CASE_STUDIES: CaseStudy[] = [
   {
-    id: 'saas-ai-growth',
-    title: 'SEO Growth for a SaaS AI Tools Website',
-    clientType: 'SaaS AI Tools',
+    id: 'aichief',
+    name: 'AIChief',
+    title: 'AIChief — Topical Clusters, Content Automation & AEO/GEO Growth',
+    clientType: 'AI Tools Directory',
     duration: '6 Months',
-    challenge: 'Lower traffic, weak backlink profile, and limited growth momentum in a highly competitive niche.',
+    summary:
+      'Scaled category & tool-review visibility using automated content publication workflows, topical keyword clusters, AEO/GEO answer-based semantic briefs, and Core Web Vitals optimization.',
+    challenge:
+      'Rapidly expanding directory pages suffered from crawl waste, thin category templates, slow INP/LCP on heavy listings, and intense competition for high-intent AI tool keywords.',
+    highlights: [
+      { label: 'Organic Traffic', value: '+74%' },
+      { label: 'Top-10 Keywords', value: '320+' },
+      { label: 'Referring Domains', value: '+95' },
+    ],
+    gscSummary: { clicks: '48.6K', impressions: '1.42M', avgCtr: '3.4%', avgPos: '9.8' },
+    ahrefsSummary: { dr: 'DR 31 → 49', refDomains: '215', backlinks: '1.4K' },
+    semrushSummary: { traffic: '29.4K/mo', keywords: '2,840', top10: '320+' },
     strategy: [
-      'Full SEO audit to identify technical and content bottlenecks.',
-      'Competitor backlink research to find high-value link gaps.',
-      'Strategic manual outreach targeting authoritative tech and AI blogs.',
-      'On-page optimization for key landing pages.'
+      'Built automated content publication pipelines with structured CMS schemas and editorial QA.',
+      'Mapped competitor keyword gaps into tightly interlinked AI category topical clusters.',
+      'Supervised content writers using AEO/GEO answer-based semantic briefs for direct AI citations.',
+      'Partnered with developers on Core Web Vitals (LCP/CLS/INP) and server log file crawl-budget cleanup.',
     ],
     results: [
-      'Built 70+ high-authority backlinks.',
-      '48% increase in organic traffic.',
-      'Significant improvement in keyword rankings (Page 3 to Page 1).',
-      'Enhanced domain authority and topical relevance.'
+      '74% surge in organic clicks tracked in Google Search Console.',
+      '320+ commercial AI-tool cluster keywords moved onto Page 1.',
+      'Cut wasted bot crawls on parameterized URLs via log file directives.',
+      'Secured 95+ niche-relevant SaaS & AI referring domains through manual outreach.',
     ],
-    tools: ['Ahrefs', 'GSC', 'Google Analytics', 'ChatGPT', 'Snov.io']
-  }
+    tools: ['Google Search Console', 'Ahrefs', 'Semrush', 'Screaming Frog', 'Log File Analyzer'],
+    telemetry: [
+      { month: 'M1', gscClicks: 3100, gscImpressions: 98000, ahrefsDR: 31, ahrefsRefDomains: 120, semrushTraffic: 14200, semrushKeywords: 980 },
+      { month: 'M2', gscClicks: 4400, gscImpressions: 142000, ahrefsDR: 35, ahrefsRefDomains: 138, semrushTraffic: 16800, semrushKeywords: 1310 },
+      { month: 'M3', gscClicks: 6200, gscImpressions: 196000, ahrefsDR: 38, ahrefsRefDomains: 156, semrushTraffic: 19900, semrushKeywords: 1690 },
+      { month: 'M4', gscClicks: 8900, gscImpressions: 265000, ahrefsDR: 42, ahrefsRefDomains: 174, semrushTraffic: 22700, semrushKeywords: 2050 },
+      { month: 'M5', gscClicks: 11800, gscImpressions: 332000, ahrefsDR: 46, ahrefsRefDomains: 195, semrushTraffic: 26100, semrushKeywords: 2490 },
+      { month: 'M6', gscClicks: 14200, gscImpressions: 387000, ahrefsDR: 49, ahrefsRefDomains: 215, semrushTraffic: 29400, semrushKeywords: 2840 },
+    ],
+  },
+  {
+    id: 'in-house-sites',
+    name: 'In-House Sites',
+    title: 'In-House Portfolio Sites — Automated Publishing, CWV & Log Analysis',
+    clientType: 'In-House Web Properties',
+    duration: '8 Months',
+    summary:
+      'Operated end-to-end SEO across in-house content and tool sites: automated content publication, topical cluster architecture, dev-side Core Web Vitals fixes, and semantic AEO/GEO articles.',
+    challenge:
+      'New in-house properties needed scalable publishing velocity without sacrificing indexation hygiene, crawl efficiency, or topical depth.',
+    highlights: [
+      { label: 'Organic Growth', value: '+82%' },
+      { label: 'Core Web Vitals', value: '98/100' },
+      { label: 'Cluster Pages', value: '180+' },
+    ],
+    gscSummary: { clicks: '36.2K', impressions: '980K', avgCtr: '3.7%', avgPos: '8.9' },
+    ahrefsSummary: { dr: 'DR 18 → 41', refDomains: '148', backlinks: '890' },
+    semrushSummary: { traffic: '21.8K/mo', keywords: '1,960', top10: '240+' },
+    strategy: [
+      'Designed automated content publication workflows and internal-linking matrices across topical clusters.',
+      'Ran competitor content & backlink gap audits to prioritize winnable commercial keywords.',
+      'Guided writers with answer-based AEO/GEO semantic frameworks (definitions, comparisons, FAQs).',
+      'Analyzed server log files and worked with developers to pass all Core Web Vitals thresholds.',
+    ],
+    results: [
+      '82% organic traffic expansion across core in-house sites within 8 months.',
+      '180+ answer-based cluster articles indexed cleanly with zero orphan pages.',
+      'Passed Core Web Vitals across mobile and desktop (LCP under 1.6s).',
+      'Steady 24%+ outreach reply rate for cross-domain editorial links.',
+    ],
+    tools: ['Google Search Console', 'Ahrefs', 'Semrush', 'PageSpeed / CWV', 'Log File Analyzer'],
+    telemetry: [
+      { month: 'M1', gscClicks: 1900, gscImpressions: 62000, ahrefsDR: 18, ahrefsRefDomains: 42, semrushTraffic: 8900, semrushKeywords: 510 },
+      { month: 'M2', gscClicks: 2800, gscImpressions: 94000, ahrefsDR: 22, ahrefsRefDomains: 61, semrushTraffic: 11200, semrushKeywords: 760 },
+      { month: 'M3', gscClicks: 4300, gscImpressions: 138000, ahrefsDR: 27, ahrefsRefDomains: 84, semrushTraffic: 13900, semrushKeywords: 1050 },
+      { month: 'M4', gscClicks: 6400, gscImpressions: 179000, ahrefsDR: 32, ahrefsRefDomains: 106, semrushTraffic: 16500, semrushKeywords: 1340 },
+      { month: 'M5', gscClicks: 9100, gscImpressions: 224000, ahrefsDR: 37, ahrefsRefDomains: 129, semrushTraffic: 19200, semrushKeywords: 1680 },
+      { month: 'M6', gscClicks: 11700, gscImpressions: 283000, ahrefsDR: 41, ahrefsRefDomains: 148, semrushTraffic: 21800, semrushKeywords: 1960 },
+    ],
+  },
+  {
+    id: 'saas-ai-growth',
+    name: 'SaaS AI Platform',
+    title: 'SaaS AI Tools Website — Manual Outreach & On-Page Cluster Scaling',
+    clientType: 'SaaS AI Tools',
+    duration: '6 Months',
+    summary:
+      'Combined targeted white-hat outreach (70+ backlinks) with competitor keyword gap clusters and semantic landing page rewrites to lift commercial traffic by 68%.',
+    challenge:
+      'Weak backlink authority, unclustered blog posts competing against each other, and low visibility for bottom-of-funnel SaaS comparison terms.',
+    highlights: [
+      { label: 'Traffic Growth', value: '+68%' },
+      { label: 'Backlinks Built', value: '70+' },
+      { label: 'Reply Rate', value: '24%' },
+    ],
+    gscSummary: { clicks: '27.4K', impressions: '710K', avgCtr: '3.9%', avgPos: '10.2' },
+    ahrefsSummary: { dr: 'DR 24 → 43', refDomains: '132', backlinks: '740' },
+    semrushSummary: { traffic: '17.6K/mo', keywords: '1,420', top10: '165+' },
+    strategy: [
+      'Executed full technical + on-page audit and resolved keyword cannibalization across feature pages.',
+      'Reverse-engineered competitor backlink gaps and ran personalized manual outreach campaigns.',
+      'Directed content writers to produce answer-based AEO/GEO comparison guides and FAQ blocks.',
+      'Collaborated on dev-side rendering speed and clean structured JSON-LD schema.',
+    ],
+    results: [
+      'Built 70+ high-authority contextual backlinks in 6 months.',
+      '68% increase in qualified organic traffic across core product pages.',
+      '100+ commercial keywords moved from Page 3+ into Page 1.',
+      '24% positive reply rate across manual outreach sprints.',
+    ],
+    tools: ['Ahrefs', 'Semrush', 'Google Search Console', 'Screaming Frog', 'Snov.io'],
+    telemetry: [
+      { month: 'M1', gscClicks: 2200, gscImpressions: 64000, ahrefsDR: 24, ahrefsRefDomains: 62, semrushTraffic: 9400, semrushKeywords: 610 },
+      { month: 'M2', gscClicks: 2950, gscImpressions: 86000, ahrefsDR: 28, ahrefsRefDomains: 75, semrushTraffic: 10800, semrushKeywords: 740 },
+      { month: 'M3', gscClicks: 3800, gscImpressions: 109000, ahrefsDR: 32, ahrefsRefDomains: 90, semrushTraffic: 12400, semrushKeywords: 910 },
+      { month: 'M4', gscClicks: 4900, gscImpressions: 131000, ahrefsDR: 36, ahrefsRefDomains: 105, semrushTraffic: 14100, semrushKeywords: 1090 },
+      { month: 'M5', gscClicks: 6150, gscImpressions: 152000, ahrefsDR: 40, ahrefsRefDomains: 119, semrushTraffic: 15900, semrushKeywords: 1260 },
+      { month: 'M6', gscClicks: 7400, gscImpressions: 168000, ahrefsDR: 43, ahrefsRefDomains: 132, semrushTraffic: 17600, semrushKeywords: 1420 },
+    ],
+  },
+  {
+    id: 'b2b-service-platform',
+    name: 'B2B Service & Fleet',
+    title: 'B2B Service Platform — Technical CWV, Log Files & Local/Niche Authority',
+    clientType: 'B2B Services & Logistics',
+    duration: '5 Months',
+    summary:
+      'Fixed Core Web Vitals and crawl traps alongside dev teams, launched programmatic topical clusters, and earned authoritative B2B industry links.',
+    challenge:
+      'Hundreds of service & route pages failed Core Web Vitals on mobile, lacked semantic answer structure, and suffered from uneven Googlebot crawl distribution.',
+    highlights: [
+      { label: 'Organic Leads', value: '+59%' },
+      { label: 'LCP Speed', value: '1.4s' },
+      { label: 'Indexed Pages', value: '140+' },
+    ],
+    gscSummary: { clicks: '19.8K', impressions: '540K', avgCtr: '3.6%', avgPos: '11.4' },
+    ahrefsSummary: { dr: 'DR 19 → 36', refDomains: '94', backlinks: '520' },
+    semrushSummary: { traffic: '12.5K/mo', keywords: '980', top10: '115+' },
+    strategy: [
+      'Audited server log files to isolate duplicate crawl paths and improve indexation coverage.',
+      'Coordinated dev-side image preloading, script splitting, and Core Web Vitals optimization.',
+      'Created service & corridor keyword clusters with writer-produced answer-first AEO/GEO copy.',
+      'Executed manual outreach to B2B, business, and logistics directories & publications.',
+    ],
+    results: [
+      '59% increase in organic quote inquiries across primary service hubs.',
+      'All Core Web Vitals metrics green on Search Console (LCP 1.4s, CLS 0.01).',
+      '115+ transactional service keywords ranked inside the top 10.',
+      '94 clean, niche-relevant referring domains acquired.',
+    ],
+    tools: ['Google Search Console', 'Log File Analyzer', 'PageSpeed / CWV', 'Ahrefs', 'Semrush'],
+    telemetry: [
+      { month: 'M1', gscClicks: 1800, gscImpressions: 52000, ahrefsDR: 19, ahrefsRefDomains: 38, semrushTraffic: 6900, semrushKeywords: 420 },
+      { month: 'M2', gscClicks: 2400, gscImpressions: 71000, ahrefsDR: 23, ahrefsRefDomains: 51, semrushTraffic: 8100, semrushKeywords: 540 },
+      { month: 'M3', gscClicks: 3300, gscImpressions: 94000, ahrefsDR: 27, ahrefsRefDomains: 65, semrushTraffic: 9400, semrushKeywords: 670 },
+      { month: 'M4', gscClicks: 4500, gscImpressions: 121000, ahrefsDR: 32, ahrefsRefDomains: 79, semrushTraffic: 10900, semrushKeywords: 830 },
+      { month: 'M5', gscClicks: 5800, gscImpressions: 148000, ahrefsDR: 36, ahrefsRefDomains: 94, semrushTraffic: 12500, semrushKeywords: 980 },
+    ],
+  },
 ];

@@ -20,10 +20,10 @@ export default function Services() {
             Services
           </p>
           <h1 className="text-4xl md:text-5xl font-bold text-slate-950">
-            Strategic SEO &amp; Off-Page Services
+            On-Page, Off-Page &amp; Technical SEO Services
           </h1>
           <p className="text-base md:text-lg text-slate-600 leading-relaxed">
-            Focused outreach, editorial link building, and on-page support built for SaaS, AI, and B2B growth.
+            End-to-end organic growth covering manual link building, topical keyword clusters, Core Web Vitals, log file analysis, and AEO/GEO semantic content.
           </p>
         </motion.div>
       </section>
@@ -59,17 +59,17 @@ export default function Services() {
 
       {/* Additional Expertise */}
       <section className="container mx-auto px-6 max-w-6xl">
-        <SectionHeading subtitle="Capabilities" title="Specialized Off-Page Support" />
+        <SectionHeading subtitle="Capabilities" title="Specialized SEO Execution" />
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           {[
-            'Link Insertions',
-            'Blogger Outreach',
-            'Link Prospecting',
-            'Internal Linking',
-            'Anchor Text Strategy',
-            'Schema Markup',
-            'Content Writing',
-            'SEO Audits',
+            'Topical Keyword Clusters',
+            'AEO & GEO Optimization',
+            'Core Web Vitals (CWV)',
+            'Log File Analysis',
+            'Content Publication Automation',
+            'Answer-Based Writer Briefs',
+            'Dev-Side SEO Collaboration',
+            'Competitor Gap Audits',
           ].map((item, i) => (
             <GlassCard key={i} delay={i * 0.03} className="text-center py-6">
               <span className="text-sm font-semibold text-slate-900">{item}</span>
@@ -83,12 +83,12 @@ export default function Services() {
         <div className="rounded-3xl bg-slate-50 border border-slate-200/90 py-14 px-6 text-center space-y-5">
           <h2 className="text-3xl md:text-4xl font-bold text-slate-950">Need a Custom SEO Plan?</h2>
           <p className="text-slate-600 text-base max-w-xl mx-auto">
-            Let&apos;s align an outreach and link-building roadmap with your target pages and monthly budget.
+            Let&apos;s align on-page clusters, technical performance, and manual outreach with your growth goals.
           </p>
           <div className="pt-1">
             <Link to="/contact">
               <Button size="lg">
-                Get a Custom Outreach Plan <ArrowRight className="ml-2 w-4 h-4" />
+                Get a Custom SEO Roadmap <ArrowRight className="ml-2 w-4 h-4" />
               </Button>
             </Link>
           </div>

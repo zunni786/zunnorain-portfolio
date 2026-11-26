@@ -1,12 +1,21 @@
+import { useState, useMemo } from 'react';
 import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
-import { TrendingUp, ArrowRight } from 'lucide-react';
+import { TrendingUp, ArrowRight, Search } from 'lucide-react';
 import { PLACEMENTS, RESULTS_STATS } from '@/src/constants';
 import GlassCard from '@/src/components/GlassCard';
 import SectionHeading from '@/src/components/SectionHeading';
 import Button from '@/src/components/Button';
 
 export default function Results() {
+  const [searchQuery, setSearchQuery] = useState('');
+
+  const filteredPlacements = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return PLACEMENTS;
+    return PLACEMENTS.filter((domain) => domain.toLowerCase().includes(q));
+  }, [searchQuery]);
+
   return (
     <div className="bg-white pb-24 space-y-24">
       {/* Header */}
@@ -21,7 +30,7 @@ export default function Results() {
           </p>
           <h1 className="text-4xl md:text-5xl font-bold text-slate-950">The Proof is in the Data</h1>
           <p className="text-base md:text-lg text-slate-600 leading-relaxed">
-            A transparent look at the authority placements, reply rates, and organic growth delivered for clients.
+            A transparent look at the authority placements, reply rates, and organic growth delivered across campaigns.
           </p>
         </motion.div>
       </section>
@@ -43,12 +52,27 @@ export default function Results() {
 
       {/* Placement Highlights */}
       <section className="container mx-auto px-6 max-w-6xl">
-        <SectionHeading subtitle="Placements" title="Where I've Secured Links" />
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3.5">
-          {PLACEMENTS.map((domain, index) => (
+        <SectionHeading
+          subtitle={`Placements · ${PLACEMENTS.length} Domains`}
+          title="Where I've Secured Links"
+        />
+
+        <div className="max-w-md mx-auto mb-8 relative">
+          <Search className="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" />
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder={`Search ${PLACEMENTS.length} link placements...`}
+            className="w-full rounded-full border border-slate-200 bg-slate-50 pl-10 pr-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-slate-950"
+          />
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+          {filteredPlacements.map((domain) => (
             <div
-              key={index}
-              className="bg-white border border-slate-200/80 p-4 rounded-xl flex items-center justify-center text-center text-xs font-semibold text-slate-700 hover:border-slate-950 hover:text-slate-950 transition-colors"
+              key={domain}
+              className="bg-white border border-slate-200/80 px-3 py-3 rounded-xl flex items-center justify-center text-center text-xs font-semibold text-slate-700 hover:border-slate-950 hover:text-slate-950 transition-colors"
             >
               {domain}
             </div>
@@ -61,10 +85,10 @@ export default function Results() {
         <SectionHeading subtitle="Evidence" title="Growth Snapshots" />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {[
-            { title: 'Organic Traffic Growth (SaaS)', metric: '+48%', sub: '6 Months', width: '75%' },
-            { title: 'Top 10 Keyword Improvements', metric: '+120', sub: '3 Months', width: '65%' },
-            { title: 'Domain Rating (DR) Increase', metric: 'DR 24 → DR 42', sub: '8 Months', width: '85%' },
-            { title: 'Manual Outreach Reply Rate', metric: '16.4%', sub: 'Lifetime Avg', width: '58%' },
+            { title: 'Organic Traffic Growth (SaaS)', metric: '+68%', sub: '6 Months', width: '78%' },
+            { title: 'Top 10 Keyword Improvements', metric: '+100', sub: 'Page 3+ to Page 1', width: '72%' },
+            { title: 'Domain Rating (DR) Increase', metric: 'DR 31 → DR 49', sub: 'AIChief Case Study', width: '86%' },
+            { title: 'Manual Outreach Reply Rate', metric: '24%', sub: 'Campaign Avg', width: '64%' },
           ].map((item, i) => (
             <GlassCard key={i} className="p-0 overflow-hidden" hover={false}>
               <div className="p-7 space-y-3">

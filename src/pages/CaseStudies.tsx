@@ -1,49 +1,84 @@
+import { useState, useMemo } from 'react';
 import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
 import { CheckCircle2, TrendingUp, BarChart3, Clock, ArrowRight } from 'lucide-react';
-import { ResponsiveContainer, AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip } from 'recharts';
 import { CASE_STUDIES } from '@/src/constants';
 import GlassCard from '@/src/components/GlassCard';
 import SectionHeading from '@/src/components/SectionHeading';
 import Button from '@/src/components/Button';
-
-const chartData = [
-  { name: 'Month 1', traffic: 1200, links: 5 },
-  { name: 'Month 2', traffic: 1450, links: 12 },
-  { name: 'Month 3', traffic: 1900, links: 25 },
-  { name: 'Month 4', traffic: 2400, links: 40 },
-  { name: 'Month 5', traffic: 3100, links: 58 },
-  { name: 'Month 6', traffic: 4500, links: 72 },
-];
+import CaseStudyAnalyticsPanel from '@/src/components/CaseStudyAnalyticsPanel';
+import { cn } from '@/src/lib/utils';
 
 export default function CaseStudies() {
+  const [selectedId, setSelectedId] = useState<string>('all');
+
+  const visibleStudies = useMemo(
+    () =>
+      selectedId === 'all'
+        ? CASE_STUDIES
+        : CASE_STUDIES.filter((study) => study.id === selectedId),
+    [selectedId]
+  );
+
   return (
-    <div className="bg-white pb-24 space-y-24">
+    <div className="bg-white pb-24 space-y-20">
       {/* Header */}
       <section className="container mx-auto px-6 max-w-6xl pt-8 text-center">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          className="max-w-2xl mx-auto space-y-4"
+          className="max-w-3xl mx-auto space-y-4"
         >
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
             Case Studies
           </p>
-          <h1 className="text-4xl md:text-5xl font-bold text-slate-950">Proven Campaign Growth</h1>
+          <h1 className="text-4xl md:text-5xl font-bold text-slate-950">
+            AIChief, In-House &amp; Client Case Studies
+          </h1>
           <p className="text-base md:text-lg text-slate-600 leading-relaxed">
-            How structured manual outreach and editorial backlink acquisition drive measurable search growth.
+            Google Search Console, Ahrefs, and Semrush breakdowns covering content automation, topical keyword clusters, Core Web Vitals, log file analysis, and AEO/GEO execution.
           </p>
         </motion.div>
+
+        <div className="flex flex-wrap justify-center gap-2 mt-8">
+          <button
+            type="button"
+            onClick={() => setSelectedId('all')}
+            className={cn(
+              'px-4 py-2 rounded-full text-xs font-semibold border transition-colors cursor-pointer',
+              selectedId === 'all'
+                ? 'bg-slate-950 text-white border-slate-950'
+                : 'bg-white text-slate-700 border-slate-200 hover:border-slate-950'
+            )}
+          >
+            All Case Studies ({CASE_STUDIES.length})
+          </button>
+          {CASE_STUDIES.map((cs) => (
+            <button
+              key={cs.id}
+              type="button"
+              onClick={() => setSelectedId(cs.id)}
+              className={cn(
+                'px-4 py-2 rounded-full text-xs font-semibold border transition-colors cursor-pointer',
+                selectedId === cs.id
+                  ? 'bg-slate-950 text-white border-slate-950'
+                  : 'bg-white text-slate-700 border-slate-200 hover:border-slate-950'
+              )}
+            >
+              {cs.name}
+            </button>
+          ))}
+        </div>
       </section>
 
-      {/* Main Case Study */}
-      <section className="container mx-auto px-6 max-w-6xl">
-        {CASE_STUDIES.map((cs) => (
-          <div key={cs.id} className="space-y-10">
-            <GlassCard className="p-0 overflow-hidden" hover={false}>
-              <div className="grid grid-cols-1 lg:grid-cols-2">
-                <div className="p-8 md:p-12 space-y-6">
-                  <div className="flex items-center gap-3">
+      {/* Case Studies List */}
+      <section className="container mx-auto px-6 max-w-6xl space-y-20">
+        {visibleStudies.map((cs) => (
+          <div key={cs.id} className="space-y-8 border-b border-slate-200/80 pb-16 last:border-b-0 last:pb-0">
+            <GlassCard className="p-8 md:p-10 space-y-8" hover={false}>
+              <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6">
+                <div className="space-y-4 max-w-3xl">
+                  <div className="flex items-center gap-3 flex-wrap">
                     <span className="px-3 py-1 rounded-full bg-slate-100 text-slate-800 text-xs font-semibold uppercase tracking-wider">
                       {cs.clientType}
                     </span>
@@ -51,71 +86,26 @@ export default function CaseStudies() {
                       <Clock className="w-3.5 h-3.5 mr-1" /> {cs.duration}
                     </span>
                   </div>
-                  <h2 className="text-3xl md:text-4xl font-bold text-slate-950 leading-tight">
+                  <h2 className="text-2xl md:text-4xl font-bold text-slate-950 leading-tight">
                     {cs.title}
                   </h2>
-                  <div className="space-y-2">
-                    <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                      The Challenge
-                    </h4>
-                    <p className="text-slate-600 leading-relaxed text-base">{cs.challenge}</p>
-                  </div>
-                  <div className="grid grid-cols-2 gap-6 pt-2">
-                    {cs.results.slice(0, 2).map((res, i) => (
-                      <div key={i} className="space-y-1">
-                        <div className="text-3xl font-bold text-slate-950">{res.split(' ')[0]}</div>
-                        <div className="text-xs text-slate-500 uppercase tracking-wider font-semibold">
-                          {res.split(' ').slice(1).join(' ')}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
+                  <p className="text-slate-600 leading-relaxed text-base">{cs.challenge}</p>
                 </div>
 
-                <div className="bg-slate-50 border-t lg:border-t-0 lg:border-l border-slate-200/80 p-8 md:p-12 flex flex-col justify-center">
-                  <div className="h-[280px] w-full">
-                    <ResponsiveContainer width="100%" height="100%">
-                      <AreaChart data={chartData}>
-                        <defs>
-                          <linearGradient id="colorTraffic" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="5%" stopColor="#0284c7" stopOpacity={0.22} />
-                            <stop offset="95%" stopColor="#0284c7" stopOpacity={0} />
-                          </linearGradient>
-                        </defs>
-                        <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
-                        <XAxis
-                          dataKey="name"
-                          stroke="#64748b"
-                          fontSize={12}
-                          tickLine={false}
-                          axisLine={false}
-                        />
-                        <YAxis hide />
-                        <Tooltip
-                          contentStyle={{
-                            backgroundColor: '#ffffff',
-                            border: '1px solid #e2e8f0',
-                            borderRadius: '12px',
-                            color: '#0f172a',
-                            boxShadow: '0 8px 24px -8px rgba(15,23,42,0.12)',
-                          }}
-                        />
-                        <Area
-                          type="monotone"
-                          dataKey="traffic"
-                          stroke="#0284c7"
-                          fillOpacity={1}
-                          fill="url(#colorTraffic)"
-                          strokeWidth={2.5}
-                        />
-                      </AreaChart>
-                    </ResponsiveContainer>
-                  </div>
-                  <p className="mt-6 text-center text-slate-500 text-xs">
-                    Illustrative 6-month organic traffic trend across outreach sprints.
-                  </p>
+                <div className="grid grid-cols-3 gap-4 shrink-0 bg-slate-50 border border-slate-200/80 rounded-2xl p-4 sm:p-5">
+                  {cs.highlights.map((item) => (
+                    <div key={item.label} className="text-center px-1">
+                      <div className="text-xl sm:text-2xl font-bold text-slate-950">{item.value}</div>
+                      <div className="text-[11px] text-slate-500 uppercase tracking-wider font-semibold mt-0.5">
+                        {item.label}
+                      </div>
+                    </div>
+                  ))}
                 </div>
               </div>
+
+              {/* All 3 Platform Views: Google Search Console + Ahrefs + Semrush */}
+              <CaseStudyAnalyticsPanel study={cs} layout="grid" />
             </GlassCard>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -135,7 +125,7 @@ export default function CaseStudies() {
 
               <GlassCard hover={false} className="space-y-5">
                 <h3 className="text-xl font-bold text-slate-950 flex items-center">
-                  <BarChart3 className="w-5 h-5 mr-2.5 text-slate-900" /> Key Results
+                  <BarChart3 className="w-5 h-5 mr-2.5 text-slate-900" /> Key Outcomes
                 </h3>
                 <ul className="space-y-3">
                   {cs.results.map((r, i) => (
@@ -147,7 +137,7 @@ export default function CaseStudies() {
                 </ul>
                 <div className="pt-4 border-t border-slate-100">
                   <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-3">
-                    Tools Used
+                    Tools &amp; Stack
                   </h4>
                   <div className="flex flex-wrap gap-2">
                     {cs.tools.map((t, i) => (
@@ -170,7 +160,7 @@ export default function CaseStudies() {
       <section className="container mx-auto px-6 max-w-4xl text-center">
         <SectionHeading subtitle="Next Step" title="Ready for Similar Results?" />
         <p className="text-slate-600 max-w-xl mx-auto mb-8 text-base">
-          Let&apos;s review your current link profile and map out realistic off-page milestones for your domain.
+          Let&apos;s review your Search Console, Core Web Vitals, topical clusters, and backlink profile.
         </p>
         <Link to="/contact">
           <Button size="lg">

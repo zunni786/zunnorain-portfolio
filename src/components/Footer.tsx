@@ -66,26 +66,26 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="text-sm font-semibold text-slate-950 mb-5">Off-Page Focus</h4>
+            <h4 className="text-sm font-semibold text-slate-950 mb-5">SEO Focus</h4>
             <ul className="space-y-3 text-sm">
               <li>
                 <Link to="/services" className="text-slate-600 hover:text-slate-950 transition-colors">
-                  SEO Outreach
+                  On-Page &amp; Topical Clusters
                 </Link>
               </li>
               <li>
                 <Link to="/services" className="text-slate-600 hover:text-slate-950 transition-colors">
-                  Link Building
+                  Off-Page &amp; Link Building
                 </Link>
               </li>
               <li>
                 <Link to="/services" className="text-slate-600 hover:text-slate-950 transition-colors">
-                  Guest Posting
+                  AEO, GEO &amp; Semantic Content
                 </Link>
               </li>
               <li>
                 <Link to="/services" className="text-slate-600 hover:text-slate-950 transition-colors">
-                  Competitor Backlink Audits
+                  Technical CWV &amp; Log Analysis
                 </Link>
               </li>
             </ul>

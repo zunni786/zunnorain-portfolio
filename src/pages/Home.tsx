@@ -1,20 +1,40 @@
+import { useState, useMemo } from 'react';
 import { motion } from 'motion/react';
-import { ArrowRight, Check, Mail, Facebook, Instagram, Linkedin, Star } from 'lucide-react';
+import { ArrowRight, Check, Mail, Facebook, Instagram, Linkedin, Star, Search } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { BRAND, SERVICES, RESULTS_STATS, PLACEMENTS, TESTIMONIALS, FAQS } from '@/src/constants';
+import { BRAND, SERVICES, RESULTS_STATS, PLACEMENTS, TESTIMONIALS, FAQS, CASE_STUDIES } from '@/src/constants';
 import Button from '@/src/components/Button';
 import GlassCard from '@/src/components/GlassCard';
 import SectionHeading from '@/src/components/SectionHeading';
 import Robot3DViewer from '@/src/components/Robot3DViewer';
+import CaseStudyAnalyticsPanel from '@/src/components/CaseStudyAnalyticsPanel';
+import { cn } from '@/src/lib/utils';
 
 const HERO_BULLETS = [
-  'White-hat manual outreach & editorial placements on DR 50+ industry publications',
-  'Link gap analysis, competitor backlink audits & natural anchor-text strategy',
-  'Dedicated off-page SEO for SaaS, AI tools & B2B brands targeting sustainable growth',
-  'Transparent reporting via Ahrefs, Semrush & Google Search Console',
+  'On-Page & Off-Page SEO: topical keyword clusters, competitor audits & DR 50+ outreach',
+  'AEO & GEO optimization: answer-based semantic content created with content writers',
+  'Technical dev-side support: Core Web Vitals optimization & server log file analysis',
+  'Automated content publication pipelines with Ahrefs, Semrush & Search Console tracking',
 ];
 
 export default function Home() {
+  const [showAllPlacements, setShowAllPlacements] = useState(false);
+  const [placementSearch, setPlacementSearch] = useState('');
+  const [activeStudyId, setActiveStudyId] = useState(CASE_STUDIES[0].id);
+
+  const visiblePlacements = useMemo(() => {
+    const query = placementSearch.trim().toLowerCase();
+    if (query) {
+      return PLACEMENTS.filter((domain) => domain.toLowerCase().includes(query));
+    }
+    return showAllPlacements ? PLACEMENTS : PLACEMENTS.slice(0, 24);
+  }, [showAllPlacements, placementSearch]);
+
+  const activeStudy = useMemo(
+    () => CASE_STUDIES.find((study) => study.id === activeStudyId) ?? CASE_STUDIES[0],
+    [activeStudyId]
+  );
+
   return (
     <div className="bg-white space-y-24 md:space-y-28 pb-24">
       {/* Hero Section: Left SEO Specialist & Off-Page Expert | Right Clean 3D Robot */}
@@ -30,13 +50,13 @@ export default function Home() {
             >
               <div className="space-y-3">
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
-                  {BRAND.name} · Off-Page SEO
+                  {BRAND.name} · On-Page, Off-Page &amp; Technical SEO
                 </p>
                 <h1 className="text-3xl sm:text-4xl lg:text-[40px] font-bold text-slate-950 leading-[1.12] tracking-tight">
                   SEO Specialist &amp; <span className="whitespace-nowrap">Off-Page</span> Expert
                 </h1>
                 <p className="text-base text-slate-600 leading-relaxed max-w-md">
-                  Helping SaaS, AI, and B2B companies build domain authority and earn high-intent organic traffic through editorial link building.
+                  Full-stack SEO for SaaS, AI tools, and in-house web properties — combining white-hat link building, topical clusters, AEO/GEO content, and technical performance.
                 </p>
               </div>
 
@@ -131,9 +151,12 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Core Expertise */}
+      {/* Core Expertise: On-Page, Off-Page, Technical & AEO/GEO */}
       <section className="container mx-auto px-6 max-w-6xl">
-        <SectionHeading subtitle="Expertise" title="Core Off-Page & SEO Services" />
+        <SectionHeading
+          subtitle="Full-Stack SEO"
+          title="Core On-Page, Off-Page & Technical SEO Services"
+        />
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {SERVICES.slice(0, 6).map((service, index) => (
             <GlassCard key={service.id} delay={index * 0.05}>
@@ -185,90 +208,122 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Selected Placements */}
+      {/* Selected Link Placements (200+ Sites) */}
       <section className="container mx-auto px-6 max-w-6xl">
-        <SectionHeading subtitle="Authority" title="Selected Link Placements" />
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3.5">
-          {PLACEMENTS.slice(0, 18).map((domain, index) => (
+        <SectionHeading
+          subtitle={`Authority · ${PLACEMENTS.length} Verified Sites`}
+          title="Selected Link Placements"
+        />
+
+        {showAllPlacements && (
+          <div className="max-w-md mx-auto mb-6 relative">
+            <Search className="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              value={placementSearch}
+              onChange={(e) => setPlacementSearch(e.target.value)}
+              placeholder={`Search across ${PLACEMENTS.length} placements...`}
+              className="w-full rounded-full border border-slate-200 bg-slate-50 pl-10 pr-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-slate-950"
+            />
+          </div>
+        )}
+
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+          {visiblePlacements.map((domain) => (
             <div
-              key={index}
-              className="bg-white border border-slate-200/80 px-4 py-3.5 rounded-xl flex items-center justify-center text-center text-xs font-semibold text-slate-700 hover:border-slate-950 hover:text-slate-950 transition-colors"
+              key={domain}
+              className="bg-white border border-slate-200/80 px-3 py-3 rounded-xl flex items-center justify-center text-center text-xs font-semibold text-slate-700 hover:border-slate-950 hover:text-slate-950 transition-colors"
             >
               {domain}
             </div>
           ))}
         </div>
-        <div className="text-center mt-10">
+
+        <div className="flex flex-wrap items-center justify-center gap-3 mt-10">
+          <Button
+            variant="secondary"
+            onClick={() => {
+              setShowAllPlacements((prev) => !prev);
+              setPlacementSearch('');
+            }}
+          >
+            {showAllPlacements
+              ? 'Show Compact Grid (24)'
+              : `View All ${PLACEMENTS.length} Placements`}
+          </Button>
           <Link to="/results">
-            <Button variant="outline">View All Placements</Button>
+            <Button variant="outline">
+              Full Placements Directory <ArrowRight className="ml-2 w-4 h-4" />
+            </Button>
           </Link>
         </div>
       </section>
 
-      {/* Featured Case Study */}
+      {/* Featured Case Studies with GSC, Ahrefs & Semrush Views */}
       <section className="container mx-auto px-6 max-w-6xl">
+        <SectionHeading
+          subtitle="Case Studies"
+          title="AIChief, In-House Sites & Client Case Studies"
+        />
+
+        <div className="flex flex-wrap justify-center gap-2 mb-8">
+          {CASE_STUDIES.map((study) => (
+            <button
+              key={study.id}
+              type="button"
+              onClick={() => setActiveStudyId(study.id)}
+              className={cn(
+                'px-4 py-2 rounded-full text-xs font-semibold border transition-colors cursor-pointer',
+                activeStudyId === study.id
+                  ? 'bg-slate-950 text-white border-slate-950'
+                  : 'bg-white text-slate-700 border-slate-200 hover:border-slate-950'
+              )}
+            >
+              {study.name}
+            </button>
+          ))}
+        </div>
+
         <GlassCard className="p-0 overflow-hidden" hover={false}>
-          <div className="grid grid-cols-1 lg:grid-cols-2">
-            <div className="p-8 md:p-12 space-y-6">
-              <span className="inline-block px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold uppercase tracking-wider">
-                Featured Case Study
-              </span>
-              <h2 className="text-2xl md:text-3xl font-bold text-slate-950">
-                SEO Growth for a SaaS AI Tools Website
-              </h2>
-              <p className="text-slate-600 leading-relaxed text-base">
-                Built a clean, topical backlink profile through manual outreach and increased organic traffic by 48% over 6 months.
-              </p>
-              <div className="grid grid-cols-2 gap-6 pt-2">
-                <div>
-                  <div className="text-3xl font-bold text-slate-950">48%</div>
-                  <div className="text-xs text-slate-500 uppercase tracking-wider font-semibold mt-1">
-                    Traffic Growth
-                  </div>
-                </div>
-                <div>
-                  <div className="text-3xl font-bold text-slate-950">70+</div>
-                  <div className="text-xs text-slate-500 uppercase tracking-wider font-semibold mt-1">
-                    Backlinks Built
-                  </div>
-                </div>
+          <div className="grid grid-cols-1 lg:grid-cols-12">
+            <div className="lg:col-span-5 p-8 md:p-10 space-y-6">
+              <div className="flex items-center gap-2.5 flex-wrap">
+                <span className="px-3 py-1 rounded-full bg-slate-100 text-slate-800 text-xs font-semibold uppercase tracking-wider">
+                  {activeStudy.clientType}
+                </span>
+                <span className="text-xs font-mono text-slate-500">{activeStudy.duration}</span>
               </div>
+
+              <h3 className="text-2xl md:text-3xl font-bold text-slate-950 leading-snug">
+                {activeStudy.title}
+              </h3>
+
+              <p className="text-slate-600 leading-relaxed text-sm md:text-base">
+                {activeStudy.summary}
+              </p>
+
+              <div className="grid grid-cols-3 gap-4 pt-2 border-t border-slate-100">
+                {activeStudy.highlights.map((item) => (
+                  <div key={item.label}>
+                    <div className="text-xl md:text-2xl font-bold text-slate-950">{item.value}</div>
+                    <div className="text-[11px] text-slate-500 uppercase tracking-wider font-semibold mt-0.5">
+                      {item.label}
+                    </div>
+                  </div>
+                ))}
+              </div>
+
               <div className="pt-2">
                 <Link to="/case-studies">
                   <Button>
-                    Read Case Study <ArrowRight className="ml-2 w-4 h-4" />
+                    Inspect Full Case Studies <ArrowRight className="ml-2 w-4 h-4" />
                   </Button>
                 </Link>
               </div>
             </div>
 
-            <div className="bg-slate-50 border-t lg:border-t-0 lg:border-l border-slate-200/80 p-8 md:p-12 flex items-center justify-center">
-              <div className="bg-white border border-slate-200 rounded-2xl p-6 w-full max-w-md shadow-xs">
-                <div className="flex items-center justify-between mb-5">
-                  <span className="text-xs font-semibold text-slate-900">6-Month Organic Trajectory</span>
-                  <span className="text-[11px] font-mono text-slate-500">GSC + Ahrefs</span>
-                </div>
-                <div className="h-32 bg-slate-50 border border-slate-100 rounded-xl flex items-end p-4 gap-2.5">
-                  {[36, 48, 56, 68, 82, 94].map((h, i) => (
-                    <motion.div
-                      key={i}
-                      initial={{ height: 0 }}
-                      whileInView={{ height: `${h}%` }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.45, delay: i * 0.06 }}
-                      className="flex-1 bg-slate-900 rounded-t-md"
-                    />
-                  ))}
-                </div>
-                <div className="mt-4 flex justify-between text-[11px] font-mono text-slate-400">
-                  <span>M1</span>
-                  <span>M2</span>
-                  <span>M3</span>
-                  <span>M4</span>
-                  <span>M5</span>
-                  <span>M6</span>
-                </div>
-              </div>
+            <div className="lg:col-span-7 bg-slate-50/70 border-t lg:border-t-0 lg:border-l border-slate-200/80 p-6 md:p-8 flex items-center">
+              <CaseStudyAnalyticsPanel study={activeStudy} layout="tabs" />
             </div>
           </div>
         </GlassCard>
@@ -328,10 +383,10 @@ export default function Home() {
       <section className="container mx-auto px-6 max-w-6xl">
         <div className="rounded-3xl bg-slate-50 border border-slate-200/90 py-14 px-6 md:px-12 text-center space-y-5">
           <h2 className="text-3xl md:text-4xl font-bold text-slate-950">
-            Ready to Strengthen Your Off-Page SEO?
+            Ready to Scale On-Page, Technical &amp; Off-Page SEO?
           </h2>
           <p className="text-slate-600 text-base max-w-xl mx-auto">
-            Let&apos;s discuss manual outreach, editorial backlink placements, and a clear roadmap for your organic growth.
+            Let&apos;s discuss manual outreach, topical keyword clusters, Core Web Vitals, and AEO/GEO growth for your site.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
             <Link to="/contact">
