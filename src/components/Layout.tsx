@@ -1,6 +1,6 @@
 import { ReactNode, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { motion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import Navbar from './Navbar';
 import Footer from './Footer';
 
@@ -10,6 +10,7 @@ interface LayoutProps {
 
 export default function Layout({ children }: LayoutProps) {
   const { pathname } = useLocation();
+  const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
@@ -19,16 +20,30 @@ export default function Layout({ children }: LayoutProps) {
     <div className="relative min-h-screen flex flex-col bg-white text-slate-900 overflow-x-clip">
       <Navbar />
       <main className="flex-grow pt-24 sm:pt-28 bg-white">
-        {/* Silky GPU jelly-elastic spring transition for instant switching */}
+        {/* High-bounce GPU jelly spring transition on every route switch */}
         <motion.div
           key={pathname}
-          initial={{ opacity: 0, y: 16, scale: 0.986 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{
-            opacity: { duration: 0.24, ease: [0.22, 1, 0.36, 1] },
-            y: { type: 'spring', stiffness: 300, damping: 20, mass: 0.62 },
-            scale: { type: 'spring', stiffness: 320, damping: 18, mass: 0.58 },
-          }}
+          initial={
+            shouldReduceMotion
+              ? { opacity: 0 }
+              : { opacity: 0, y: 44, scale: 0.94, scaleX: 1.03, scaleY: 0.9 }
+          }
+          animate={
+            shouldReduceMotion
+              ? { opacity: 1 }
+              : { opacity: 1, y: 0, scale: 1, scaleX: 1, scaleY: 1 }
+          }
+          transition={
+            shouldReduceMotion
+              ? { duration: 0.15 }
+              : {
+                  opacity: { duration: 0.16, ease: 'easeOut' },
+                  y: { type: 'spring', stiffness: 390, damping: 11, mass: 0.72 },
+                  scale: { type: 'spring', stiffness: 360, damping: 10, mass: 0.7 },
+                  scaleX: { type: 'spring', stiffness: 420, damping: 11, mass: 0.65 },
+                  scaleY: { type: 'spring', stiffness: 420, damping: 10, mass: 0.68 },
+                }
+          }
           className="transform-gpu origin-top will-change-transform"
         >
           {children}

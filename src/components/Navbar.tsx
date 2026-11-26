@@ -85,8 +85,8 @@ export default function Navbar() {
                         layoutId="header-pill-active"
                         transition={{
                           type: 'spring',
-                          stiffness: 380,
-                          damping: 26,
+                          stiffness: 440,
+                          damping: 17,
                           mass: 0.65,
                         }}
                         className="absolute inset-0 rounded-full bg-slate-950 shadow-xs"
