@@ -131,7 +131,7 @@ export default function Home() {
       <CertifiedMarquee />
 
       {/* Core Expertise */}
-      <section className="container mx-auto px-6 max-w-6xl">
+      <section className="cv-section container mx-auto px-6 max-w-6xl">
         <SectionHeading
           subtitle="Full-Stack SEO"
           title="Core On-Page, Off-Page & Technical SEO Services"
@@ -185,7 +185,7 @@ export default function Home() {
       </section>
 
       {/* Selected Link Placements — 200+ Partners with 500+ Quality Placements & Soft Merged Fade */}
-      <section className="container mx-auto px-6 max-w-6xl">
+      <section className="cv-section container mx-auto px-6 max-w-6xl">
         <SectionHeading
           subtitle="200+ Partners · 500+ Quality Placements"
           title="Selected Link Placements"
@@ -257,7 +257,7 @@ export default function Home() {
       </section>
 
       {/* Featured Case Studies with GSC, Ahrefs & Semrush Views */}
-      <section className="container mx-auto px-6 max-w-6xl">
+      <section className="cv-section container mx-auto px-6 max-w-6xl">
         <SectionHeading
           subtitle="Case Studies"
           title="AIChief, In-House Sites & Client Case Studies"

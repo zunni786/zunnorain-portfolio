@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
 @import "tailwindcss";
 
 @theme {
@@ -35,23 +34,23 @@
 
 @keyframes headerShimmer {
   0%, 100% {
-    opacity: 0.34;
-    transform: scaleX(0.98);
+    opacity: 0.32;
+    transform: translate3d(0, 0, 0) scaleX(0.985);
   }
   50% {
-    opacity: 0.52;
-    transform: scaleX(1.01);
+    opacity: 0.5;
+    transform: translate3d(0, 0, 0) scaleX(1.01);
   }
 }
 
 @keyframes sprinkleTwinkle {
   0%, 100% {
     opacity: 0.25;
-    transform: scale(0.85);
+    transform: translate3d(0, 0, 0) scale(0.85);
   }
   50% {
-    opacity: 0.9;
-    transform: scale(1.2);
+    opacity: 0.92;
+    transform: translate3d(0, 0, 0) scale(1.2);
   }
 }
 
@@ -64,7 +63,7 @@
   }
 }
 
-/* Pure zero-blur liquid glass surface for cards & pills (60fps GPU friendly) */
+/* Pure zero-blur liquid glass surface for cards & pills (120fps GPU friendly) */
 @utility liquid-glass {
   background: linear-gradient(
     145deg,
@@ -88,19 +87,21 @@
       rgba(56, 189, 248, 0.28) 80%,
       rgba(129, 140, 248, 0.24) 100%
     );
-    animation: headerShimmer 7s ease-in-out infinite;
+    animation: headerShimmer 7s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+    will-change: transform, opacity;
   }
 
   .sprinkle-dot {
-    animation: sprinkleTwinkle var(--dur, 3.2s) ease-in-out infinite;
+    animation: sprinkleTwinkle var(--dur, 3.2s) cubic-bezier(0.45, 0, 0.55, 1) infinite;
     animation-delay: var(--delay, 0s);
+    will-change: transform, opacity;
   }
 
   .liquid-nav-pill {
     background: linear-gradient(
       180deg,
-      rgba(255, 255, 255, 0.9) 0%,
-      rgba(255, 255, 255, 0.78) 100%
+      rgba(255, 255, 255, 0.92) 0%,
+      rgba(255, 255, 255, 0.8) 100%
     );
     backdrop-filter: blur(12px) saturate(140%);
     -webkit-backdrop-filter: blur(12px) saturate(140%);
@@ -118,12 +119,18 @@
   .brand-marquee-track {
     display: flex;
     width: max-content;
-    animation: brandMarquee 26s linear infinite;
+    animation: brandMarquee 22s linear infinite;
     will-change: transform;
+    backface-visibility: hidden;
   }
 
   .brand-marquee:hover .brand-marquee-track {
     animation-play-state: paused;
+  }
+
+  .cv-section {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 520px;
   }
 
   .text-gradient {

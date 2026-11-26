@@ -19,17 +19,17 @@ export default function Layout({ children }: LayoutProps) {
     <div className="relative min-h-screen flex flex-col bg-white text-slate-900 overflow-x-clip">
       <Navbar />
       <main className="flex-grow pt-24 sm:pt-28 bg-white">
-        {/* Non-blocking GPU jelly spring entrance for instant zero-lag switching */}
+        {/* Silky GPU jelly-elastic spring transition for instant switching */}
         <motion.div
           key={pathname}
-          initial={{ opacity: 0, y: 12, scale: 0.992 }}
+          initial={{ opacity: 0, y: 16, scale: 0.986 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{
-            opacity: { duration: 0.22, ease: 'easeOut' },
-            y: { type: 'spring', stiffness: 360, damping: 24, mass: 0.7 },
-            scale: { type: 'spring', stiffness: 340, damping: 20, mass: 0.65 },
+            opacity: { duration: 0.24, ease: [0.22, 1, 0.36, 1] },
+            y: { type: 'spring', stiffness: 300, damping: 20, mass: 0.62 },
+            scale: { type: 'spring', stiffness: 320, damping: 18, mass: 0.58 },
           }}
-          className="transform-gpu origin-top"
+          className="transform-gpu origin-top will-change-transform"
         >
           {children}
         </motion.div>

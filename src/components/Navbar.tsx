@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { NAVIGATION } from '@/src/constants';
+import { prefetchRoute } from '@/src/App';
 import { cn } from '@/src/lib/utils';
 
 const SPRINKLES = [
@@ -72,6 +73,8 @@ export default function Navbar() {
                   <Link
                     key={item.path}
                     to={item.path}
+                    onMouseEnter={() => prefetchRoute(item.path)}
+                    onFocus={() => prefetchRoute(item.path)}
                     className={cn(
                       'relative px-4 py-1.5 rounded-full text-sm font-medium transition-colors duration-200 whitespace-nowrap',
                       isActive ? 'text-white' : 'text-slate-600 hover:text-slate-950'
@@ -82,8 +85,9 @@ export default function Navbar() {
                         layoutId="header-pill-active"
                         transition={{
                           type: 'spring',
-                          stiffness: 460,
-                          damping: 30,
+                          stiffness: 380,
+                          damping: 26,
+                          mass: 0.65,
                         }}
                         className="absolute inset-0 rounded-full bg-slate-950 shadow-xs"
                       />
@@ -97,6 +101,8 @@ export default function Navbar() {
             <div className="hidden lg:flex items-center">
               <Link
                 to="/contact"
+                onMouseEnter={() => prefetchRoute('/contact')}
+                onFocus={() => prefetchRoute('/contact')}
                 className={cn(
                   'inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold transition-all duration-200 whitespace-nowrap shadow-xs active:scale-95',
                   pathname === '/contact'

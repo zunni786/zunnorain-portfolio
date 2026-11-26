@@ -150,19 +150,29 @@ export const CERTIFIED_BRANDS = [
   { name: 'HubSpot', accent: '#FF7A59' },
   { name: 'Coursera', accent: '#0056D2' },
   { name: 'AIChief', accent: '#0F172A' },
+  { name: 'Amit Tiwari', accent: '#0284C7' },
   { name: 'Ghufran Hadi', accent: '#10B981' },
   { name: 'Ghulam Ali SEO', accent: '#6366F1' },
 ];
 
 export const PRACTICAL_COURSES = [
   {
+    title: 'Advanced SEO, GEO, AEO & LLM Course',
+    mentor: 'Amit Tiwari',
+    featured: true,
+    focus:
+      'Practical mastery across Advanced Technical SEO, Generative Engine Optimization (GEO), Answer Engine Optimization (AEO), and LLM Search Rankings.',
+  },
+  {
     title: 'Ghufran Hadi SEO Course',
     mentor: 'Ghufran Hadi',
+    featured: false,
     focus: 'Practical Off-Page Outreach, Link Building & Client Acquisition',
   },
   {
     title: 'Ghulam Ali SEO Practical Training',
     mentor: 'Ghulam Ali SEO',
+    featured: false,
     focus: 'Practical On-Page, Keyword Research, Technical SEO & Ranking Execution',
   },
 ];
@@ -430,6 +440,13 @@ export const PLACEMENTS: string[] = [
 ];
 
 export const CERTIFICATIONS = [
+  {
+    title: 'Advanced SEO, GEO, AEO & LLM Course',
+    issuer: 'Amit Tiwari',
+    date: 'Practical Course',
+    id: 'AT-ADV-LLM',
+    skills: ['Advanced SEO', 'GEO', 'AEO', 'LLM Search Visibility'],
+  },
   {
     title: 'Certified & Trained — Practical SEO & Off-Page Outreach',
     issuer: 'Ghufran Hadi Course',

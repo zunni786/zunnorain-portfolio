@@ -90,13 +90,29 @@ export default function About() {
         <SectionHeading subtitle="Hands-On Mentorship" title="Practical Courses" />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {PRACTICAL_COURSES.map((course) => (
-            <GlassCard key={course.mentor} className="flex flex-col justify-between gap-4">
-              <div className="space-y-2">
-                <span className="inline-block rounded-full bg-slate-950 text-white px-3 py-1 text-[11px] font-semibold">
-                  {course.mentor}
-                </span>
-                <h3 className="text-xl font-bold text-slate-950 pt-1">{course.title}</h3>
-                <p className="text-sm text-slate-600 leading-relaxed">{course.focus}</p>
+            <GlassCard
+              key={course.mentor}
+              className={
+                course.featured
+                  ? 'md:col-span-2 border-sky-200/80 bg-[linear-gradient(135deg,#ffffff_0%,#f8fafc_60%,#f0f9ff_100%)]'
+                  : 'flex flex-col justify-between gap-4'
+              }
+            >
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div className="space-y-2">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="inline-block rounded-full bg-slate-950 text-white px-3.5 py-1 text-xs font-semibold">
+                      {course.mentor}
+                    </span>
+                    {course.featured && (
+                      <span className="inline-block rounded-full bg-sky-50 border border-sky-200/80 px-3 py-0.5 text-[11px] font-semibold text-sky-700">
+                        Featured · SEO, GEO, AEO &amp; LLM
+                      </span>
+                    )}
+                  </div>
+                  <h3 className="text-xl font-bold text-slate-950 pt-1">{course.title}</h3>
+                  <p className="text-sm text-slate-600 leading-relaxed max-w-2xl">{course.focus}</p>
+                </div>
               </div>
             </GlassCard>
           ))}
