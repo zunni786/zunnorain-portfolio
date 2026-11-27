@@ -81,7 +81,7 @@ export default function Results() {
         <SectionHeading title="Growth Snapshots" />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
           {[
-            { title: 'Organic Traffic Growth (Services)', metric: '+94%', sub: 'Levitate Media, 6 Months', width: '84%', barColor: 'bg-sky-600' },
+            { title: 'Organic Traffic Growth (Services)', metric: '+94%', sub: 'Video Production Company, 6 Months', width: '84%', barColor: 'bg-sky-600' },
             { title: 'Top 10 BOFU Keyword Gains', metric: '+210', sub: 'IT Asset Mgmt SaaS (NDA)', width: '78%', barColor: 'bg-emerald-600' },
             { title: 'Domain Rating (DR) Lift', metric: 'DR 34 to DR 52', sub: 'Editorial Outreach', width: '88%', barColor: 'bg-orange-500' },
             { title: 'Manual Outreach Reply Rate', metric: '24%', sub: 'Campaign Average', width: '64%', barColor: 'bg-indigo-600' },

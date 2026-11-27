@@ -563,13 +563,13 @@ export interface CaseStudy {
 
 export const CASE_STUDIES: CaseStudy[] = [
   {
-    id: 'levitate-media',
-    name: 'Levitate Media',
-    title: 'Levitate Media — Video Production Services SEO & Authority Outreach',
+    id: 'video-production-company',
+    name: 'Video Production Company',
+    title: 'Video Production Company — B2B Video Services SEO & Authority Outreach',
     clientType: 'B2B Creative Services',
     duration: '6 Months',
     summary:
-      'Scaled commercial service-page visibility and high-DR authority for Levitate Media using targeted B2B video production keyword clusters, DR 90+ editorial placements, and AEO/GEO service comparisons.',
+      'Scaled commercial service-page visibility and high-DR authority for this B2B video production company using targeted commercial keyword clusters, DR 90+ editorial placements, and AEO/GEO service comparisons.',
     challenge:
       'High-ticket B2B video production and creative service terms faced entrenched national agencies, thin location/service internal linking, and inconsistent editorial authority signals.',
     highlights: [
