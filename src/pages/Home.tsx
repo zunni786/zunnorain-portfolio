@@ -1,11 +1,11 @@
 import { useState, useMemo, lazy, Suspense } from 'react';
-import { ArrowRight, Check, Mail, Facebook, Instagram, Linkedin, Star, Search, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Check, Mail, Facebook, Instagram, Linkedin, Star, Search } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import {
   BRAND,
   SERVICES,
   RESULTS_STATS,
-  PLACEMENT_PROFILES,
+  PLACEMENTS,
   TESTIMONIALS,
   FAQS,
   CASE_STUDIES,
@@ -28,18 +28,6 @@ const HERO_BULLETS = [
   'Technical Core Web Vitals optimization, dev-side SEO fixes & server log file analysis',
 ];
 
-const DR_BADGE_COLORS: Record<string, string> = {
-  'DR 9': 'bg-sky-50 text-sky-700 border-sky-200/80',
-  'DR 8': 'bg-indigo-50 text-indigo-700 border-indigo-200/80',
-  'DR 7': 'bg-emerald-50 text-emerald-700 border-emerald-200/80',
-  'DR 6': 'bg-amber-50 text-amber-700 border-amber-200/80',
-};
-
-function getDrBadgeStyle(dr: string): string {
-  const prefix = dr.slice(0, 4);
-  return DR_BADGE_COLORS[prefix] ?? 'bg-slate-100 text-slate-700 border-slate-200';
-}
-
 export default function Home() {
   const [showAllPlacements, setShowAllPlacements] = useState(false);
   const [placementSearch, setPlacementSearch] = useState('');
@@ -48,14 +36,9 @@ export default function Home() {
   const visiblePlacements = useMemo(() => {
     const query = placementSearch.trim().toLowerCase();
     if (query) {
-      return PLACEMENT_PROFILES.filter(
-        (item) =>
-          item.label.toLowerCase().includes(query) ||
-          item.category.toLowerCase().includes(query) ||
-          item.linkType.toLowerCase().includes(query)
-      );
+      return PLACEMENTS.filter((domain) => domain.toLowerCase().includes(query));
     }
-    return showAllPlacements ? PLACEMENT_PROFILES : PLACEMENT_PROFILES.slice(0, 18);
+    return showAllPlacements ? PLACEMENTS : PLACEMENTS.slice(0, 30);
   }, [showAllPlacements, placementSearch]);
 
   const activeStudy = useMemo(
@@ -208,17 +191,12 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Authority Link Placements — NDA-Protected Niche & DR Tiers */}
+      {/* Selected Link Placements — 200+ Partners with 500+ Quality Placements & Soft Merged Fade */}
       <section className="container mx-auto px-4 sm:px-6 max-w-6xl">
         <SectionHeading
           subtitle="200+ Partners · 500+ Quality Placements"
-          title="Authority Placement Tiers & Niches"
+          title="Selected Link Placements"
         />
-
-        <ScrollReveal className="flex items-center justify-center gap-2 text-xs text-slate-500 -mt-5 sm:-mt-6 mb-6 sm:mb-7 text-center">
-          <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-          <span>Client &amp; partner domains kept confidential under NDA.</span>
-        </ScrollReveal>
 
         {showAllPlacements && (
           <ScrollReveal className="max-w-md mx-auto mb-5 sm:mb-6 relative">
@@ -227,7 +205,7 @@ export default function Home() {
               type="text"
               value={placementSearch}
               onChange={(e) => setPlacementSearch(e.target.value)}
-              placeholder="Filter across 500+ placements by niche or DR..."
+              placeholder="Search across 500+ quality placements..."
               className="w-full rounded-full liquid-glass pl-10 pr-4 py-2.5 text-base sm:text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/15"
             />
           </ScrollReveal>
@@ -236,27 +214,14 @@ export default function Home() {
         <div className="relative">
           <div
             className={cn(
-              'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-3.5 transition-all duration-300',
-              !showAllPlacements && 'max-h-[260px] overflow-hidden'
+              'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5 sm:gap-3 transition-all duration-300',
+              !showAllPlacements && 'max-h-[250px] overflow-hidden'
             )}
           >
-            {visiblePlacements.map((item, idx) => (
-              <ScrollReveal key={item.label} delay={(idx % 3) * 0.05}>
-                <div className="liquid-glass rounded-2xl px-3.5 sm:px-4 py-3 sm:py-3.5 flex items-center justify-between gap-2.5 sm:gap-3 hover:-translate-y-0.5 transition-all duration-200">
-                  <div className="min-w-0">
-                    <div className="text-xs sm:text-sm font-bold text-slate-900 truncate">
-                      {item.label}
-                    </div>
-                    <div className="text-[11px] text-slate-500 mt-0.5">{item.linkType}</div>
-                  </div>
-                  <span
-                    className={cn(
-                      'shrink-0 rounded-full border px-2.5 py-0.5 text-[11px] font-bold',
-                      getDrBadgeStyle(item.dr)
-                    )}
-                  >
-                    {item.dr}
-                  </span>
+            {visiblePlacements.map((domain, idx) => (
+              <ScrollReveal key={domain} delay={(idx % 6) * 0.035}>
+                <div className="liquid-glass rounded-full px-3 sm:px-3.5 py-2 sm:py-2.5 text-center text-[11px] sm:text-xs font-semibold text-slate-700 hover:text-slate-950 hover:-translate-y-0.5 transition-all duration-200 truncate">
+                  {domain}
                 </div>
               </ScrollReveal>
             ))}
@@ -266,11 +231,11 @@ export default function Home() {
             <button
               type="button"
               onClick={() => setShowAllPlacements(true)}
-              aria-label="Reveal remaining placement categories"
+              aria-label="Reveal remaining placements"
               className="group absolute inset-x-0 bottom-0 h-24 sm:h-28 bg-gradient-to-t from-white via-white/92 to-transparent flex items-end justify-center pb-2 cursor-pointer"
             >
               <span className="text-xs font-semibold text-slate-500 group-hover:text-slate-950 transition-colors">
-                Click to reveal more placement niches ↓
+                Click to reveal more placements ↓
               </span>
             </button>
           )}
@@ -289,7 +254,7 @@ export default function Home() {
             </Button>
             <Link to="/results">
               <Button variant="outline">
-                Full Placement Breakdown <ArrowRight className="ml-2 w-4 h-4" />
+                Full Placements Directory <ArrowRight className="ml-2 w-4 h-4" />
               </Button>
             </Link>
           </ScrollReveal>

@@ -1,31 +1,21 @@
 import { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { TrendingUp, ArrowRight, Search, ShieldCheck } from 'lucide-react';
-import { PLACEMENT_PROFILES, RESULTS_STATS } from '@/src/constants';
+import { TrendingUp, ArrowRight, Search } from 'lucide-react';
+import { PLACEMENTS, RESULTS_STATS } from '@/src/constants';
 import GlassCard from '@/src/components/GlassCard';
 import SectionHeading from '@/src/components/SectionHeading';
 import Button from '@/src/components/Button';
 import ScrollReveal from '@/src/components/ScrollReveal';
 import { cn } from '@/src/lib/utils';
 
-const CATEGORIES = ['All', 'SaaS & AI', 'Tech & Dev', 'Martech & SEO', 'B2B & Enterprise', 'Design & Career'] as const;
-
 export default function Results() {
   const [searchQuery, setSearchQuery] = useState('');
-  const [activeCategory, setActiveCategory] = useState<string>('All');
 
   const filteredPlacements = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return PLACEMENT_PROFILES.filter((item) => {
-      const matchesCat = activeCategory === 'All' || item.category === activeCategory;
-      const matchesQuery =
-        !q ||
-        item.label.toLowerCase().includes(q) ||
-        item.category.toLowerCase().includes(q) ||
-        item.linkType.toLowerCase().includes(q);
-      return matchesCat && matchesQuery;
-    });
-  }, [searchQuery, activeCategory]);
+    if (!q) return PLACEMENTS;
+    return PLACEMENTS.filter((domain) => domain.toLowerCase().includes(q));
+  }, [searchQuery]);
 
   return (
     <div className="bg-white pb-16 sm:pb-24 space-y-16 sm:space-y-24">
@@ -37,7 +27,7 @@ export default function Results() {
           </p>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-slate-950">The Proof is in the Data</h1>
           <p className="text-sm sm:text-base md:text-lg text-slate-600 leading-relaxed">
-            A transparent look at the authority tiers, outreach reply rates, and organic growth delivered across campaigns.
+            A transparent look at the authority placements, reply rates, and organic growth delivered across campaigns.
           </p>
         </ScrollReveal>
       </section>
@@ -59,35 +49,12 @@ export default function Results() {
         </div>
       </section>
 
-      {/* Placement Highlights (NDA-Protected) */}
+      {/* Placement Highlights */}
       <section className="container mx-auto px-4 sm:px-6 max-w-6xl">
         <SectionHeading
           subtitle="200+ Partners · 500+ Quality Placements"
-          title="Authority Niches & Editorial Tiers"
+          title="Where I've Secured Links"
         />
-
-        <ScrollReveal className="flex items-center justify-center gap-2 text-xs text-slate-500 -mt-5 sm:-mt-6 mb-6 text-center">
-          <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-          <span>Client and partner domain names remain confidential under NDA.</span>
-        </ScrollReveal>
-
-        <ScrollReveal className="flex flex-wrap justify-center gap-1.5 sm:gap-2 mb-5 sm:mb-6">
-          {CATEGORIES.map((category) => (
-            <button
-              key={category}
-              type="button"
-              onClick={() => setActiveCategory(category)}
-              className={cn(
-                'px-3 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold transition-all duration-200 cursor-pointer',
-                activeCategory === category
-                  ? 'bg-slate-950 text-white shadow-xs'
-                  : 'liquid-glass text-slate-700 hover:text-slate-950'
-              )}
-            >
-              {category}
-            </button>
-          ))}
-        </ScrollReveal>
 
         <ScrollReveal className="max-w-md mx-auto mb-6 sm:mb-8 relative">
           <Search className="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" />
@@ -95,26 +62,16 @@ export default function Results() {
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Filter across 500+ placements by niche or DR..."
+            placeholder="Search across 500+ quality placements..."
             className="w-full rounded-full liquid-glass pl-10 pr-4 py-2.5 text-base sm:text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/15"
           />
         </ScrollReveal>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-3.5">
-          {filteredPlacements.map((item, idx) => (
-            <ScrollReveal key={item.label} delay={(idx % 3) * 0.05}>
-              <div className="liquid-glass rounded-2xl px-3.5 sm:px-4 py-3 sm:py-3.5 flex items-center justify-between gap-2.5 sm:gap-3 hover:-translate-y-0.5 transition-all duration-200">
-                <div className="min-w-0">
-                  <div className="text-xs sm:text-sm font-bold text-slate-900 truncate">
-                    {item.label}
-                  </div>
-                  <div className="text-[11px] text-slate-500 mt-0.5">
-                    {item.category} · {item.linkType}
-                  </div>
-                </div>
-                <span className="shrink-0 rounded-full bg-sky-50 border border-sky-200/80 px-2.5 py-0.5 text-[11px] font-bold text-sky-700">
-                  {item.dr}
-                </span>
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5 sm:gap-3">
+          {filteredPlacements.map((domain, idx) => (
+            <ScrollReveal key={domain} delay={(idx % 6) * 0.035}>
+              <div className="liquid-glass rounded-full px-3 sm:px-3.5 py-2 sm:py-2.5 text-center text-[11px] sm:text-xs font-semibold text-slate-700 hover:text-slate-950 hover:scale-[1.02] transition-all duration-200 truncate">
+                {domain}
               </div>
             </ScrollReveal>
           ))}
