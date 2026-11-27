@@ -10,8 +10,8 @@ interface Robot3DViewerProps {
 
 /**
  * Clean 3D Robot Viewer embedded on a pure white surface.
- * Defers WebGL shader/runtime initialization briefly until the route entrance
- * settles so page bounce transitions stay silky 60/120fps without main-thread stutter.
+ * Uses touch-action: pan-y so vertical scrolling on mobile is never trapped
+ * over the WebGL canvas, and defers shader mount briefly for 60/120fps transitions.
  */
 export default function Robot3DViewer({ className = '' }: Robot3DViewerProps) {
   const [shouldMountSpline, setShouldMountSpline] = useState(false);
@@ -26,9 +26,10 @@ export default function Robot3DViewer({ className = '' }: Robot3DViewerProps) {
       }).catch(() => {});
     }
 
+    const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
     const timer = window.setTimeout(() => {
       setShouldMountSpline(true);
-    }, 220);
+    }, isMobile ? 260 : 180);
 
     return () => window.clearTimeout(timer);
   }, []);
@@ -39,7 +40,7 @@ export default function Robot3DViewer({ className = '' }: Robot3DViewerProps) {
     const canvas = containerRef.current?.querySelector('canvas');
     if (canvas) {
       canvas.style.willChange = 'transform';
-      canvas.style.touchAction = 'none';
+      canvas.style.touchAction = 'pan-y';
       canvas.style.background = 'transparent';
     }
   }, []);
@@ -47,8 +48,8 @@ export default function Robot3DViewer({ className = '' }: Robot3DViewerProps) {
   return (
     <div
       ref={containerRef}
-      style={{ contain: 'layout style paint' }}
-      className={`relative w-full h-[460px] sm:h-[540px] lg:h-[600px] select-none flex items-center justify-center bg-transparent overflow-visible ${className}`}
+      style={{ contain: 'layout style paint', touchAction: 'pan-y' }}
+      className={`relative w-full h-[350px] sm:h-[490px] lg:h-[600px] select-none flex items-center justify-center bg-transparent overflow-visible ${className}`}
     >
       {shouldMountSpline && (
         <Suspense
@@ -75,7 +76,7 @@ export default function Robot3DViewer({ className = '' }: Robot3DViewerProps) {
             {/* Soft bottom fade so the robot model blends seamlessly into white */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-white via-white/80 to-transparent"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-12 sm:h-14 bg-gradient-to-t from-white via-white/80 to-transparent"
             />
           </div>
         </Suspense>

@@ -36,8 +36,8 @@ function getObserver(): IntersectionObserver | null {
         }
       },
       {
-        threshold: 0.05,
-        rootMargin: '0px 0px -18px 0px',
+        threshold: 0.03,
+        rootMargin: '0px 0px -8px 0px',
       }
     );
   }
@@ -46,7 +46,7 @@ function getObserver(): IntersectionObserver | null {
 
 /**
  * Zero-jitter GPU-composited scroll bounce reveal backed by a single shared IntersectionObserver.
- * Keeps 120fps scrolling even alongside heavy WebGL and multi-card grids.
+ * Tuned for 60/120fps across mobile & desktop viewports.
  */
 export default function ScrollReveal({
   children,
@@ -80,9 +80,8 @@ export default function ScrollReveal({
       return;
     }
 
-    // Immediate reveal if already inside viewport on mount (prevents stuck hidden elements)
     const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.96) {
+    if (rect.top < window.innerHeight * 0.98) {
       const raf = window.requestAnimationFrame(trigger);
       return () => window.cancelAnimationFrame(raf);
     }

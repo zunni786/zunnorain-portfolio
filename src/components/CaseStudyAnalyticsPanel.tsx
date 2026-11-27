@@ -51,8 +51,8 @@ function resolvePeriodLabel(data: CaseStudyTelemetryPoint[], period: string): st
 
 function GscPanel({ study, compact = false }: { study: CaseStudy; compact?: boolean }) {
   return (
-    <div className="bg-white border border-slate-200 rounded-2xl p-5 space-y-4 shadow-2xs min-w-0 flex flex-col justify-between">
-      <div className="space-y-4">
+    <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-4 shadow-2xs min-w-0 flex flex-col justify-between">
+      <div className="space-y-3 sm:space-y-4">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
             <span className="w-2.5 h-2.5 rounded-full bg-[#4285F4] shrink-0" />
@@ -64,27 +64,27 @@ function GscPanel({ study, compact = false }: { study: CaseStudy; compact?: bool
         </div>
 
         <div className={cn('grid gap-2', compact ? 'grid-cols-2' : 'grid-cols-2 sm:grid-cols-4')}>
-          <div className="rounded-xl bg-[#4285F4]/8 border border-[#4285F4]/20 p-2.5">
-            <div className="text-[11px] font-medium text-slate-600">Total Clicks</div>
-            <div className="text-sm sm:text-base font-bold text-[#1a73e8] mt-0.5">
+          <div className="rounded-xl bg-[#4285F4]/8 border border-[#4285F4]/20 p-2 sm:p-2.5">
+            <div className="text-[10px] sm:text-[11px] font-medium text-slate-600">Total Clicks</div>
+            <div className="text-xs sm:text-base font-bold text-[#1a73e8] mt-0.5">
               {study.gscSummary.clicks}
             </div>
           </div>
-          <div className="rounded-xl bg-[#7c3aed]/8 border border-[#7c3aed]/20 p-2.5">
-            <div className="text-[11px] font-medium text-slate-600">Impressions</div>
-            <div className="text-sm sm:text-base font-bold text-[#6d28d9] mt-0.5">
+          <div className="rounded-xl bg-[#7c3aed]/8 border border-[#7c3aed]/20 p-2 sm:p-2.5">
+            <div className="text-[10px] sm:text-[11px] font-medium text-slate-600">Impressions</div>
+            <div className="text-xs sm:text-base font-bold text-[#6d28d9] mt-0.5">
               {study.gscSummary.impressions}
             </div>
           </div>
-          <div className="rounded-xl bg-slate-50 border border-slate-200/80 p-2.5">
-            <div className="text-[11px] font-medium text-slate-600">Avg. CTR</div>
-            <div className="text-sm sm:text-base font-bold text-slate-900 mt-0.5">
+          <div className="rounded-xl bg-slate-50 border border-slate-200/80 p-2 sm:p-2.5">
+            <div className="text-[10px] sm:text-[11px] font-medium text-slate-600">Avg. CTR</div>
+            <div className="text-xs sm:text-base font-bold text-slate-900 mt-0.5">
               {study.gscSummary.avgCtr}
             </div>
           </div>
-          <div className="rounded-xl bg-slate-50 border border-slate-200/80 p-2.5">
-            <div className="text-[11px] font-medium text-slate-600">Avg. Position</div>
-            <div className="text-sm sm:text-base font-bold text-slate-900 mt-0.5">
+          <div className="rounded-xl bg-slate-50 border border-slate-200/80 p-2 sm:p-2.5">
+            <div className="text-[10px] sm:text-[11px] font-medium text-slate-600">Avg. Position</div>
+            <div className="text-xs sm:text-base font-bold text-slate-900 mt-0.5">
               {study.gscSummary.avgPos}
             </div>
           </div>
@@ -92,9 +92,9 @@ function GscPanel({ study, compact = false }: { study: CaseStudy; compact?: bool
       </div>
 
       <div className="space-y-2">
-        <div className="h-[185px] w-full">
+        <div className="h-[168px] sm:h-[185px] w-full">
           <ResponsiveContainer width="100%" height="100%">
-            <AreaChart data={study.telemetry} margin={{ top: 8, right: 8, left: 2, bottom: 0 }}>
+            <AreaChart data={study.telemetry} margin={{ top: 8, right: 6, left: 0, bottom: 0 }}>
               <defs>
                 <linearGradient id={`gscClicks-${study.id}`} x1="0" y1="0" x2="0" y2="1">
                   <stop offset="5%" stopColor="#4285F4" stopOpacity={0.2} />
@@ -118,7 +118,7 @@ function GscPanel({ study, compact = false }: { study: CaseStudy; compact?: bool
                 fontSize={10}
                 tickLine={false}
                 axisLine={false}
-                width={38}
+                width={34}
               />
               <YAxis yAxisId="right" orientation="right" hide />
               <Tooltip
@@ -165,8 +165,8 @@ function GscPanel({ study, compact = false }: { study: CaseStudy; compact?: bool
 
 function Ga4Panel({ study, compact = false }: { study: CaseStudy; compact?: boolean }) {
   return (
-    <div className="bg-white border border-slate-200 rounded-2xl p-5 space-y-4 shadow-2xs min-w-0 flex flex-col justify-between">
-      <div className="space-y-4">
+    <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-4 shadow-2xs min-w-0 flex flex-col justify-between">
+      <div className="space-y-3 sm:space-y-4">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
             <span className="w-2.5 h-2.5 rounded-full bg-[#F9AB00] shrink-0" />
@@ -178,27 +178,27 @@ function Ga4Panel({ study, compact = false }: { study: CaseStudy; compact?: bool
         </div>
 
         <div className={cn('grid gap-2', compact ? 'grid-cols-2' : 'grid-cols-2 sm:grid-cols-4')}>
-          <div className="rounded-xl bg-[#1A73E8]/8 border border-[#1A73E8]/20 p-2.5">
-            <div className="text-[11px] font-medium text-slate-600">Organic Users</div>
-            <div className="text-sm sm:text-base font-bold text-[#1A73E8] mt-0.5">
+          <div className="rounded-xl bg-[#1A73E8]/8 border border-[#1A73E8]/20 p-2 sm:p-2.5">
+            <div className="text-[10px] sm:text-[11px] font-medium text-slate-600">Organic Users</div>
+            <div className="text-xs sm:text-base font-bold text-[#1A73E8] mt-0.5">
               {study.gaSummary.users}
             </div>
           </div>
-          <div className="rounded-xl bg-emerald-50/90 border border-emerald-200/80 p-2.5">
-            <div className="text-[11px] font-medium text-slate-600">Sessions</div>
-            <div className="text-sm sm:text-base font-bold text-emerald-700 mt-0.5">
+          <div className="rounded-xl bg-emerald-50/90 border border-emerald-200/80 p-2 sm:p-2.5">
+            <div className="text-[10px] sm:text-[11px] font-medium text-slate-600">Sessions</div>
+            <div className="text-xs sm:text-base font-bold text-emerald-700 mt-0.5">
               {study.gaSummary.sessions}
             </div>
           </div>
-          <div className="rounded-xl bg-amber-50/70 border border-amber-200/70 p-2.5">
-            <div className="text-[11px] font-medium text-slate-600">Engaged Rate</div>
-            <div className="text-sm sm:text-base font-bold text-amber-700 mt-0.5">
+          <div className="rounded-xl bg-amber-50/70 border border-amber-200/70 p-2 sm:p-2.5">
+            <div className="text-[10px] sm:text-[11px] font-medium text-slate-600">Engaged Rate</div>
+            <div className="text-xs sm:text-base font-bold text-amber-700 mt-0.5">
               {study.gaSummary.engagementRate}
             </div>
           </div>
-          <div className="rounded-xl bg-slate-50 border border-slate-200/80 p-2.5">
-            <div className="text-[11px] font-medium text-slate-600">Key Events</div>
-            <div className="text-sm sm:text-base font-bold text-slate-900 mt-0.5">
+          <div className="rounded-xl bg-slate-50 border border-slate-200/80 p-2 sm:p-2.5">
+            <div className="text-[10px] sm:text-[11px] font-medium text-slate-600">Key Events</div>
+            <div className="text-xs sm:text-base font-bold text-slate-900 mt-0.5">
               {study.gaSummary.keyEvents}
             </div>
           </div>
@@ -206,9 +206,9 @@ function Ga4Panel({ study, compact = false }: { study: CaseStudy; compact?: bool
       </div>
 
       <div className="space-y-2">
-        <div className="h-[185px] w-full">
+        <div className="h-[168px] sm:h-[185px] w-full">
           <ResponsiveContainer width="100%" height="100%">
-            <AreaChart data={study.telemetry} margin={{ top: 8, right: 8, left: 2, bottom: 0 }}>
+            <AreaChart data={study.telemetry} margin={{ top: 8, right: 6, left: 0, bottom: 0 }}>
               <defs>
                 <linearGradient id={`gaUsers-${study.id}`} x1="0" y1="0" x2="0" y2="1">
                   <stop offset="5%" stopColor="#1A73E8" stopOpacity={0.18} />
@@ -231,7 +231,7 @@ function Ga4Panel({ study, compact = false }: { study: CaseStudy; compact?: bool
                 fontSize={10}
                 tickLine={false}
                 axisLine={false}
-                width={38}
+                width={34}
               />
               <Tooltip
                 contentStyle={TOOLTIP_STYLE}
@@ -276,8 +276,8 @@ function Ga4Panel({ study, compact = false }: { study: CaseStudy; compact?: bool
 
 function AhrefsPanel({ study }: { study: CaseStudy }) {
   return (
-    <div className="bg-white border border-slate-200 rounded-2xl p-5 space-y-4 shadow-2xs min-w-0 flex flex-col justify-between">
-      <div className="space-y-4">
+    <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-4 shadow-2xs min-w-0 flex flex-col justify-between">
+      <div className="space-y-3 sm:space-y-4">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
             <span className="w-2.5 h-2.5 rounded-full bg-[#FF7A00] shrink-0" />
@@ -288,22 +288,22 @@ function AhrefsPanel({ study }: { study: CaseStudy }) {
           <span className="text-[11px] font-mono text-slate-400 shrink-0">DR &amp; Domains</span>
         </div>
 
-        <div className="grid grid-cols-3 gap-2">
-          <div className="rounded-xl bg-orange-50/80 border border-orange-200/70 p-2.5">
+        <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
+          <div className="rounded-xl bg-orange-50/80 border border-orange-200/70 p-2 sm:p-2.5">
             <div className="text-[10px] font-medium text-slate-600">DR Growth</div>
-            <div className="text-xs sm:text-[13px] font-bold text-orange-600 mt-0.5 whitespace-nowrap">
+            <div className="text-[11px] sm:text-[13px] font-bold text-orange-600 mt-0.5 whitespace-nowrap">
               {study.ahrefsSummary.dr}
             </div>
           </div>
-          <div className="rounded-xl bg-blue-50/80 border border-blue-200/70 p-2.5">
+          <div className="rounded-xl bg-blue-50/80 border border-blue-200/70 p-2 sm:p-2.5">
             <div className="text-[10px] font-medium text-slate-600">Ref. Domains</div>
-            <div className="text-xs sm:text-[13px] font-bold text-blue-700 mt-0.5">
+            <div className="text-[11px] sm:text-[13px] font-bold text-blue-700 mt-0.5">
               {study.ahrefsSummary.refDomains}
             </div>
           </div>
-          <div className="rounded-xl bg-slate-50 border border-slate-200/80 p-2.5">
+          <div className="rounded-xl bg-slate-50 border border-slate-200/80 p-2 sm:p-2.5">
             <div className="text-[10px] font-medium text-slate-600">Backlinks</div>
-            <div className="text-xs sm:text-[13px] font-bold text-slate-900 mt-0.5">
+            <div className="text-[11px] sm:text-[13px] font-bold text-slate-900 mt-0.5">
               {study.ahrefsSummary.backlinks}
             </div>
           </div>
@@ -311,9 +311,9 @@ function AhrefsPanel({ study }: { study: CaseStudy }) {
       </div>
 
       <div className="space-y-2">
-        <div className="h-[185px] w-full">
+        <div className="h-[168px] sm:h-[185px] w-full">
           <ResponsiveContainer width="100%" height="100%">
-            <ComposedChart data={study.telemetry} margin={{ top: 8, right: 4, left: 2, bottom: 0 }}>
+            <ComposedChart data={study.telemetry} margin={{ top: 8, right: 2, left: 0, bottom: 0 }}>
               <defs>
                 <linearGradient id={`ahrefsRef-${study.id}`} x1="0" y1="0" x2="0" y2="1">
                   <stop offset="5%" stopColor="#2563EB" stopOpacity={0.18} />
@@ -336,7 +336,7 @@ function AhrefsPanel({ study }: { study: CaseStudy }) {
                 fontSize={10}
                 tickLine={false}
                 axisLine={false}
-                width={34}
+                width={32}
               />
               <YAxis
                 yAxisId="right"
@@ -346,7 +346,7 @@ function AhrefsPanel({ study }: { study: CaseStudy }) {
                 fontSize={10}
                 tickLine={false}
                 axisLine={false}
-                width={30}
+                width={28}
                 tickFormatter={(v) => `${v}`}
               />
               <Tooltip
@@ -392,8 +392,8 @@ function AhrefsPanel({ study }: { study: CaseStudy }) {
 
 function SemrushPanel({ study }: { study: CaseStudy }) {
   return (
-    <div className="bg-white border border-slate-200 rounded-2xl p-5 space-y-4 shadow-2xs min-w-0 flex flex-col justify-between">
-      <div className="space-y-4">
+    <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-4 shadow-2xs min-w-0 flex flex-col justify-between">
+      <div className="space-y-3 sm:space-y-4">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
             <span className="w-2.5 h-2.5 rounded-full bg-[#FF642D] shrink-0" />
@@ -404,22 +404,22 @@ function SemrushPanel({ study }: { study: CaseStudy }) {
           <span className="text-[11px] font-mono text-slate-400 shrink-0">Traffic &amp; Keywords</span>
         </div>
 
-        <div className="grid grid-cols-3 gap-2">
-          <div className="rounded-xl bg-[#FF642D]/8 border border-[#FF642D]/20 p-2.5">
+        <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
+          <div className="rounded-xl bg-[#FF642D]/8 border border-[#FF642D]/20 p-2 sm:p-2.5">
             <div className="text-[10px] font-medium text-slate-600">Org. Traffic</div>
-            <div className="text-xs sm:text-[13px] font-bold text-[#e24e1b] mt-0.5 whitespace-nowrap">
+            <div className="text-[11px] sm:text-[13px] font-bold text-[#e24e1b] mt-0.5 whitespace-nowrap">
               {study.semrushSummary.traffic}
             </div>
           </div>
-          <div className="rounded-xl bg-sky-50 border border-sky-200/70 p-2.5">
+          <div className="rounded-xl bg-sky-50 border border-sky-200/70 p-2 sm:p-2.5">
             <div className="text-[10px] font-medium text-slate-600">Keywords</div>
-            <div className="text-xs sm:text-[13px] font-bold text-sky-700 mt-0.5">
+            <div className="text-[11px] sm:text-[13px] font-bold text-sky-700 mt-0.5">
               {study.semrushSummary.keywords}
             </div>
           </div>
-          <div className="rounded-xl bg-slate-50 border border-slate-200/80 p-2.5">
+          <div className="rounded-xl bg-slate-50 border border-slate-200/80 p-2 sm:p-2.5">
             <div className="text-[10px] font-medium text-slate-600">Top 10</div>
-            <div className="text-xs sm:text-[13px] font-bold text-slate-900 mt-0.5">
+            <div className="text-[11px] sm:text-[13px] font-bold text-slate-900 mt-0.5">
               {study.semrushSummary.top10}
             </div>
           </div>
@@ -427,9 +427,9 @@ function SemrushPanel({ study }: { study: CaseStudy }) {
       </div>
 
       <div className="space-y-2">
-        <div className="h-[185px] w-full">
+        <div className="h-[168px] sm:h-[185px] w-full">
           <ResponsiveContainer width="100%" height="100%">
-            <ComposedChart data={study.telemetry} margin={{ top: 8, right: 4, left: 2, bottom: 0 }}>
+            <ComposedChart data={study.telemetry} margin={{ top: 8, right: 2, left: 0, bottom: 0 }}>
               <defs>
                 <linearGradient id={`semrushTraffic-${study.id}`} x1="0" y1="0" x2="0" y2="1">
                   <stop offset="5%" stopColor="#FF642D" stopOpacity={0.22} />
@@ -453,7 +453,7 @@ function SemrushPanel({ study }: { study: CaseStudy }) {
                 fontSize={10}
                 tickLine={false}
                 axisLine={false}
-                width={38}
+                width={34}
               />
               <YAxis
                 yAxisId="right"
@@ -463,7 +463,7 @@ function SemrushPanel({ study }: { study: CaseStudy }) {
                 fontSize={10}
                 tickLine={false}
                 axisLine={false}
-                width={34}
+                width={32}
               />
               <Tooltip
                 contentStyle={TOOLTIP_STYLE}
@@ -475,7 +475,7 @@ function SemrushPanel({ study }: { study: CaseStudy }) {
                 name="Ranking Keywords"
                 fill="#93C5FD"
                 fillOpacity={0.7}
-                barSize={8}
+                barSize={7}
                 radius={[3, 3, 0, 0]}
               />
               <Area
@@ -521,14 +521,14 @@ export default function CaseStudyAnalyticsPanel({
   if (layout === 'grid') {
     return (
       <div className="space-y-3">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5 items-stretch">
           <GscPanel study={study} />
           <Ga4Panel study={study} />
           <AhrefsPanel study={study} />
           <SemrushPanel study={study} />
         </div>
         <p className="text-[11px] text-slate-400 text-right">
-          Representative Google Search Console, Google Analytics (GA4), Ahrefs &amp; Semrush campaign progression snapshots.
+          Estimated Google Search Console, Google Analytics (GA4), Ahrefs &amp; Semrush campaign progression snapshots.
         </p>
       </div>
     );
@@ -536,14 +536,14 @@ export default function CaseStudyAnalyticsPanel({
 
   return (
     <div className="w-full space-y-3">
-      <div className="inline-flex flex-wrap items-center gap-1 rounded-2xl sm:rounded-full bg-white border border-slate-200 p-1">
+      <div className="grid grid-cols-2 sm:inline-flex items-center gap-1 rounded-2xl sm:rounded-full bg-white border border-slate-200 p-1 w-full sm:w-auto">
         {PLATFORMS.map((p) => (
           <button
             key={p.key}
             type="button"
             onClick={() => setActivePlatform(p.key)}
             className={cn(
-              'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer',
+              'inline-flex items-center justify-center sm:justify-start gap-1.5 px-3 py-2 sm:py-1.5 rounded-xl sm:rounded-full text-[11px] sm:text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap',
               activePlatform === p.key
                 ? 'bg-slate-950 text-white'
                 : 'text-slate-600 hover:text-slate-950'
@@ -561,7 +561,7 @@ export default function CaseStudyAnalyticsPanel({
       {activePlatform === 'semrush' && <SemrushPanel study={study} />}
 
       <p className="text-[11px] text-slate-400">
-        Representative Google Search Console, Google Analytics (GA4), Ahrefs &amp; Semrush progression snapshot.
+        Estimated Google Search Console, Google Analytics (GA4), Ahrefs &amp; Semrush progression snapshot.
       </p>
     </div>
   );

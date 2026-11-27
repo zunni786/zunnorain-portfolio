@@ -5,9 +5,9 @@ import ScrollReveal from '@/src/components/ScrollReveal';
 
 export default function Footer() {
   return (
-    <footer className="bg-white border-t border-slate-200 pt-16 pb-10 text-slate-600">
-      <div className="container mx-auto px-6 max-w-6xl">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-14">
+    <footer className="bg-white border-t border-slate-200 pt-12 sm:pt-16 pb-10 text-slate-600">
+      <div className="container mx-auto px-4 sm:px-6 max-w-6xl">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 mb-10 sm:mb-14">
           <ScrollReveal delay={0} className="space-y-5">
             <Link to="/" className="text-xl font-display font-bold text-slate-950 tracking-tight">
               Zunnorain Ali
