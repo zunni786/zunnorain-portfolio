@@ -25,17 +25,14 @@ export function prefetchRoute(path: string) {
 }
 
 function RouteLoader() {
-  return (
-    <div className="min-h-[60vh] flex items-center justify-center bg-white">
-      <div className="w-7 h-7 rounded-full border-2 border-slate-200 border-t-slate-900 animate-spin" />
-    </div>
-  );
+  return <div className="min-h-[60vh] bg-white" aria-hidden="true" />;
 }
 
 export default function App() {
-  // Warm secondary route chunks gently after initial Hero paint so tab switching is instant
+  // Warm secondary routes + Home analytics charts immediately once initial frame settles
   useEffect(() => {
     const warmAll = () => {
+      import('./components/CaseStudyAnalyticsPanel').catch(() => {});
       Object.values(routeLoaders).forEach((load) => {
         load().catch(() => {});
       });
@@ -45,10 +42,10 @@ export default function App() {
       cancelIdleCallback?: (id: number) => void;
     };
     if (typeof w.requestIdleCallback === 'function') {
-      const id = w.requestIdleCallback(warmAll, { timeout: 1500 });
+      const id = w.requestIdleCallback(warmAll, { timeout: 900 });
       return () => w.cancelIdleCallback?.(id);
     }
-    const timer = window.setTimeout(warmAll, 900);
+    const timer = window.setTimeout(warmAll, 350);
     return () => window.clearTimeout(timer);
   }, []);
 

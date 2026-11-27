@@ -71,15 +71,15 @@ export const SERVICES = [
   },
   {
     id: 'vibe-coded-tools',
-    title: 'Vibe-Coded Link Tracking Tools',
+    title: 'Outreach & Link Protection Tools',
     description:
-      'Custom-built vibe-coded tools to organize and track off-page links, link exchanges, free links, and content collaboration pipelines.',
+      'Custom-built outreach and off-page tools to organize manual campaigns, manage link exchanges, track live placements, and catch link removals.',
     icon: Cpu,
     features: [
-      'Off-page link status tracking',
+      'Outreach & follow-up queues',
       'Link exchange CRM workflows',
-      'Free links & collab logs',
-      'Automated anchor & DR checks',
+      'Live placement status tracking',
+      'Link removal & attribute checks',
     ],
   },
   {
@@ -493,23 +493,6 @@ export const CERTIFICATIONS = [
   },
 ];
 
-export const TESTIMONIALS = [
-  {
-    name: 'SEO & Partnership Executive',
-    role: 'Growth & Partnerships Lead',
-    company: 'B2B SaaS Marketing Platform (NDA)',
-    content:
-      'The work was done professionally and meets my expectations. Zunnorain is a reliable partner for SEO outreach and quality contextual placements.',
-  },
-  {
-    name: 'Marketing & Sales Manager',
-    role: 'Digital Growth Lead',
-    company: 'AI Design & Branding SaaS (NDA)',
-    content:
-      "I'm satisfied with the results and overall quality of the work. The link placements were high quality, editorially natural, and well-aligned with our niche.",
-  },
-];
-
 export const FAQS = [
   {
     question: 'Do you optimize for AEO, GEO, ChatGPT, Claude, Perplexity, and Grok?',
@@ -517,9 +500,9 @@ export const FAQS = [
       'Yes. I combine answer-based semantic SEO content, top-tier comparison listicles, and authoritative DR 90+ citations so brands rank in traditional Google Search as well as AI answer engines like ChatGPT, Claude, Perplexity, and Grok.',
   },
   {
-    question: 'How do you manage off-page links, link exchanges, and free content collaborations?',
+    question: 'How do you manage off-page links, link exchanges, and prevent link removal?',
     answer:
-      'I build and use custom vibe-coded tracking tools to manage manual outreach, free content collaborations, link exchanges, live placement statuses, and anchor ratios without messy spreadsheets.',
+      'I build and use dedicated outreach and link tracking tools to manage manual outreach, off-page exchanges, free content collaborations, live placement status checks, and immediate link-removal detection.',
   },
   {
     question: 'Do you handle On-Page, Technical SEO, Core Web Vitals, and Log File Analysis?',

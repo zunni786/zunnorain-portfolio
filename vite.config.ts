@@ -21,6 +21,7 @@ export default defineConfig(({ mode }) => {
           manualChunks: {
             'react-vendor': ['react', 'react-dom', 'react-router-dom'],
             motion: ['motion'],
+            spline: ['@splinetool/react-spline'],
             recharts: ['recharts'],
           },
         },

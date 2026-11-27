@@ -6,7 +6,7 @@ type RevealVariant = 'up' | 'scale' | 'fade';
 interface ScrollRevealProps {
   children: ReactNode;
   className?: string;
-  /** Delay in seconds (converted to ms for CSS compositor animation) */
+  /** Delay in seconds (kept compact so below-fold sections appear rapidly while scrolling) */
   delay?: number;
   variant?: RevealVariant;
   amount?: number;
@@ -36,8 +36,10 @@ function getObserver(): IntersectionObserver | null {
         }
       },
       {
-        threshold: 0.03,
-        rootMargin: '0px 0px -8px 0px',
+        threshold: 0.01,
+        // Pre-trigger 180px ahead of the bottom viewport edge so cards bounce in
+        // immediately as they scroll into view without blank white delay.
+        rootMargin: '0px 0px 180px 0px',
       }
     );
   }
@@ -45,8 +47,7 @@ function getObserver(): IntersectionObserver | null {
 }
 
 /**
- * Zero-jitter GPU-composited scroll bounce reveal backed by a single shared IntersectionObserver.
- * Tuned for 60/120fps across mobile & desktop viewports.
+ * Fast, zero-jitter GPU-composited scroll bounce reveal backed by a single shared IntersectionObserver.
  */
 export default function ScrollReveal({
   children,
@@ -81,7 +82,7 @@ export default function ScrollReveal({
     }
 
     const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.98) {
+    if (rect.top < window.innerHeight + 180) {
       const raf = window.requestAnimationFrame(trigger);
       return () => window.cancelAnimationFrame(raf);
     }
@@ -95,7 +96,7 @@ export default function ScrollReveal({
     };
   }, [phase]);
 
-  const delayMs = Math.round(delay * 1000);
+  const delayMs = Math.min(Math.round(delay * 1000), 120);
 
   return (
     <div

@@ -1,12 +1,11 @@
-import { useState, useMemo, lazy, Suspense } from 'react';
-import { ArrowRight, Check, Mail, Facebook, Instagram, Linkedin, Star, Search } from 'lucide-react';
+import { useState, useMemo } from 'react';
+import { ArrowRight, Check, Mail, Facebook, Instagram, Linkedin, Search } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import {
   BRAND,
   SERVICES,
   RESULTS_STATS,
   PLACEMENTS,
-  TESTIMONIALS,
   FAQS,
   CASE_STUDIES,
 } from '@/src/constants';
@@ -15,16 +14,16 @@ import GlassCard from '@/src/components/GlassCard';
 import SectionHeading from '@/src/components/SectionHeading';
 import Robot3DViewer from '@/src/components/Robot3DViewer';
 import CertifiedMarquee from '@/src/components/CertifiedMarquee';
+import OutreachToolSection from '@/src/components/OutreachToolSection';
+import CaseStudyAnalyticsPanel from '@/src/components/CaseStudyAnalyticsPanel';
 import ScrollReveal from '@/src/components/ScrollReveal';
 import { cn } from '@/src/lib/utils';
-
-const CaseStudyAnalyticsPanel = lazy(() => import('@/src/components/CaseStudyAnalyticsPanel'));
 
 const HERO_BULLETS = [
   'White-hat manual outreach, DR 90+ editorial placements, top-tier listicles & free content collaborations',
   'Full SEO content strategy & keyword research built for topical clusters and commercial intent',
   'AEO, GEO & LLM optimization to rank across ChatGPT, Claude, Perplexity, and Grok',
-  'Custom vibe-coded tools to track off-page links, link exchanges, free links & content collaborations',
+  'Custom outreach tools built to manage link exchanges, placement tracking & link removal protection',
   'Technical Core Web Vitals optimization, dev-side SEO fixes & server log file analysis',
 ];
 
@@ -138,7 +137,7 @@ export default function Home() {
         <SectionHeading title="Core On-Page, Off-Page & Technical SEO Services" />
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           {SERVICES.slice(0, 6).map((service, idx) => (
-            <ScrollReveal key={service.id} delay={(idx % 3) * 0.06}>
+            <ScrollReveal key={service.id} delay={(idx % 3) * 0.03}>
               <GlassCard className="h-full">
                 <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-slate-950 text-white flex items-center justify-center mb-4 sm:mb-5 shadow-xs">
                   <service.icon className="w-5 h-5" aria-hidden="true" />
@@ -157,7 +156,7 @@ export default function Home() {
             </ScrollReveal>
           ))}
         </div>
-        <ScrollReveal delay={0.08} className="text-center mt-8 sm:mt-10">
+        <ScrollReveal delay={0.04} className="text-center mt-8 sm:mt-10">
           <Link to="/services">
             <Button variant="outline">
               Explore All Services <ArrowRight className="ml-2 w-4 h-4" aria-hidden="true" />
@@ -166,13 +165,16 @@ export default function Home() {
         </ScrollReveal>
       </section>
 
+      {/* Custom Outreach, Exchange & Link Removal Protection Tool Showcase */}
+      <OutreachToolSection />
+
       {/* Results Snapshot */}
       <section className="py-4 sm:py-10">
         <div className="container mx-auto px-4 sm:px-6 max-w-6xl">
           <SectionHeading title="Measured Campaign Results" />
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-6">
             {RESULTS_STATS.map((stat, index) => (
-              <ScrollReveal key={index} delay={(index % 2) * 0.06} variant="scale">
+              <ScrollReveal key={index} delay={(index % 2) * 0.03} variant="scale">
                 <GlassCard className="text-center py-6 sm:py-8 px-3 sm:px-6 space-y-1.5 sm:space-y-2 h-full">
                   <div className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-slate-950 tabular-nums">
                     {stat.value}
@@ -217,7 +219,7 @@ export default function Home() {
             )}
           >
             {visiblePlacements.map((domain, idx) => (
-              <ScrollReveal key={domain} delay={(idx % 6) * 0.035}>
+              <ScrollReveal key={domain} delay={(idx % 6) * 0.015}>
                 <div className="liquid-glass rounded-full px-3 sm:px-3.5 py-2 sm:py-2.5 text-center text-xs font-semibold text-slate-700 hover:text-slate-950 hover:-translate-y-0.5 transition-[transform,color] duration-200 truncate">
                   {domain}
                 </div>
@@ -321,51 +323,11 @@ export default function Home() {
               </div>
 
               <div className="lg:col-span-7 bg-slate-50/50 border-t lg:border-t-0 lg:border-l border-slate-200/60 p-4 sm:p-6 md:p-8 flex items-center min-h-[340px]">
-                <Suspense
-                  fallback={
-                    <div className="w-full h-[260px] flex items-center justify-center">
-                      <div className="w-6 h-6 rounded-full border-2 border-slate-200 border-t-slate-900 animate-spin" />
-                    </div>
-                  }
-                >
-                  <CaseStudyAnalyticsPanel study={activeStudy} layout="tabs" />
-                </Suspense>
+                <CaseStudyAnalyticsPanel study={activeStudy} layout="tabs" />
               </div>
             </div>
           </GlassCard>
         </ScrollReveal>
-      </section>
-
-      {/* Testimonials */}
-      <section className="container mx-auto px-4 sm:px-6 max-w-6xl">
-        <SectionHeading title="What Teams Say" />
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
-          {TESTIMONIALS.map((t, i) => (
-            <ScrollReveal key={i} delay={i * 0.08}>
-              <GlassCard className="flex flex-col justify-between h-full">
-                <div className="space-y-3 sm:space-y-4">
-                  <div className="flex gap-1 text-amber-500" aria-label="5 out of 5 stars">
-                    {[...Array(5)].map((_, starIdx) => (
-                      <Star key={starIdx} className="w-4 h-4 fill-current" aria-hidden="true" />
-                    ))}
-                  </div>
-                  <p className="text-sm sm:text-base text-slate-700 leading-relaxed">&ldquo;{t.content}&rdquo;</p>
-                </div>
-                <div className="mt-5 sm:mt-6 pt-4 sm:pt-5 border-t border-slate-100 flex items-center gap-3.5">
-                  <div className="w-10 h-10 rounded-full bg-slate-950 text-white flex items-center justify-center text-sm font-bold shrink-0">
-                    {t.name.charAt(0)}
-                  </div>
-                  <div className="min-w-0">
-                    <div className="text-sm font-bold text-slate-950">{t.name}</div>
-                    <div className="text-xs text-slate-500 truncate">
-                      {t.role}, {t.company}
-                    </div>
-                  </div>
-                </div>
-              </GlassCard>
-            </ScrollReveal>
-          ))}
-        </div>
       </section>
 
       {/* FAQ */}
@@ -373,12 +335,12 @@ export default function Home() {
         <SectionHeading title="Common Questions" />
         <div className="space-y-3">
           {FAQS.map((faq, i) => (
-            <ScrollReveal key={i} delay={i * 0.05}>
+            <ScrollReveal key={i} delay={i * 0.025}>
               <GlassCard hover={false} className="p-0 sm:p-0 overflow-hidden">
                 <details className="group">
                   <summary className="p-4 sm:p-5 flex items-center justify-between cursor-pointer list-none">
                     <span className="text-sm sm:text-base font-semibold text-slate-950 pr-4">{faq.question}</span>
-                    <ArrowRight className="w-4 h-4 text-slate-400 group-open:rotate-90 transition-transform shrink-0" aria-hidden="true" />
+                    <ArrowRight className="w-4 h-4 text-slate-400 group-open:rotate-90 transition-transform motion-reduce:transition-none shrink-0" aria-hidden="true" />
                   </summary>
                   <div className="px-4 sm:px-5 pb-4 sm:pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3.5">
                     {faq.answer}
