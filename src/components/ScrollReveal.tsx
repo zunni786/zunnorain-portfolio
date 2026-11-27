@@ -37,9 +37,8 @@ function getObserver(): IntersectionObserver | null {
       },
       {
         threshold: 0.01,
-        // Pre-trigger 180px ahead of the bottom viewport edge so cards bounce in
-        // immediately as they scroll into view without blank white delay.
-        rootMargin: '0px 0px 180px 0px',
+        // Pre-trigger 240px ahead of bottom viewport edge so content reveals before entering view
+        rootMargin: '0px 0px 240px 0px',
       }
     );
   }
@@ -47,7 +46,8 @@ function getObserver(): IntersectionObserver | null {
 }
 
 /**
- * Fast, zero-jitter GPU-composited scroll bounce reveal backed by a single shared IntersectionObserver.
+ * Single-transition GPU-composited scroll reveal backed by a shared IntersectionObserver.
+ * Avoids post-animation React state swaps so scrolling stays smooth without frame drops.
  */
 export default function ScrollReveal({
   children,
@@ -56,24 +56,22 @@ export default function ScrollReveal({
   variant = 'up',
 }: ScrollRevealProps) {
   const ref = useRef<HTMLDivElement | null>(null);
-  const [phase, setPhase] = useState<'hidden' | 'animating' | 'done'>(() => {
+  const [visible, setVisible] = useState(() => {
     if (
       typeof window !== 'undefined' &&
       window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
     ) {
-      return 'done';
+      return true;
     }
-    return 'hidden';
+    return false;
   });
 
   useEffect(() => {
-    if (phase !== 'hidden') return;
+    if (visible) return;
     const el = ref.current;
     if (!el) return;
 
-    const trigger = () => {
-      setPhase((prev) => (prev === 'hidden' ? 'animating' : prev));
-    };
+    const trigger = () => setVisible(true);
 
     const observer = getObserver();
     if (!observer) {
@@ -82,9 +80,9 @@ export default function ScrollReveal({
     }
 
     const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight + 180) {
-      const raf = window.requestAnimationFrame(trigger);
-      return () => window.cancelAnimationFrame(raf);
+    if (rect.top < window.innerHeight + 240) {
+      trigger();
+      return;
     }
 
     callbacks.set(el, trigger);
@@ -94,24 +92,21 @@ export default function ScrollReveal({
       callbacks.delete(el);
       observer.unobserve(el);
     };
-  }, [phase]);
+  }, [visible]);
 
-  const delayMs = Math.min(Math.round(delay * 1000), 120);
+  const delayMs = Math.min(Math.round(delay * 1000), 80);
 
   return (
     <div
       ref={ref}
       data-sr-variant={variant}
-      onAnimationEnd={() => setPhase('done')}
       style={
-        phase === 'animating' && delayMs > 0
+        visible && delayMs > 0
           ? ({ '--sr-delay': `${delayMs}ms` } as React.CSSProperties)
           : undefined
       }
       className={cn(
-        phase === 'hidden' && 'scroll-reveal-hidden',
-        phase === 'animating' && 'scroll-reveal-anim',
-        phase === 'done' && 'scroll-reveal-done',
+        visible ? 'scroll-reveal-anim' : 'scroll-reveal-hidden',
         className
       )}
     >

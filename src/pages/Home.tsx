@@ -212,20 +212,23 @@ export default function Home() {
         )}
 
         <div className="relative">
-          <div
-            className={cn(
-              'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5 sm:gap-3',
-              !showAllPlacements && 'max-h-[250px] overflow-hidden'
-            )}
-          >
-            {visiblePlacements.map((domain, idx) => (
-              <ScrollReveal key={domain} delay={(idx % 6) * 0.015}>
-                <div className="liquid-glass rounded-full px-3 sm:px-3.5 py-2 sm:py-2.5 text-center text-xs font-semibold text-slate-700 hover:text-slate-950 hover:-translate-y-0.5 transition-[transform,color] duration-200 truncate">
+          <ScrollReveal>
+            <div
+              className={cn(
+                'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5 sm:gap-3',
+                !showAllPlacements && 'max-h-[250px] overflow-hidden'
+              )}
+            >
+              {visiblePlacements.map((domain) => (
+                <div
+                  key={domain}
+                  className="liquid-glass rounded-full px-3 sm:px-3.5 py-2 sm:py-2.5 text-center text-xs font-semibold text-slate-700 hover:text-slate-950 hover:-translate-y-0.5 transition-[transform,color] duration-200 truncate"
+                >
                   {domain}
                 </div>
-              </ScrollReveal>
-            ))}
-          </div>
+              ))}
+            </div>
+          </ScrollReveal>
 
           {!showAllPlacements && (
             <button

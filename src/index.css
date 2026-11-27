@@ -67,7 +67,6 @@
   }
 
   html {
-    scroll-behavior: smooth;
     scrollbar-color: var(--color-scrollbar-thumb) var(--color-bg-deep);
     -webkit-tap-highlight-color: transparent;
   }
@@ -135,104 +134,94 @@
 @keyframes pageBounceIn {
   0% {
     opacity: 0;
-    transform: translate3d(0, 42px, 0) scale(0.96);
+    transform: translate3d(0, 22px, 0);
   }
-  42% {
+  24% {
     opacity: 1;
-    transform: translate3d(0, -14px, 0) scale(1.014);
   }
-  66% {
+  56% {
     opacity: 1;
-    transform: translate3d(0, 6px, 0) scale(0.996);
+    transform: translate3d(0, -6px, 0);
   }
-  84% {
+  80% {
     opacity: 1;
-    transform: translate3d(0, -2.5px, 0) scale(1.003);
+    transform: translate3d(0, 2px, 0);
   }
   100% {
     opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: translate3d(0, 0, 0);
   }
 }
 
 @keyframes pageBounceMobile {
   0% {
     opacity: 0;
-    transform: translate3d(0, 26px, 0) scale(0.975);
+    transform: translate3d(0, 16px, 0);
   }
-  46% {
+  26% {
     opacity: 1;
-    transform: translate3d(0, -8px, 0) scale(1.01);
   }
-  72% {
+  58% {
     opacity: 1;
-    transform: translate3d(0, 3px, 0) scale(0.997);
+    transform: translate3d(0, -4px, 0);
   }
   100% {
     opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: translate3d(0, 0, 0);
   }
 }
 
 @keyframes scrollBounceUp {
   0% {
     opacity: 0;
-    transform: translate3d(0, 32px, 0) scale(0.96);
+    transform: translate3d(0, 22px, 0);
   }
-  22% {
+  18% {
     opacity: 1;
   }
-  48% {
+  54% {
     opacity: 1;
-    transform: translate3d(0, -10px, 0) scale(1.016);
+    transform: translate3d(0, -7px, 0);
   }
-  72% {
+  78% {
     opacity: 1;
-    transform: translate3d(0, 4px, 0) scale(0.995);
+    transform: translate3d(0, 2px, 0);
   }
   100% {
     opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: translate3d(0, 0, 0);
   }
 }
 
 @keyframes scrollBounceUpMobile {
   0% {
     opacity: 0;
-    transform: translate3d(0, 22px, 0) scale(0.97);
+    transform: translate3d(0, 16px, 0);
   }
-  22% {
+  18% {
     opacity: 1;
   }
-  50% {
+  56% {
     opacity: 1;
-    transform: translate3d(0, -7px, 0) scale(1.014);
-  }
-  76% {
-    opacity: 1;
-    transform: translate3d(0, 2px, 0) scale(0.996);
+    transform: translate3d(0, -5px, 0);
   }
   100% {
     opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: translate3d(0, 0, 0);
   }
 }
 
 @keyframes scrollBounceScale {
   0% {
     opacity: 0;
-    transform: translate3d(0, 20px, 0) scale(0.93);
+    transform: translate3d(0, 16px, 0) scale(0.965);
   }
-  24% {
+  18% {
     opacity: 1;
   }
-  50% {
+  56% {
     opacity: 1;
-    transform: translate3d(0, -7px, 0) scale(1.024);
-  }
-  74% {
-    opacity: 1;
-    transform: translate3d(0, 2.5px, 0) scale(0.994);
+    transform: translate3d(0, -5px, 0) scale(1.012);
   }
   100% {
     opacity: 1;
@@ -243,14 +232,14 @@
 @keyframes scrollBounceFade {
   0% {
     opacity: 0;
-    transform: translate3d(0, 10px, 0);
+    transform: translate3d(0, 8px, 0);
   }
-  28% {
+  22% {
     opacity: 1;
   }
-  60% {
+  65% {
     opacity: 1;
-    transform: translate3d(0, -2.5px, 0);
+    transform: translate3d(0, -2px, 0);
   }
   100% {
     opacity: 1;
@@ -278,32 +267,20 @@
       var(--aura-stop-5) 80%,
       var(--aura-stop-6) 100%
     );
-    animation: headerShimmer 7s cubic-bezier(0.45, 0, 0.55, 1) infinite;
-    will-change: transform, opacity;
+    opacity: 0.42;
   }
 
   .sprinkle-dot {
-    animation: sprinkleTwinkle var(--dur, 3.2s) cubic-bezier(0.45, 0, 0.55, 1) infinite;
-    animation-delay: var(--delay, 0s);
-    will-change: transform, opacity;
+    opacity: 0.55;
   }
 
   .liquid-nav-pill {
-    background: linear-gradient(180deg, var(--nav-bg-start) 0%, var(--nav-bg-end) 100%);
-    backdrop-filter: blur(8px) saturate(130%);
-    -webkit-backdrop-filter: blur(8px) saturate(130%);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.97) 0%, rgba(248, 250, 252, 0.95) 100%);
     border: 1px solid var(--nav-border);
     box-shadow:
       0 10px 28px -10px var(--nav-shadow),
       0 0 0 1px var(--nav-ring),
       inset 0 1.5px 1px var(--glass-highlight);
-  }
-
-  @media (min-width: 768px) {
-    .liquid-nav-pill {
-      backdrop-filter: blur(12px) saturate(140%);
-      -webkit-backdrop-filter: blur(12px) saturate(140%);
-    }
   }
 
   .featured-course-card {
@@ -348,66 +325,54 @@
   }
 
   .page-bounce-enter {
-    animation: pageBounceMobile 390ms cubic-bezier(0.22, 1, 0.36, 1) both;
-    will-change: transform, opacity;
-    backface-visibility: hidden;
-    transform-origin: top center;
+    animation: pageBounceMobile 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   .js .scroll-reveal-hidden {
     opacity: 0;
-    transform: translate3d(0, 22px, 0) scale(0.97);
+    transform: translate3d(0, 16px, 0);
   }
 
   .js .scroll-reveal-hidden[data-sr-variant="scale"] {
-    transform: translate3d(0, 16px, 0) scale(0.94);
+    transform: translate3d(0, 16px, 0) scale(0.965);
   }
 
   .js .scroll-reveal-hidden[data-sr-variant="fade"] {
-    transform: translate3d(0, 10px, 0);
-  }
-
-  .scroll-reveal-anim {
-    will-change: transform, opacity;
-    backface-visibility: hidden;
+    transform: translate3d(0, 8px, 0);
   }
 
   .scroll-reveal-anim[data-sr-variant="up"] {
-    animation: scrollBounceUpMobile 380ms cubic-bezier(0.22, 1, 0.36, 1) var(--sr-delay, 0ms) both;
+    animation: scrollBounceUpMobile 300ms cubic-bezier(0.22, 1, 0.36, 1) var(--sr-delay, 0ms) both;
   }
 
   .scroll-reveal-anim[data-sr-variant="scale"] {
-    animation: scrollBounceScale 400ms cubic-bezier(0.22, 1, 0.36, 1) var(--sr-delay, 0ms) both;
+    animation: scrollBounceScale 320ms cubic-bezier(0.22, 1, 0.36, 1) var(--sr-delay, 0ms) both;
   }
 
   .scroll-reveal-anim[data-sr-variant="fade"] {
-    animation: scrollBounceFade 340ms cubic-bezier(0.22, 1, 0.36, 1) var(--sr-delay, 0ms) both;
+    animation: scrollBounceFade 260ms cubic-bezier(0.22, 1, 0.36, 1) var(--sr-delay, 0ms) both;
   }
 
   @media (min-width: 640px) {
     .page-bounce-enter {
-      animation: pageBounceIn 440ms cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+      animation: pageBounceIn 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .js .scroll-reveal-hidden {
-      transform: translate3d(0, 32px, 0) scale(0.96);
+      transform: translate3d(0, 22px, 0);
     }
 
     .js .scroll-reveal-hidden[data-sr-variant="scale"] {
-      transform: translate3d(0, 20px, 0) scale(0.93);
+      transform: translate3d(0, 16px, 0) scale(0.965);
     }
 
     .scroll-reveal-anim[data-sr-variant="up"] {
-      animation: scrollBounceUp 440ms cubic-bezier(0.22, 1, 0.36, 1) var(--sr-delay, 0ms) both;
+      animation: scrollBounceUp 340ms cubic-bezier(0.22, 1, 0.36, 1) var(--sr-delay, 0ms) both;
     }
 
     .scroll-reveal-anim[data-sr-variant="scale"] {
-      animation: scrollBounceScale 460ms cubic-bezier(0.22, 1, 0.36, 1) var(--sr-delay, 0ms) both;
+      animation: scrollBounceScale 350ms cubic-bezier(0.22, 1, 0.36, 1) var(--sr-delay, 0ms) both;
     }
-  }
-
-  .scroll-reveal-done {
-    opacity: 1;
   }
 
   .text-gradient {
