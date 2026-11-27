@@ -1,3 +1,4 @@
+/* Hallmark · v2.0.0 · target: portfolio · polish: preserve white layout, subtle rainbow header pill, 3D robot, 4-platform charts, placements grid, and GPU scroll bounce while resolving Floor rules 2a, 10a, 20, 26a, 34, 48, 54, 62, 63, 67 */
 @import "tailwindcss";
 
 @theme {
@@ -5,25 +6,74 @@
   --font-display: "Outfit", "Inter", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-brand-primary: #0f172a;
-  --color-brand-secondary: #0284c7;
-  --color-brand-accent: #38bdf8;
+  --color-brand-primary: oklch(20.5% 0.032 262);
+  --color-brand-secondary: oklch(57% 0.16 242);
+  --color-brand-accent: oklch(75% 0.14 232);
 
-  --color-bg-deep: #ffffff;
-  --color-bg-card: #ffffff;
-  --color-border-glass: #e2e8f0;
+  --color-bg-deep: oklch(100% 0 0);
+  --color-bg-card: oklch(100% 0 0);
+  --color-border-glass: oklch(92% 0.01 255);
+  --color-scrollbar-thumb: oklch(86% 0.014 255);
+  --color-scrollbar-thumb-hover: oklch(70% 0.02 255);
+
+  --color-whatsapp: oklch(75% 0.2 148);
+  --color-whatsapp-hover: oklch(69% 0.19 148);
+
+  --color-gsc: oklch(61% 0.18 259);
+  --color-gsc-purple: oklch(54% 0.22 292);
+  --color-ga4-amber: oklch(78% 0.17 82);
+  --color-ga4-blue: oklch(57% 0.21 259);
+  --color-ga4-green: oklch(60% 0.15 152);
+  --color-ahrefs: oklch(70% 0.19 52);
+  --color-ahrefs-blue: oklch(54% 0.21 262);
+  --color-semrush: oklch(67% 0.2 35);
+  --color-semrush-ink: oklch(58% 0.19 35);
+  --color-semrush-bar: oklch(80% 0.1 248);
+}
+
+:root {
+  --aura-stop-1: oklch(74% 0.19 350 / 0.28);
+  --aura-stop-2: oklch(74% 0.17 48 / 0.2);
+  --aura-stop-3: oklch(86% 0.17 95 / 0.24);
+  --aura-stop-4: oklch(78% 0.15 162 / 0.24);
+  --aura-stop-5: oklch(75% 0.14 232 / 0.28);
+  --aura-stop-6: oklch(68% 0.16 278 / 0.24);
+
+  --glass-bg-start: oklch(100% 0 0 / 0.98);
+  --glass-bg-end: oklch(98.5% 0.004 250 / 0.9);
+  --glass-border: oklch(92% 0.01 255 / 0.85);
+  --glass-shadow: oklch(20.5% 0.032 262 / 0.08);
+  --glass-shadow-hover: oklch(20.5% 0.032 262 / 0.12);
+  --glass-highlight: oklch(100% 0 0);
+
+  --nav-bg-start: oklch(100% 0 0 / 0.94);
+  --nav-bg-end: oklch(100% 0 0 / 0.84);
+  --nav-border: oklch(100% 0 0 / 0.95);
+  --nav-shadow: oklch(20.5% 0.032 262 / 0.1);
+  --nav-ring: oklch(20.5% 0.032 262 / 0.05);
+
+  --featured-grad-start: oklch(100% 0 0);
+  --featured-grad-mid: oklch(98.5% 0.004 250);
+  --featured-grad-end: oklch(97.5% 0.018 232);
+  --featured-shadow: oklch(57% 0.16 242 / 0.14);
 }
 
 @layer base {
+  html,
+  body {
+    overflow-x: clip;
+    background-color: var(--color-bg-deep);
+    color: var(--color-brand-primary);
+  }
+
   html {
     scroll-behavior: smooth;
-    background-color: #ffffff;
-    color: #0f172a;
+    scrollbar-color: var(--color-scrollbar-thumb) var(--color-bg-deep);
     -webkit-tap-highlight-color: transparent;
   }
 
   body {
-    @apply bg-white text-slate-900 font-sans antialiased selection:bg-sky-100 selection:text-slate-950;
+    @apply font-sans antialiased selection:bg-sky-100 selection:text-slate-950;
     min-height: 100vh;
     overscroll-behavior-y: contain;
   }
@@ -38,6 +88,16 @@
 
   h1, h2, h3, h4, h5, h6 {
     @apply font-display tracking-tight text-slate-950;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-primary);
+    outline-offset: 2px;
   }
 }
 
@@ -196,27 +256,23 @@
 
 /* Pure zero-blur liquid glass surface for cards & pills (120fps GPU friendly on mobile & desktop) */
 @utility liquid-glass {
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.98) 0%,
-    rgba(248, 250, 252, 0.9) 100%
-  );
-  border: 1px solid rgba(226, 232, 240, 0.85);
+  background: linear-gradient(145deg, var(--glass-bg-start) 0%, var(--glass-bg-end) 100%);
+  border: 1px solid var(--glass-border);
   box-shadow:
-    0 10px 28px -14px rgba(15, 23, 42, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 1);
+    0 10px 28px -14px var(--glass-shadow),
+    inset 0 1px 0 var(--glass-highlight);
 }
 
 @layer components {
   .header-rainbow-aura {
     background: linear-gradient(
       90deg,
-      rgba(244, 114, 182, 0.28) 0%,
-      rgba(251, 146, 60, 0.2) 20%,
-      rgba(250, 204, 21, 0.24) 40%,
-      rgba(52, 211, 153, 0.24) 60%,
-      rgba(56, 189, 248, 0.28) 80%,
-      rgba(129, 140, 248, 0.24) 100%
+      var(--aura-stop-1) 0%,
+      var(--aura-stop-2) 20%,
+      var(--aura-stop-3) 40%,
+      var(--aura-stop-4) 60%,
+      var(--aura-stop-5) 80%,
+      var(--aura-stop-6) 100%
     );
     animation: headerShimmer 7s cubic-bezier(0.45, 0, 0.55, 1) infinite;
     will-change: transform, opacity;
@@ -229,18 +285,14 @@
   }
 
   .liquid-nav-pill {
-    background: linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.94) 0%,
-      rgba(255, 255, 255, 0.84) 100%
-    );
+    background: linear-gradient(180deg, var(--nav-bg-start) 0%, var(--nav-bg-end) 100%);
     backdrop-filter: blur(8px) saturate(130%);
     -webkit-backdrop-filter: blur(8px) saturate(130%);
-    border: 1px solid rgba(255, 255, 255, 0.95);
+    border: 1px solid var(--nav-border);
     box-shadow:
-      0 10px 28px -10px rgba(15, 23, 42, 0.1),
-      0 0 0 1px rgba(15, 23, 42, 0.05),
-      inset 0 1.5px 1px rgba(255, 255, 255, 1);
+      0 10px 28px -10px var(--nav-shadow),
+      0 0 0 1px var(--nav-ring),
+      inset 0 1.5px 1px var(--glass-highlight);
   }
 
   @media (min-width: 768px) {
@@ -248,6 +300,28 @@
       backdrop-filter: blur(12px) saturate(140%);
       -webkit-backdrop-filter: blur(12px) saturate(140%);
     }
+  }
+
+  .featured-course-card {
+    background: linear-gradient(135deg, var(--featured-grad-start) 0%, var(--featured-grad-mid) 60%, var(--featured-grad-end) 100%);
+    box-shadow:
+      0 14px 38px -14px var(--featured-shadow),
+      inset 0 1px 0 var(--glass-highlight);
+  }
+
+  .glass-card-hover:hover {
+    transform: translate3d(0, -4px, 0);
+    box-shadow:
+      0 16px 38px -14px var(--glass-shadow-hover),
+      inset 0 1px 0 var(--glass-highlight);
+  }
+
+  .whatsapp-fab {
+    background-color: var(--color-whatsapp);
+  }
+
+  .whatsapp-fab:hover {
+    background-color: var(--color-whatsapp-hover);
   }
 
   .glass-panel {
@@ -263,7 +337,8 @@
   }
 
   @media (hover: hover) {
-    .brand-marquee:hover .brand-marquee-track {
+    .brand-marquee:hover .brand-marquee-track,
+    .brand-marquee:focus-within .brand-marquee-track {
       animation-play-state: paused;
     }
   }
@@ -275,16 +350,16 @@
     transform-origin: top center;
   }
 
-  .scroll-reveal-hidden {
+  .js .scroll-reveal-hidden {
     opacity: 0;
     transform: translate3d(0, 28px, 0) scale(0.965);
   }
 
-  .scroll-reveal-hidden[data-sr-variant="scale"] {
+  .js .scroll-reveal-hidden[data-sr-variant="scale"] {
     transform: translate3d(0, 20px, 0) scale(0.92);
   }
 
-  .scroll-reveal-hidden[data-sr-variant="fade"] {
+  .js .scroll-reveal-hidden[data-sr-variant="fade"] {
     transform: translate3d(0, 14px, 0);
   }
 
@@ -310,11 +385,11 @@
       animation: pageBounceIn 560ms cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
     }
 
-    .scroll-reveal-hidden {
+    .js .scroll-reveal-hidden {
       transform: translate3d(0, 44px, 0) scale(0.95);
     }
 
-    .scroll-reveal-hidden[data-sr-variant="scale"] {
+    .js .scroll-reveal-hidden[data-sr-variant="scale"] {
       transform: translate3d(0, 26px, 0) scale(0.9);
     }
 
@@ -353,7 +428,7 @@
     animation: none !important;
   }
 
-  .scroll-reveal-hidden {
+  .js .scroll-reveal-hidden {
     opacity: 1 !important;
     transform: none !important;
   }
@@ -369,14 +444,14 @@ img {
 }
 
 ::-webkit-scrollbar-track {
-  background: #ffffff;
+  background: var(--color-bg-deep);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: var(--color-scrollbar-thumb);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: var(--color-scrollbar-thumb-hover);
 }

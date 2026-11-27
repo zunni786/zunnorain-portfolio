@@ -104,7 +104,7 @@ export default function Navbar() {
                 onMouseEnter={() => prefetchRoute('/contact')}
                 onFocus={() => prefetchRoute('/contact')}
                 className={cn(
-                  'inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold transition-all duration-200 whitespace-nowrap shadow-xs active:scale-95',
+                  'inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold transition-[transform,background-color] duration-200 whitespace-nowrap shadow-xs active:scale-95',
                   pathname === '/contact'
                     ? 'bg-sky-600 text-white'
                     : 'bg-slate-950 text-white hover:bg-slate-800'

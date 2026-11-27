@@ -14,14 +14,11 @@ export default function About() {
         <div className="container mx-auto px-4 sm:px-6 max-w-6xl">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center">
             <ScrollReveal className="lg:col-span-7 space-y-5 sm:space-y-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
-                About Me
-              </p>
               <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-slate-950 leading-tight">
                 {BRAND.title}
               </h1>
               <p className="max-w-xl text-sm sm:text-base md:text-lg text-slate-600 leading-relaxed">
-                I&apos;m {BRAND.name} — helping brands earn DR 90+ editorial placements, listicle mentions, and top organic rankings across Google Search, ChatGPT, Claude, Perplexity, and Grok.
+                I&apos;m {BRAND.name}, helping brands earn DR 90+ editorial placements, listicle mentions, and top organic rankings across Google Search, ChatGPT, Claude, Perplexity, and Grok.
               </p>
               <p className="max-w-xl text-sm md:text-base text-slate-600 leading-relaxed">
                 Alongside white-hat off-page outreach and vibe-coded link tracking tools, I handle SEO content, keyword research, Core Web Vitals, and server log file analysis.
@@ -30,12 +27,12 @@ export default function About() {
               <div className="flex flex-col sm:flex-row flex-wrap gap-3 pt-1">
                 <Link to="/contact" className="w-full sm:w-auto">
                   <Button size="lg" className="w-full sm:w-auto">
-                    Work With Me <ArrowRight className="ml-2 w-4 h-4" />
+                    Work With Me <ArrowRight className="ml-2 w-4 h-4" aria-hidden="true" />
                   </Button>
                 </Link>
                 <a href={`mailto:${BRAND.email}`} aria-label="Send email" className="w-full sm:w-auto">
                   <Button variant="outline" size="lg" className="w-full sm:w-auto">
-                    <Mail className="w-4 h-4 mr-2" /> Send an Email
+                    <Mail className="w-4 h-4 mr-2" aria-hidden="true" /> Send an Email
                   </Button>
                 </a>
               </div>
@@ -48,7 +45,7 @@ export default function About() {
                 ].map((item, i) => (
                   <ScrollReveal key={i} delay={i * 0.07} variant="scale" className={item.span}>
                     <GlassCard hover={false} className="p-3.5 sm:p-4 h-full">
-                      <p className="text-[11px] sm:text-xs uppercase tracking-wider text-slate-500 font-semibold">{item.label}</p>
+                      <p className="text-xs text-slate-500 font-medium">{item.label}</p>
                       <p className="mt-1 sm:mt-1.5 text-lg sm:text-xl font-bold text-slate-950">{item.value}</p>
                     </GlassCard>
                   </ScrollReveal>
@@ -79,7 +76,7 @@ export default function About() {
 
       {/* Practical Courses */}
       <section className="container mx-auto px-4 sm:px-6 max-w-6xl">
-        <SectionHeading subtitle="Hands-On Mentorship" title="Practical Courses" />
+        <SectionHeading title="Practical Courses" />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
           {PRACTICAL_COURSES.map((course, idx) => (
             <ScrollReveal
@@ -90,7 +87,7 @@ export default function About() {
               <GlassCard
                 className={
                   course.featured
-                    ? 'border-sky-200/80 bg-[linear-gradient(135deg,#ffffff_0%,#f8fafc_60%,#f0f9ff_100%)] h-full'
+                    ? 'featured-course-card border-sky-200/80 h-full'
                     : 'flex flex-col justify-between gap-4 h-full'
                 }
               >
@@ -101,8 +98,8 @@ export default function About() {
                         {course.mentor}
                       </span>
                       {course.featured && (
-                        <span className="inline-block rounded-full bg-sky-50 border border-sky-200/80 px-3 py-0.5 text-[11px] font-semibold text-sky-700">
-                          Featured · SEO, GEO, AEO &amp; LLM
+                        <span className="inline-block rounded-full bg-sky-50 border border-sky-200/80 px-3 py-0.5 text-xs font-semibold text-sky-700">
+                          Featured: SEO, GEO, AEO &amp; LLM
                         </span>
                       )}
                     </div>
@@ -118,7 +115,7 @@ export default function About() {
 
       {/* Certifications */}
       <section className="container mx-auto px-4 sm:px-6 max-w-6xl">
-        <SectionHeading subtitle="Credentials" title="Certified & Trained With" />
+        <SectionHeading title="Certified & Trained With" />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
           {CERTIFICATIONS.map((cert, i) => (
             <ScrollReveal key={i} delay={(i % 2) * 0.07}>
@@ -126,10 +123,10 @@ export default function About() {
                 <div className="space-y-3.5 sm:space-y-4">
                   <div className="flex items-center justify-between">
                     <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-slate-100 flex items-center justify-center">
-                      <Award className="w-5 h-5 text-slate-900" />
+                      <Award className="w-5 h-5 text-slate-900" aria-hidden="true" />
                     </div>
-                    <div className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-500 flex items-center">
-                      <Calendar className="w-3.5 h-3.5 mr-1.5" /> {cert.date}
+                    <div className="text-xs font-medium text-slate-500 flex items-center">
+                      <Calendar className="w-3.5 h-3.5 mr-1.5" aria-hidden="true" /> {cert.date}
                     </div>
                   </div>
                   <div>
@@ -140,7 +137,7 @@ export default function About() {
                     {cert.skills.map((skill, idx) => (
                       <span
                         key={idx}
-                        className="px-2.5 sm:px-3 py-1 rounded-full bg-slate-100/90 text-[11px] font-medium text-slate-700"
+                        className="px-2.5 sm:px-3 py-1 rounded-full bg-slate-100/90 text-xs font-medium text-slate-700"
                       >
                         {skill}
                       </span>
@@ -148,9 +145,9 @@ export default function About() {
                   </div>
                 </div>
                 <div className="mt-5 sm:mt-6 pt-3.5 sm:pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
-                  <div className="text-[11px] font-mono text-slate-500 truncate">ID: {cert.id}</div>
+                  <div className="text-xs font-medium text-slate-500 truncate tabular-nums">ID: {cert.id}</div>
                   {cert.expiry && (
-                    <span className="text-[11px] text-slate-500 shrink-0">Valid until {cert.expiry}</span>
+                    <span className="text-xs text-slate-500 shrink-0">Valid until {cert.expiry}</span>
                   )}
                 </div>
               </GlassCard>
@@ -161,11 +158,11 @@ export default function About() {
 
       {/* Tools Stack */}
       <section className="container mx-auto px-4 sm:px-6 max-w-6xl">
-        <SectionHeading subtitle="Stack" title="Tools & Vibe-Coded Workflows" />
+        <SectionHeading title="Tools & Vibe-Coded Workflows" />
         <div className="grid grid-cols-2 md:grid-cols-5 gap-2.5 sm:gap-3.5">
           {TOOLS.map((tool, i) => (
             <ScrollReveal key={i} delay={(i % 5) * 0.05}>
-              <div className="liquid-glass rounded-full px-3 sm:px-4 py-3 sm:py-3.5 flex items-center justify-center text-center text-xs sm:text-sm font-semibold text-slate-800 hover:scale-[1.02] transition-transform">
+              <div className="liquid-glass rounded-full px-3 sm:px-4 py-3 sm:py-3.5 flex items-center justify-center text-center text-xs sm:text-sm font-semibold text-slate-800 hover:scale-[1.02] transition-transform motion-reduce:transition-none">
                 {tool}
               </div>
             </ScrollReveal>
@@ -175,7 +172,7 @@ export default function About() {
 
       {/* Final CTA */}
       <section className="container mx-auto px-4 sm:px-6 max-w-4xl text-center">
-        <SectionHeading subtitle="Connect" title="Let's Discuss Your Growth Goals" />
+        <SectionHeading title="Let's Discuss Your Growth Goals" />
         <ScrollReveal>
           <p className="text-slate-600 max-w-xl mx-auto mb-6 sm:mb-8 text-sm sm:text-base">
             Whether you need DR 90+ listicle placements, LLM citation strategy, or technical CWV support, let&apos;s connect.
@@ -186,7 +183,7 @@ export default function About() {
             </Link>
             <Link to="/results" className="w-full sm:w-auto">
               <Button variant="outline" size="lg" className="w-full sm:w-auto">
-                View My Results <ArrowRight className="ml-2 w-4 h-4" />
+                View My Results <ArrowRight className="ml-2 w-4 h-4" aria-hidden="true" />
               </Button>
             </Link>
           </div>

@@ -66,7 +66,7 @@ export default function Home() {
               <ul className="space-y-2 sm:space-y-2.5 max-w-md">
                 {HERO_BULLETS.map((bullet, idx) => (
                   <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
-                    <Check className="w-4 h-4 text-slate-950 shrink-0 mt-0.5" />
+                    <Check className="w-4 h-4 text-slate-950 shrink-0 mt-0.5" aria-hidden="true" />
                     <span>{bullet}</span>
                   </li>
                 ))}
@@ -75,7 +75,7 @@ export default function Home() {
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <Link to="/contact" className="w-full sm:w-auto">
                   <Button size="md" className="w-full sm:w-auto">
-                    Book a Strategy Call <ArrowRight className="ml-2 w-4 h-4" />
+                    Book a Strategy Call <ArrowRight className="ml-2 w-4 h-4" aria-hidden="true" />
                   </Button>
                 </Link>
               </div>
@@ -88,7 +88,7 @@ export default function Home() {
                   title="Send email"
                   className="social-icon"
                 >
-                  <Mail className="w-4 h-4" />
+                  <Mail className="w-4 h-4" aria-hidden="true" />
                 </a>
                 <a
                   href="https://www.facebook.com/zunnorainrajpoot7"
@@ -97,7 +97,7 @@ export default function Home() {
                   aria-label="Facebook"
                   className="social-icon"
                 >
-                  <Facebook className="w-4 h-4" />
+                  <Facebook className="w-4 h-4" aria-hidden="true" />
                 </a>
                 <a
                   href="https://www.instagram.com/zunnorainrajpoot7/"
@@ -106,7 +106,7 @@ export default function Home() {
                   aria-label="Instagram"
                   className="social-icon"
                 >
-                  <Instagram className="w-4 h-4" />
+                  <Instagram className="w-4 h-4" aria-hidden="true" />
                 </a>
                 <a
                   href={BRAND.linkedin}
@@ -115,7 +115,7 @@ export default function Home() {
                   aria-label="LinkedIn"
                   className="social-icon"
                 >
-                  <Linkedin className="w-4 h-4" />
+                  <Linkedin className="w-4 h-4" aria-hidden="true" />
                 </a>
               </div>
             </div>
@@ -135,23 +135,20 @@ export default function Home() {
 
       {/* Core Expertise */}
       <section className="container mx-auto px-4 sm:px-6 max-w-6xl">
-        <SectionHeading
-          subtitle="Full-Stack SEO"
-          title="Core On-Page, Off-Page & Technical SEO Services"
-        />
+        <SectionHeading title="Core On-Page, Off-Page & Technical SEO Services" />
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           {SERVICES.slice(0, 6).map((service, idx) => (
             <ScrollReveal key={service.id} delay={(idx % 3) * 0.06}>
               <GlassCard className="h-full">
                 <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-slate-950 text-white flex items-center justify-center mb-4 sm:mb-5 shadow-xs">
-                  <service.icon className="w-5 h-5" />
+                  <service.icon className="w-5 h-5" aria-hidden="true" />
                 </div>
                 <h3 className="text-base sm:text-lg font-bold text-slate-950 mb-2 sm:mb-2.5">{service.title}</h3>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4 sm:mb-5">{service.description}</p>
                 <ul className="space-y-1.5 sm:space-y-2 border-t border-slate-100/90 pt-3.5 sm:pt-4">
                   {service.features.map((feature, i) => (
                     <li key={i} className="flex items-center text-xs font-medium text-slate-700">
-                      <span className="w-1.5 h-1.5 rounded-full bg-slate-900 mr-2.5 shrink-0" />
+                      <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-slate-900 mr-2.5 shrink-0" />
                       {feature}
                     </li>
                   ))}
@@ -163,7 +160,7 @@ export default function Home() {
         <ScrollReveal delay={0.08} className="text-center mt-8 sm:mt-10">
           <Link to="/services">
             <Button variant="outline">
-              Explore All Services <ArrowRight className="ml-2 w-4 h-4" />
+              Explore All Services <ArrowRight className="ml-2 w-4 h-4" aria-hidden="true" />
             </Button>
           </Link>
         </ScrollReveal>
@@ -172,18 +169,18 @@ export default function Home() {
       {/* Results Snapshot */}
       <section className="py-4 sm:py-10">
         <div className="container mx-auto px-4 sm:px-6 max-w-6xl">
-          <SectionHeading subtitle="Track Record" title="Measured Campaign Results" />
+          <SectionHeading title="Measured Campaign Results" />
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-6">
             {RESULTS_STATS.map((stat, index) => (
               <ScrollReveal key={index} delay={(index % 2) * 0.06} variant="scale">
                 <GlassCard className="text-center py-6 sm:py-8 px-3 sm:px-6 space-y-1.5 sm:space-y-2 h-full">
-                  <div className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-slate-950">
+                  <div className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-slate-950 tabular-nums">
                     {stat.value}
                   </div>
-                  <div className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-900">
+                  <div className="text-xs sm:text-sm font-semibold text-slate-900">
                     {stat.label}
                   </div>
-                  <p className="text-slate-500 text-[11px] sm:text-xs">{stat.subtext}</p>
+                  <p className="text-slate-500 text-xs">{stat.subtext}</p>
                 </GlassCard>
               </ScrollReveal>
             ))}
@@ -191,22 +188,23 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Selected Link Placements — 200+ Partners with 500+ Quality Placements & Soft Merged Fade */}
+      {/* Selected Link Placements — Site names only */}
       <section className="container mx-auto px-4 sm:px-6 max-w-6xl">
         <SectionHeading
-          subtitle="200+ Partners · 500+ Quality Placements"
           title="Selected Link Placements"
+          subtitle="200+ partners and 500+ quality placements"
         />
 
         {showAllPlacements && (
           <ScrollReveal className="max-w-md mx-auto mb-5 sm:mb-6 relative">
-            <Search className="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" aria-hidden="true" />
             <input
               type="text"
+              aria-label="Search placements"
               value={placementSearch}
               onChange={(e) => setPlacementSearch(e.target.value)}
               placeholder="Search across 500+ quality placements..."
-              className="w-full rounded-full liquid-glass pl-10 pr-4 py-2.5 text-base sm:text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+              className="w-full rounded-full liquid-glass pl-10 pr-4 py-2.5 text-base sm:text-sm text-slate-900"
             />
           </ScrollReveal>
         )}
@@ -214,13 +212,13 @@ export default function Home() {
         <div className="relative">
           <div
             className={cn(
-              'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5 sm:gap-3 transition-all duration-300',
+              'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5 sm:gap-3',
               !showAllPlacements && 'max-h-[250px] overflow-hidden'
             )}
           >
             {visiblePlacements.map((domain, idx) => (
               <ScrollReveal key={domain} delay={(idx % 6) * 0.035}>
-                <div className="liquid-glass rounded-full px-3 sm:px-3.5 py-2 sm:py-2.5 text-center text-[11px] sm:text-xs font-semibold text-slate-700 hover:text-slate-950 hover:-translate-y-0.5 transition-all duration-200 truncate">
+                <div className="liquid-glass rounded-full px-3 sm:px-3.5 py-2 sm:py-2.5 text-center text-xs font-semibold text-slate-700 hover:text-slate-950 hover:-translate-y-0.5 transition-[transform,color] duration-200 truncate">
                   {domain}
                 </div>
               </ScrollReveal>
@@ -234,8 +232,8 @@ export default function Home() {
               aria-label="Reveal remaining placements"
               className="group absolute inset-x-0 bottom-0 h-24 sm:h-28 bg-gradient-to-t from-white via-white/92 to-transparent flex items-end justify-center pb-2 cursor-pointer"
             >
-              <span className="text-xs font-semibold text-slate-500 group-hover:text-slate-950 transition-colors">
-                Click to reveal more placements ↓
+              <span className="text-xs font-semibold text-slate-600 group-hover:text-slate-950 transition-colors whitespace-nowrap">
+                Reveal all placements
               </span>
             </button>
           )}
@@ -254,7 +252,7 @@ export default function Home() {
             </Button>
             <Link to="/results">
               <Button variant="outline">
-                Full Placements Directory <ArrowRight className="ml-2 w-4 h-4" />
+                Full Placements Directory <ArrowRight className="ml-2 w-4 h-4" aria-hidden="true" />
               </Button>
             </Link>
           </ScrollReveal>
@@ -263,10 +261,7 @@ export default function Home() {
 
       {/* Featured Case Studies with GSC, GA4, Ahrefs & Semrush Views */}
       <section className="container mx-auto px-4 sm:px-6 max-w-6xl">
-        <SectionHeading
-          subtitle="Case Studies"
-          title="Multi-Platform SEO Campaign Case Studies"
-        />
+        <SectionHeading title="Multi-Platform SEO Campaign Case Studies" />
 
         <ScrollReveal className="flex flex-wrap justify-center gap-1.5 sm:gap-2 mb-6 sm:mb-8">
           {CASE_STUDIES.map((study) => (
@@ -275,7 +270,7 @@ export default function Home() {
               type="button"
               onClick={() => setActiveStudyId(study.id)}
               className={cn(
-                'px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-semibold transition-all duration-200 cursor-pointer',
+                'px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs font-semibold transition-[background-color,color,box-shadow] duration-200 cursor-pointer whitespace-nowrap',
                 activeStudyId === study.id
                   ? 'bg-slate-950 text-white shadow-sm'
                   : 'liquid-glass text-slate-700 hover:text-slate-950'
@@ -290,11 +285,11 @@ export default function Home() {
           <GlassCard className="p-0 sm:p-0 overflow-hidden" hover={false}>
             <div className="grid grid-cols-1 lg:grid-cols-12">
               <div className="lg:col-span-5 p-5 sm:p-8 md:p-10 space-y-5 sm:space-y-6">
-                <div className="flex items-center gap-2 flex-wrap">
-                  <span className="px-3 py-1 rounded-full bg-slate-100/90 text-slate-800 text-[11px] sm:text-xs font-semibold uppercase tracking-wider">
+                <div className="flex items-center gap-2.5 flex-wrap">
+                  <span className="px-3 py-1 rounded-full bg-slate-100/90 text-slate-800 text-xs font-semibold">
                     {activeStudy.clientType}
                   </span>
-                  <span className="text-xs font-mono text-slate-500">{activeStudy.duration}</span>
+                  <span className="text-xs font-medium text-slate-500">{activeStudy.duration}</span>
                 </div>
 
                 <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-slate-950 leading-snug">
@@ -308,8 +303,8 @@ export default function Home() {
                 <div className="grid grid-cols-3 gap-2 sm:gap-4 pt-2 border-t border-slate-100">
                   {activeStudy.highlights.map((item) => (
                     <div key={item.label}>
-                      <div className="text-lg sm:text-xl md:text-2xl font-bold text-slate-950">{item.value}</div>
-                      <div className="text-[10px] sm:text-[11px] text-slate-500 uppercase tracking-wider font-semibold mt-0.5 leading-tight">
+                      <div className="text-lg sm:text-xl md:text-2xl font-bold text-slate-950 tabular-nums">{item.value}</div>
+                      <div className="text-[11px] text-slate-500 font-medium mt-0.5 leading-tight">
                         {item.label}
                       </div>
                     </div>
@@ -319,7 +314,7 @@ export default function Home() {
                 <div className="pt-1 sm:pt-2">
                   <Link to="/case-studies" className="block sm:inline-block">
                     <Button className="w-full sm:w-auto">
-                      Inspect Full Case Studies <ArrowRight className="ml-2 w-4 h-4" />
+                      Inspect Full Case Studies <ArrowRight className="ml-2 w-4 h-4" aria-hidden="true" />
                     </Button>
                   </Link>
                 </div>
@@ -343,15 +338,15 @@ export default function Home() {
 
       {/* Testimonials */}
       <section className="container mx-auto px-4 sm:px-6 max-w-6xl">
-        <SectionHeading subtitle="Partner Feedback" title="What Teams Say" />
+        <SectionHeading title="What Teams Say" />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
           {TESTIMONIALS.map((t, i) => (
             <ScrollReveal key={i} delay={i * 0.08}>
               <GlassCard className="flex flex-col justify-between h-full">
                 <div className="space-y-3 sm:space-y-4">
-                  <div className="flex gap-1 text-amber-500">
+                  <div className="flex gap-1 text-amber-500" aria-label="5 out of 5 stars">
                     {[...Array(5)].map((_, starIdx) => (
-                      <Star key={starIdx} className="w-4 h-4 fill-current" />
+                      <Star key={starIdx} className="w-4 h-4 fill-current" aria-hidden="true" />
                     ))}
                   </div>
                   <p className="text-sm sm:text-base text-slate-700 leading-relaxed">&ldquo;{t.content}&rdquo;</p>
@@ -363,7 +358,7 @@ export default function Home() {
                   <div className="min-w-0">
                     <div className="text-sm font-bold text-slate-950">{t.name}</div>
                     <div className="text-xs text-slate-500 truncate">
-                      {t.role} · {t.company}
+                      {t.role}, {t.company}
                     </div>
                   </div>
                 </div>
@@ -375,7 +370,7 @@ export default function Home() {
 
       {/* FAQ */}
       <section className="container mx-auto px-4 sm:px-6 max-w-3xl">
-        <SectionHeading subtitle="FAQ" title="Common Questions" />
+        <SectionHeading title="Common Questions" />
         <div className="space-y-3">
           {FAQS.map((faq, i) => (
             <ScrollReveal key={i} delay={i * 0.05}>
@@ -383,7 +378,7 @@ export default function Home() {
                 <details className="group">
                   <summary className="p-4 sm:p-5 flex items-center justify-between cursor-pointer list-none">
                     <span className="text-sm sm:text-base font-semibold text-slate-950 pr-4">{faq.question}</span>
-                    <ArrowRight className="w-4 h-4 text-slate-400 group-open:rotate-90 transition-transform shrink-0" />
+                    <ArrowRight className="w-4 h-4 text-slate-400 group-open:rotate-90 transition-transform shrink-0" aria-hidden="true" />
                   </summary>
                   <div className="px-4 sm:px-5 pb-4 sm:pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3.5">
                     {faq.answer}
@@ -411,7 +406,7 @@ export default function Home() {
               </Link>
               <a href={`mailto:${BRAND.email}`} aria-label="Send an email" className="w-full sm:w-auto">
                 <Button variant="outline" size="lg" className="w-full sm:w-auto">
-                  <Mail className="w-4 h-4 mr-2" /> Send an Email
+                  <Mail className="w-4 h-4 mr-2" aria-hidden="true" /> Send an Email
                 </Button>
               </a>
             </div>

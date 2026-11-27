@@ -15,7 +15,7 @@ export default function Contact() {
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    const subject = encodeURIComponent(`SEO Outreach Inquiry${company ? ` — ${company}` : ''}`);
+    const subject = encodeURIComponent(`SEO Outreach Inquiry${company ? ` (${company})` : ''}`);
     const body = encodeURIComponent(
       `Name: ${name}\nEmail: ${email}\nCompany: ${company}\nWebsite: ${website}\n\nGoals:\n${goals}`
     );
@@ -28,10 +28,9 @@ export default function Contact() {
       {/* Header */}
       <section className="container mx-auto px-4 sm:px-6 max-w-6xl pt-3 sm:pt-8 text-center">
         <ScrollReveal className="max-w-2xl mx-auto space-y-3 sm:space-y-4">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">Contact</p>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-slate-950">Let&apos;s Talk Growth</h1>
           <p className="text-sm sm:text-base md:text-lg text-slate-600 leading-relaxed">
-            Reach out directly via email, WhatsApp, or LinkedIn — or send your project details below.
+            Reach out via email, WhatsApp, or LinkedIn, or send your project details below.
           </p>
         </ScrollReveal>
       </section>
@@ -77,13 +76,13 @@ export default function Contact() {
                     href={item.href}
                     target={item.external ? '_blank' : undefined}
                     rel={item.external ? 'noreferrer' : undefined}
-                    className="liquid-glass flex items-center p-3.5 sm:p-4 rounded-3xl hover:scale-[1.01] transition-all group"
+                    className="liquid-glass flex items-center p-3.5 sm:p-4 rounded-3xl hover:scale-[1.01] transition-transform duration-200 group"
                   >
                     <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-slate-100 flex items-center justify-center mr-3.5 sm:mr-4 shrink-0 group-hover:bg-slate-950 group-hover:text-white transition-colors">
-                      <item.icon className="w-5 h-5" />
+                      <item.icon className="w-5 h-5" aria-hidden="true" />
                     </div>
                     <div className="min-w-0">
-                      <div className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-500">{item.label}</div>
+                      <div className="text-xs font-medium text-slate-500">{item.label}</div>
                       <div className="text-sm sm:text-base text-slate-950 font-semibold truncate">{item.value}</div>
                     </div>
                   </a>
@@ -94,7 +93,7 @@ export default function Contact() {
             <ScrollReveal delay={0.2}>
               <GlassCard hover={false}>
                 <h4 className="text-slate-950 font-bold mb-1.5 flex items-center text-sm">
-                  <Globe className="w-4 h-4 mr-2 text-slate-900 shrink-0" /> Global Availability
+                  <Globe className="w-4 h-4 mr-2 text-slate-900 shrink-0" aria-hidden="true" /> Global Availability
                 </h4>
                 <p className="text-slate-600 text-xs sm:text-sm">
                   Working with teams across the US, UK, Canada, and Europe in your preferred timezone.
@@ -109,81 +108,95 @@ export default function Contact() {
               <form className="space-y-4 sm:space-y-5" onSubmit={handleSubmit}>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
-                    <label className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                      Full Name
+                    <label htmlFor="contact-name" className="text-xs font-semibold text-slate-600">
+                      Full name
                     </label>
                     <input
+                      id="contact-name"
+                      name="name"
                       type="text"
                       required
+                      autoComplete="name"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      placeholder="John Doe"
-                      className="w-full bg-white/80 border border-slate-200/80 rounded-2xl px-4 py-3 sm:py-2.5 text-base sm:text-sm text-slate-950 focus:outline-none focus:border-slate-950 transition-colors"
+                      placeholder="Your full name"
+                      className="w-full bg-white/80 border border-slate-200/80 rounded-2xl px-4 py-3 sm:py-2.5 text-base sm:text-sm text-slate-950 transition-colors"
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <label className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                      Email Address
+                    <label htmlFor="contact-email" className="text-xs font-semibold text-slate-600">
+                      Email address
                     </label>
                     <input
+                      id="contact-email"
+                      name="email"
                       type="email"
                       required
+                      autoComplete="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      placeholder="john@company.com"
-                      className="w-full bg-white/80 border border-slate-200/80 rounded-2xl px-4 py-3 sm:py-2.5 text-base sm:text-sm text-slate-950 focus:outline-none focus:border-slate-950 transition-colors"
+                      placeholder="you@company.com"
+                      className="w-full bg-white/80 border border-slate-200/80 rounded-2xl px-4 py-3 sm:py-2.5 text-base sm:text-sm text-slate-950 transition-colors"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
-                    <label className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                      Company Name
+                    <label htmlFor="contact-company" className="text-xs font-semibold text-slate-600">
+                      Company name
                     </label>
                     <input
+                      id="contact-company"
+                      name="organization"
                       type="text"
+                      autoComplete="organization"
                       value={company}
                       onChange={(e) => setCompany(e.target.value)}
-                      placeholder="Acme Inc."
-                      className="w-full bg-white/80 border border-slate-200/80 rounded-2xl px-4 py-3 sm:py-2.5 text-base sm:text-sm text-slate-950 focus:outline-none focus:border-slate-950 transition-colors"
+                      placeholder="Your company"
+                      className="w-full bg-white/80 border border-slate-200/80 rounded-2xl px-4 py-3 sm:py-2.5 text-base sm:text-sm text-slate-950 transition-colors"
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <label className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                    <label htmlFor="contact-website" className="text-xs font-semibold text-slate-600">
                       Website URL
                     </label>
                     <input
+                      id="contact-website"
+                      name="url"
                       type="url"
+                      autoComplete="url"
                       value={website}
                       onChange={(e) => setWebsite(e.target.value)}
-                      placeholder="https://acme.com"
-                      className="w-full bg-white/80 border border-slate-200/80 rounded-2xl px-4 py-3 sm:py-2.5 text-base sm:text-sm text-slate-950 focus:outline-none focus:border-slate-950 transition-colors"
+                      placeholder="https://example.com"
+                      className="w-full bg-white/80 border border-slate-200/80 rounded-2xl px-4 py-3 sm:py-2.5 text-base sm:text-sm text-slate-950 transition-colors"
                     />
                   </div>
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                    Project Goals
+                  <label htmlFor="contact-goals" className="text-xs font-semibold text-slate-600">
+                    Project goals
                   </label>
                   <textarea
+                    id="contact-goals"
+                    name="goals"
                     rows={4}
                     required
                     value={goals}
                     onChange={(e) => setGoals(e.target.value)}
                     placeholder="Share your target pages, timeline, and SEO goals..."
-                    className="w-full bg-white/80 border border-slate-200/80 rounded-2xl px-4 py-3 sm:py-2.5 text-base sm:text-sm text-slate-950 focus:outline-none focus:border-slate-950 transition-colors resize-none"
+                    className="w-full bg-white/80 border border-slate-200/80 rounded-2xl px-4 py-3 sm:py-2.5 text-base sm:text-sm text-slate-950 transition-colors resize-none"
                   />
                 </div>
 
                 <Button type="submit" className="w-full py-3.5">
-                  Send Inquiry <Send className="ml-2 w-4 h-4" />
+                  Send Inquiry <Send className="ml-2 w-4 h-4" aria-hidden="true" />
                 </Button>
 
                 {submitted ? (
                   <p className="text-center text-emerald-700 text-xs font-medium flex items-center justify-center gap-1.5">
-                    <CheckCircle2 className="w-4 h-4" /> Your email client opened with your inquiry details.
+                    <CheckCircle2 className="w-4 h-4" aria-hidden="true" /> Email draft prepared in your mail client.
                   </p>
                 ) : (
                   <p className="text-center text-slate-500 text-xs">Typical response time: under 24 hours.</p>

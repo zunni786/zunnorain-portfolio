@@ -11,17 +11,15 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 export default function Button({
   variant = 'primary',
   size = 'md',
+  type = 'button',
   children,
   className,
   ...props
 }: ButtonProps) {
   const variants = {
-    primary:
-      'bg-slate-950 text-white hover:bg-slate-800 shadow-[0_8px_20px_-6px_rgba(15,23,42,0.3)]',
-    secondary:
-      'liquid-glass text-slate-900 hover:bg-white',
-    outline:
-      'bg-white border border-slate-200/90 text-slate-900 hover:border-slate-900 hover:bg-slate-50 shadow-2xs',
+    primary: 'bg-slate-950 text-white hover:bg-slate-800 shadow-sm',
+    secondary: 'liquid-glass text-slate-900 hover:bg-white',
+    outline: 'bg-white border border-slate-200/90 text-slate-900 hover:border-slate-900 hover:bg-slate-50 shadow-2xs',
     ghost: 'bg-transparent text-slate-700 hover:text-slate-950 hover:bg-slate-100/70',
   };
 
@@ -33,8 +31,9 @@ export default function Button({
 
   return (
     <button
+      type={type}
       className={cn(
-        'relative inline-flex items-center justify-center rounded-full transition-all duration-200 hover:-translate-y-0.5 active:scale-95 focus:outline-none focus:ring-2 focus:ring-slate-900/20 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer',
+        'relative inline-flex items-center justify-center rounded-full whitespace-nowrap transition-[transform,background-color,border-color,color,box-shadow] duration-200 hover:-translate-y-0.5 active:scale-95 disabled:opacity-55 disabled:cursor-not-allowed cursor-pointer',
         variants[variant],
         sizes[size],
         className

@@ -12,9 +12,6 @@ export default function Services() {
       {/* Header */}
       <section className="container mx-auto px-4 sm:px-6 max-w-6xl pt-3 sm:pt-8 text-center">
         <ScrollReveal className="max-w-2xl mx-auto space-y-3 sm:space-y-4">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
-            Services
-          </p>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-slate-950">
             On-Page, Off-Page &amp; Technical SEO Services
           </h1>
@@ -32,7 +29,7 @@ export default function Services() {
               <GlassCard className="p-5 sm:p-7 md:p-8 h-full">
                 <div className="flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-5">
                   <div className="w-11 h-11 sm:w-12 sm:h-12 shrink-0 rounded-2xl bg-slate-950 text-white flex items-center justify-center shadow-xs">
-                    <service.icon className="w-5 h-5 sm:w-6 sm:h-6" />
+                    <service.icon className="w-5 h-5 sm:w-6 sm:h-6" aria-hidden="true" />
                   </div>
                   <div className="space-y-3 sm:space-y-4">
                     <h3 className="text-lg sm:text-xl font-bold text-slate-950">{service.title}</h3>
@@ -42,7 +39,7 @@ export default function Services() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5 pt-2 border-t border-slate-100">
                       {service.features.map((feature, idx) => (
                         <div key={idx} className="flex items-center text-xs font-medium text-slate-700">
-                          <span className="w-1.5 h-1.5 rounded-full bg-slate-900 mr-2.5 shrink-0" />
+                          <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-slate-900 mr-2.5 shrink-0" />
                           {feature}
                         </div>
                       ))}
@@ -57,7 +54,7 @@ export default function Services() {
 
       {/* Additional Expertise */}
       <section className="container mx-auto px-4 sm:px-6 max-w-6xl">
-        <SectionHeading subtitle="Capabilities" title="Specialized SEO Execution" />
+        <SectionHeading title="Specialized SEO Execution" />
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
           {[
             'DR 90+ Listicle Articles',
@@ -89,7 +86,7 @@ export default function Services() {
             <div className="pt-1">
               <Link to="/contact" className="block sm:inline-block">
                 <Button size="lg" className="w-full sm:w-auto">
-                  Get a Custom SEO Roadmap <ArrowRight className="ml-2 w-4 h-4" />
+                  Get a Custom SEO Roadmap <ArrowRight className="ml-2 w-4 h-4" aria-hidden="true" />
                 </Button>
               </Link>
             </div>

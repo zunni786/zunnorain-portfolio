@@ -113,7 +113,7 @@ export default function Footer() {
                 </a>
               </li>
               <li className="pt-2">
-                <p className="text-xs text-slate-400 uppercase tracking-wider font-semibold">Availability</p>
+                <p className="text-xs text-slate-500 font-medium">Availability</p>
                 <p className="text-slate-900 text-sm font-medium mt-0.5">Open for new retainers</p>
               </li>
             </ul>
@@ -121,9 +121,7 @@ export default function Footer() {
         </div>
 
         <ScrollReveal variant="fade" className="border-t border-slate-200 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-500">
-          <p>
-            © {new Date().getFullYear()} {BRAND.name}. All rights reserved.
-          </p>
+          <p>© {new Date().getFullYear()} {BRAND.name}</p>
           <p>{BRAND.location}</p>
         </ScrollReveal>
       </div>
