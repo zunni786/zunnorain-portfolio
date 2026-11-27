@@ -110,6 +110,7 @@ function GscPanel({ study, compact = false }: { study: CaseStudy; compact?: bool
                 tickLine={false}
                 axisLine={false}
                 interval={0}
+                padding={{ left: 6, right: 10 }}
               />
               <YAxis
                 yAxisId="left"
@@ -224,6 +225,7 @@ function Ga4Panel({ study, compact = false }: { study: CaseStudy; compact?: bool
                 tickLine={false}
                 axisLine={false}
                 interval={0}
+                padding={{ left: 6, right: 10 }}
               />
               <YAxis
                 tickFormatter={formatCompact}
@@ -329,6 +331,7 @@ function AhrefsPanel({ study }: { study: CaseStudy }) {
                 tickLine={false}
                 axisLine={false}
                 interval={0}
+                padding={{ left: 6, right: 10 }}
               />
               <YAxis
                 yAxisId="left"
@@ -445,6 +448,7 @@ function SemrushPanel({ study }: { study: CaseStudy }) {
                 tickLine={false}
                 axisLine={false}
                 interval={0}
+                padding={{ left: 6, right: 10 }}
               />
               <YAxis
                 yAxisId="left"
