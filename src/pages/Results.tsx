@@ -1,81 +1,122 @@
 import { useState, useMemo } from 'react';
-import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
-import { TrendingUp, ArrowRight, Search } from 'lucide-react';
-import { PLACEMENTS, RESULTS_STATS } from '@/src/constants';
+import { TrendingUp, ArrowRight, Search, ShieldCheck } from 'lucide-react';
+import { PLACEMENT_PROFILES, RESULTS_STATS } from '@/src/constants';
 import GlassCard from '@/src/components/GlassCard';
 import SectionHeading from '@/src/components/SectionHeading';
 import Button from '@/src/components/Button';
+import ScrollReveal from '@/src/components/ScrollReveal';
+import { cn } from '@/src/lib/utils';
+
+const CATEGORIES = ['All', 'SaaS & AI', 'Tech & Dev', 'Martech & SEO', 'B2B & Enterprise', 'Design & Career'] as const;
 
 export default function Results() {
   const [searchQuery, setSearchQuery] = useState('');
+  const [activeCategory, setActiveCategory] = useState<string>('All');
 
   const filteredPlacements = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    if (!q) return PLACEMENTS;
-    return PLACEMENTS.filter((domain) => domain.toLowerCase().includes(q));
-  }, [searchQuery]);
+    return PLACEMENT_PROFILES.filter((item) => {
+      const matchesCat = activeCategory === 'All' || item.category === activeCategory;
+      const matchesQuery =
+        !q ||
+        item.label.toLowerCase().includes(q) ||
+        item.category.toLowerCase().includes(q) ||
+        item.linkType.toLowerCase().includes(q);
+      return matchesCat && matchesQuery;
+    });
+  }, [searchQuery, activeCategory]);
 
   return (
     <div className="bg-white pb-24 space-y-24">
       {/* Header */}
       <section className="container mx-auto px-6 max-w-6xl pt-8 text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="max-w-2xl mx-auto space-y-4"
-        >
+        <ScrollReveal className="max-w-2xl mx-auto space-y-4">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
             Results
           </p>
           <h1 className="text-4xl md:text-5xl font-bold text-slate-950">The Proof is in the Data</h1>
           <p className="text-base md:text-lg text-slate-600 leading-relaxed">
-            A transparent look at the authority placements, reply rates, and organic growth delivered across campaigns.
+            A transparent look at the authority tiers, outreach reply rates, and organic growth delivered across NDA-protected campaigns.
           </p>
-        </motion.div>
+        </ScrollReveal>
       </section>
 
       {/* Stats Grid */}
       <section className="container mx-auto px-6 max-w-6xl">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {RESULTS_STATS.map((stat, i) => (
-            <GlassCard key={i} className="text-center py-9">
-              <div className="text-4xl font-display font-bold text-slate-950 mb-2">{stat.value}</div>
-              <div className="text-slate-900 font-semibold uppercase tracking-wider text-xs mb-2">
-                {stat.label}
-              </div>
-              <p className="text-slate-500 text-xs">{stat.subtext}</p>
-            </GlassCard>
+            <ScrollReveal key={i} delay={i * 0.08} variant="scale">
+              <GlassCard className="text-center py-9 h-full">
+                <div className="text-4xl font-display font-bold text-slate-950 mb-2">{stat.value}</div>
+                <div className="text-slate-900 font-semibold uppercase tracking-wider text-xs mb-2">
+                  {stat.label}
+                </div>
+                <p className="text-slate-500 text-xs">{stat.subtext}</p>
+              </GlassCard>
+            </ScrollReveal>
           ))}
         </div>
       </section>
 
-      {/* Placement Highlights */}
+      {/* Placement Highlights (NDA-Protected) */}
       <section className="container mx-auto px-6 max-w-6xl">
         <SectionHeading
           subtitle="200+ Partners · 500+ Quality Placements"
-          title="Where I've Secured Links"
+          title="Authority Niches & Editorial Tiers"
         />
 
-        <div className="max-w-md mx-auto mb-8 relative">
+        <ScrollReveal className="flex items-center justify-center gap-2 text-xs text-slate-500 -mt-6 mb-7">
+          <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+          <span>Client and partner domain names remain confidential under NDA.</span>
+        </ScrollReveal>
+
+        <ScrollReveal className="flex flex-wrap justify-center gap-2 mb-6">
+          {CATEGORIES.map((category) => (
+            <button
+              key={category}
+              type="button"
+              onClick={() => setActiveCategory(category)}
+              className={cn(
+                'px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 cursor-pointer',
+                activeCategory === category
+                  ? 'bg-slate-950 text-white shadow-xs'
+                  : 'liquid-glass text-slate-700 hover:text-slate-950'
+              )}
+            >
+              {category}
+            </button>
+          ))}
+        </ScrollReveal>
+
+        <ScrollReveal className="max-w-md mx-auto mb-8 relative">
           <Search className="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search across 500+ quality placements..."
+            placeholder="Filter across 500+ placements by niche or DR..."
             className="w-full rounded-full liquid-glass pl-10 pr-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/15"
           />
-        </div>
+        </ScrollReveal>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
-          {filteredPlacements.map((domain) => (
-            <div
-              key={domain}
-              className="liquid-glass rounded-full px-3.5 py-2.5 flex items-center justify-center text-center text-xs font-semibold text-slate-700 hover:text-slate-950 hover:scale-[1.02] transition-all duration-200"
-            >
-              {domain}
-            </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          {filteredPlacements.map((item, idx) => (
+            <ScrollReveal key={item.label} delay={(idx % 3) * 0.055}>
+              <div className="liquid-glass rounded-2xl px-4 py-3.5 flex items-center justify-between gap-3 hover:-translate-y-0.5 transition-all duration-200">
+                <div className="min-w-0">
+                  <div className="text-xs sm:text-sm font-bold text-slate-900 truncate">
+                    {item.label}
+                  </div>
+                  <div className="text-[11px] text-slate-500 mt-0.5">
+                    {item.category} · {item.linkType}
+                  </div>
+                </div>
+                <span className="shrink-0 rounded-full bg-sky-50 border border-sky-200/80 px-2.5 py-0.5 text-[11px] font-bold text-sky-700">
+                  {item.dr}
+                </span>
+              </div>
+            </ScrollReveal>
           ))}
         </div>
       </section>
@@ -85,34 +126,33 @@ export default function Results() {
         <SectionHeading subtitle="Evidence" title="Growth Snapshots" />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {[
-            { title: 'Organic Traffic Growth (SaaS)', metric: '+68%', sub: '6 Months', width: '78%' },
-            { title: 'Top 10 Keyword Improvements', metric: '+100', sub: 'Page 3+ to Page 1', width: '72%' },
-            { title: 'Domain Rating (DR) Increase', metric: 'DR 31 → DR 49', sub: 'AIChief Case Study', width: '86%' },
-            { title: 'Manual Outreach Reply Rate', metric: '24%', sub: 'Campaign Avg', width: '64%' },
+            { title: 'Organic Traffic Growth (SaaS)', metric: '+68%', sub: '6 Months', width: '78%', barColor: 'bg-sky-600' },
+            { title: 'Top 10 Keyword Improvements', metric: '+100', sub: 'Page 3+ to Page 1', width: '72%', barColor: 'bg-emerald-600' },
+            { title: 'Domain Rating (DR) Increase', metric: 'DR 31 → DR 49', sub: 'AI Tools Directory (NDA)', width: '86%', barColor: 'bg-orange-500' },
+            { title: 'Manual Outreach Reply Rate', metric: '24%', sub: 'Campaign Avg', width: '64%', barColor: 'bg-indigo-600' },
           ].map((item, i) => (
-            <GlassCard key={i} className="p-0 overflow-hidden" hover={false}>
-              <div className="p-7 space-y-3">
-                <h3 className="text-lg font-bold text-slate-950">{item.title}</h3>
-                <div className="flex items-end gap-3">
-                  <div className="text-3xl font-bold text-slate-950">{item.metric}</div>
-                  <div className="text-xs text-slate-500 pb-1 font-semibold uppercase tracking-wider">
-                    {item.sub}
+            <ScrollReveal key={i} delay={i * 0.09}>
+              <GlassCard className="p-0 overflow-hidden h-full" hover={false}>
+                <div className="p-7 space-y-3">
+                  <h3 className="text-lg font-bold text-slate-950">{item.title}</h3>
+                  <div className="flex items-end gap-3">
+                    <div className="text-3xl font-bold text-slate-950">{item.metric}</div>
+                    <div className="text-xs text-slate-500 pb-1 font-semibold uppercase tracking-wider">
+                      {item.sub}
+                    </div>
                   </div>
                 </div>
-              </div>
-              <div className="px-7 pb-7 pt-2 flex items-center gap-4">
-                <div className="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden">
-                  <motion.div
-                    initial={{ width: 0 }}
-                    whileInView={{ width: item.width }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.6 }}
-                    className="h-full bg-slate-900 rounded-full"
-                  />
+                <div className="px-7 pb-7 pt-2 flex items-center gap-4">
+                  <div className="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden">
+                    <div
+                      style={{ width: item.width }}
+                      className={cn('h-full rounded-full transition-all duration-700', item.barColor)}
+                    />
+                  </div>
+                  <TrendingUp className="w-4 h-4 text-slate-400 shrink-0" />
                 </div>
-                <TrendingUp className="w-4 h-4 text-slate-400 shrink-0" />
-              </div>
-            </GlassCard>
+              </GlassCard>
+            </ScrollReveal>
           ))}
         </div>
       </section>
@@ -120,11 +160,13 @@ export default function Results() {
       {/* Final CTA */}
       <section className="container mx-auto px-6 max-w-4xl text-center">
         <SectionHeading subtitle="Scale" title="Ready to Build Authority for Your Brand?" />
-        <Link to="/contact">
-          <Button size="lg">
-            Book a Strategy Call <ArrowRight className="ml-2 w-4 h-4" />
-          </Button>
-        </Link>
+        <ScrollReveal>
+          <Link to="/contact">
+            <Button size="lg">
+              Book a Strategy Call <ArrowRight className="ml-2 w-4 h-4" />
+            </Button>
+          </Link>
+        </ScrollReveal>
       </section>
     </div>
   );

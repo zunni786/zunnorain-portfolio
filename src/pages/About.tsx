@@ -1,10 +1,10 @@
-import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
 import { Award, Calendar, ArrowRight, Mail } from 'lucide-react';
 import { BRAND, TOOLS, CERTIFICATIONS, PRACTICAL_COURSES } from '@/src/constants';
 import Button from '@/src/components/Button';
 import GlassCard from '@/src/components/GlassCard';
 import SectionHeading from '@/src/components/SectionHeading';
+import ScrollReveal from '@/src/components/ScrollReveal';
 
 export default function About() {
   return (
@@ -13,12 +13,7 @@ export default function About() {
       <section className="pt-8 pb-6 bg-white">
         <div className="container mx-auto px-6 max-w-6xl">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45 }}
-              className="lg:col-span-7 space-y-6"
-            >
+            <ScrollReveal className="lg:col-span-7 space-y-6">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
                 About Me
               </p>
@@ -46,27 +41,22 @@ export default function About() {
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-4">
-                <GlassCard hover={false} className="p-4">
-                  <p className="text-xs uppercase tracking-wider text-slate-500 font-semibold">Authority</p>
-                  <p className="mt-1.5 text-xl font-bold text-slate-950">DR 90+ Links</p>
-                </GlassCard>
-                <GlassCard hover={false} className="p-4">
-                  <p className="text-xs uppercase tracking-wider text-slate-500 font-semibold">AI Search</p>
-                  <p className="mt-1.5 text-xl font-bold text-slate-950">AEO &amp; GEO</p>
-                </GlassCard>
-                <GlassCard hover={false} className="p-4">
-                  <p className="text-xs uppercase tracking-wider text-slate-500 font-semibold">Method</p>
-                  <p className="mt-1.5 text-xl font-bold text-slate-950">100% White-Hat</p>
-                </GlassCard>
+                {[
+                  { label: 'Authority', value: 'DR 90+ Links' },
+                  { label: 'AI Search', value: 'AEO & GEO' },
+                  { label: 'Method', value: '100% White-Hat' },
+                ].map((item, i) => (
+                  <ScrollReveal key={i} delay={i * 0.08} variant="scale">
+                    <GlassCard hover={false} className="p-4">
+                      <p className="text-xs uppercase tracking-wider text-slate-500 font-semibold">{item.label}</p>
+                      <p className="mt-1.5 text-xl font-bold text-slate-950">{item.value}</p>
+                    </GlassCard>
+                  </ScrollReveal>
+                ))}
               </div>
-            </motion.div>
+            </ScrollReveal>
 
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0.1 }}
-              className="lg:col-span-5"
-            >
+            <ScrollReveal className="lg:col-span-5" delay={0.1} variant="scale">
               <div className="liquid-glass overflow-hidden rounded-3xl p-2">
                 <picture>
                   <source srcSet="/profile.avif" type="image/avif" />
@@ -80,7 +70,7 @@ export default function About() {
                   />
                 </picture>
               </div>
-            </motion.div>
+            </ScrollReveal>
           </div>
         </div>
       </section>
@@ -89,32 +79,37 @@ export default function About() {
       <section className="container mx-auto px-6 max-w-6xl">
         <SectionHeading subtitle="Hands-On Mentorship" title="Practical Courses" />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {PRACTICAL_COURSES.map((course) => (
-            <GlassCard
+          {PRACTICAL_COURSES.map((course, idx) => (
+            <ScrollReveal
               key={course.mentor}
-              className={
-                course.featured
-                  ? 'md:col-span-2 border-sky-200/80 bg-[linear-gradient(135deg,#ffffff_0%,#f8fafc_60%,#f0f9ff_100%)]'
-                  : 'flex flex-col justify-between gap-4'
-              }
+              delay={idx * 0.08}
+              className={course.featured ? 'md:col-span-2' : undefined}
             >
-              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                <div className="space-y-2">
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <span className="inline-block rounded-full bg-slate-950 text-white px-3.5 py-1 text-xs font-semibold">
-                      {course.mentor}
-                    </span>
-                    {course.featured && (
-                      <span className="inline-block rounded-full bg-sky-50 border border-sky-200/80 px-3 py-0.5 text-[11px] font-semibold text-sky-700">
-                        Featured · SEO, GEO, AEO &amp; LLM
+              <GlassCard
+                className={
+                  course.featured
+                    ? 'border-sky-200/80 bg-[linear-gradient(135deg,#ffffff_0%,#f8fafc_60%,#f0f9ff_100%)] h-full'
+                    : 'flex flex-col justify-between gap-4 h-full'
+                }
+              >
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                  <div className="space-y-2">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className="inline-block rounded-full bg-slate-950 text-white px-3.5 py-1 text-xs font-semibold">
+                        {course.mentor}
                       </span>
-                    )}
+                      {course.featured && (
+                        <span className="inline-block rounded-full bg-sky-50 border border-sky-200/80 px-3 py-0.5 text-[11px] font-semibold text-sky-700">
+                          Featured · SEO, GEO, AEO &amp; LLM
+                        </span>
+                      )}
+                    </div>
+                    <h3 className="text-xl font-bold text-slate-950 pt-1">{course.title}</h3>
+                    <p className="text-sm text-slate-600 leading-relaxed max-w-2xl">{course.focus}</p>
                   </div>
-                  <h3 className="text-xl font-bold text-slate-950 pt-1">{course.title}</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed max-w-2xl">{course.focus}</p>
                 </div>
-              </div>
-            </GlassCard>
+              </GlassCard>
+            </ScrollReveal>
           ))}
         </div>
       </section>
@@ -124,38 +119,40 @@ export default function About() {
         <SectionHeading subtitle="Credentials" title="Certified & Trained With" />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {CERTIFICATIONS.map((cert, i) => (
-            <GlassCard key={i} delay={i * 0.05} className="flex flex-col justify-between">
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <div className="w-11 h-11 rounded-2xl bg-slate-100 flex items-center justify-center">
-                    <Award className="w-5 h-5 text-slate-900" />
+            <ScrollReveal key={i} delay={(i % 2) * 0.08}>
+              <GlassCard className="flex flex-col justify-between h-full">
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <div className="w-11 h-11 rounded-2xl bg-slate-100 flex items-center justify-center">
+                      <Award className="w-5 h-5 text-slate-900" />
+                    </div>
+                    <div className="text-xs font-semibold uppercase tracking-wider text-slate-500 flex items-center">
+                      <Calendar className="w-3.5 h-3.5 mr-1.5" /> {cert.date}
+                    </div>
                   </div>
-                  <div className="text-xs font-semibold uppercase tracking-wider text-slate-500 flex items-center">
-                    <Calendar className="w-3.5 h-3.5 mr-1.5" /> {cert.date}
+                  <div>
+                    <h3 className="text-lg font-bold text-slate-950 mb-1">{cert.title}</h3>
+                    <p className="text-sm font-medium text-slate-600">{cert.issuer}</p>
+                  </div>
+                  <div className="flex flex-wrap gap-2 pt-1">
+                    {cert.skills.map((skill, idx) => (
+                      <span
+                        key={idx}
+                        className="px-3 py-1 rounded-full bg-slate-100/90 text-[11px] font-medium text-slate-700"
+                      >
+                        {skill}
+                      </span>
+                    ))}
                   </div>
                 </div>
-                <div>
-                  <h3 className="text-lg font-bold text-slate-950 mb-1">{cert.title}</h3>
-                  <p className="text-sm font-medium text-slate-600">{cert.issuer}</p>
+                <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                  <div className="text-[11px] font-mono text-slate-500">ID: {cert.id}</div>
+                  {cert.expiry && (
+                    <span className="text-[11px] text-slate-500">Valid until {cert.expiry}</span>
+                  )}
                 </div>
-                <div className="flex flex-wrap gap-2 pt-1">
-                  {cert.skills.map((skill, idx) => (
-                    <span
-                      key={idx}
-                      className="px-3 py-1 rounded-full bg-slate-100/90 text-[11px] font-medium text-slate-700"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
-              <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
-                <div className="text-[11px] font-mono text-slate-500">ID: {cert.id}</div>
-                {cert.expiry && (
-                  <span className="text-[11px] text-slate-500">Valid until {cert.expiry}</span>
-                )}
-              </div>
-            </GlassCard>
+              </GlassCard>
+            </ScrollReveal>
           ))}
         </div>
       </section>
@@ -165,12 +162,11 @@ export default function About() {
         <SectionHeading subtitle="Stack" title="Tools & Vibe-Coded Workflows" />
         <div className="grid grid-cols-2 md:grid-cols-5 gap-3.5">
           {TOOLS.map((tool, i) => (
-            <div
-              key={i}
-              className="liquid-glass rounded-full px-4 py-3.5 flex items-center justify-center text-center text-xs sm:text-sm font-semibold text-slate-800 hover:scale-[1.02] transition-transform"
-            >
-              {tool}
-            </div>
+            <ScrollReveal key={i} delay={(i % 5) * 0.055}>
+              <div className="liquid-glass rounded-full px-4 py-3.5 flex items-center justify-center text-center text-xs sm:text-sm font-semibold text-slate-800 hover:scale-[1.02] transition-transform">
+                {tool}
+              </div>
+            </ScrollReveal>
           ))}
         </div>
       </section>
@@ -178,19 +174,21 @@ export default function About() {
       {/* Final CTA */}
       <section className="container mx-auto px-6 max-w-4xl text-center">
         <SectionHeading subtitle="Connect" title="Let's Discuss Your Growth Goals" />
-        <p className="text-slate-600 max-w-xl mx-auto mb-8 text-base">
-          Whether you need DR 90+ listicle placements, LLM citation strategy, or technical CWV support, let&apos;s connect.
-        </p>
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-          <Link to="/contact">
-            <Button size="lg">Book a Strategy Call</Button>
-          </Link>
-          <Link to="/results">
-            <Button variant="outline" size="lg">
-              View My Results <ArrowRight className="ml-2 w-4 h-4" />
-            </Button>
-          </Link>
-        </div>
+        <ScrollReveal>
+          <p className="text-slate-600 max-w-xl mx-auto mb-8 text-base">
+            Whether you need DR 90+ listicle placements, LLM citation strategy, or technical CWV support, let&apos;s connect.
+          </p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <Link to="/contact">
+              <Button size="lg">Book a Strategy Call</Button>
+            </Link>
+            <Link to="/results">
+              <Button variant="outline" size="lg">
+                View My Results <ArrowRight className="ml-2 w-4 h-4" />
+              </Button>
+            </Link>
+          </div>
+        </ScrollReveal>
       </section>
     </div>
   );

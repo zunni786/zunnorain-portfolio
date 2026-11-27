@@ -1,9 +1,9 @@
 import { FormEvent, useState } from 'react';
-import { motion } from 'motion/react';
 import { Mail, Linkedin, Send, MessageSquare, Globe, CheckCircle2 } from 'lucide-react';
 import { BRAND } from '@/src/constants';
 import Button from '@/src/components/Button';
 import GlassCard from '@/src/components/GlassCard';
+import ScrollReveal from '@/src/components/ScrollReveal';
 
 export default function Contact() {
   const [name, setName] = useState('');
@@ -27,24 +27,20 @@ export default function Contact() {
     <div className="bg-white pb-24 space-y-16">
       {/* Header */}
       <section className="container mx-auto px-6 max-w-6xl pt-8 text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="max-w-2xl mx-auto space-y-4"
-        >
+        <ScrollReveal className="max-w-2xl mx-auto space-y-4">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">Contact</p>
           <h1 className="text-4xl md:text-5xl font-bold text-slate-950">Let&apos;s Talk Growth</h1>
           <p className="text-base md:text-lg text-slate-600 leading-relaxed">
             Reach out directly via email, WhatsApp, or LinkedIn — or send your project details below.
           </p>
-        </motion.div>
+        </ScrollReveal>
       </section>
 
       {/* Contact Content */}
       <section className="container mx-auto px-6 max-w-6xl">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
           {/* Info */}
-          <div className="space-y-8">
+          <ScrollReveal className="space-y-8">
             <div className="space-y-3">
               <h2 className="text-2xl font-bold text-slate-950">Direct Contact</h2>
               <p className="text-slate-600 text-base leading-relaxed">
@@ -53,146 +49,148 @@ export default function Contact() {
             </div>
 
             <div className="space-y-4">
-              <a
-                href={`mailto:${BRAND.email}`}
-                className="liquid-glass flex items-center p-4 rounded-3xl hover:scale-[1.01] transition-all group"
-              >
-                <div className="w-11 h-11 rounded-2xl bg-slate-100 flex items-center justify-center mr-4 group-hover:bg-slate-950 group-hover:text-white transition-colors">
-                  <Mail className="w-5 h-5" />
-                </div>
-                <div>
-                  <div className="text-xs font-semibold uppercase tracking-wider text-slate-500">Email</div>
-                  <div className="text-sm sm:text-base text-slate-950 font-semibold">{BRAND.email}</div>
-                </div>
-              </a>
-
-              <a
-                href={`https://wa.me/${BRAND.whatsapp.replace(/\D/g, '')}`}
-                target="_blank"
-                rel="noreferrer"
-                className="liquid-glass flex items-center p-4 rounded-3xl hover:scale-[1.01] transition-all group"
-              >
-                <div className="w-11 h-11 rounded-2xl bg-slate-100 flex items-center justify-center mr-4 group-hover:bg-slate-950 group-hover:text-white transition-colors">
-                  <MessageSquare className="w-5 h-5" />
-                </div>
-                <div>
-                  <div className="text-xs font-semibold uppercase tracking-wider text-slate-500">WhatsApp</div>
-                  <div className="text-sm sm:text-base text-slate-950 font-semibold">{BRAND.whatsapp}</div>
-                </div>
-              </a>
-
-              <a
-                href={BRAND.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                className="liquid-glass flex items-center p-4 rounded-3xl hover:scale-[1.01] transition-all group"
-              >
-                <div className="w-11 h-11 rounded-2xl bg-slate-100 flex items-center justify-center mr-4 group-hover:bg-slate-950 group-hover:text-white transition-colors">
-                  <Linkedin className="w-5 h-5" />
-                </div>
-                <div>
-                  <div className="text-xs font-semibold uppercase tracking-wider text-slate-500">LinkedIn</div>
-                  <div className="text-sm sm:text-base text-slate-950 font-semibold">{BRAND.name}</div>
-                </div>
-              </a>
+              {[
+                {
+                  href: `mailto:${BRAND.email}`,
+                  icon: Mail,
+                  label: 'Email',
+                  value: BRAND.email,
+                  external: false,
+                },
+                {
+                  href: `https://wa.me/${BRAND.whatsapp.replace(/\D/g, '')}`,
+                  icon: MessageSquare,
+                  label: 'WhatsApp',
+                  value: BRAND.whatsapp,
+                  external: true,
+                },
+                {
+                  href: BRAND.linkedin,
+                  icon: Linkedin,
+                  label: 'LinkedIn',
+                  value: BRAND.name,
+                  external: true,
+                },
+              ].map((item, i) => (
+                <ScrollReveal key={i} delay={i * 0.08}>
+                  <a
+                    href={item.href}
+                    target={item.external ? '_blank' : undefined}
+                    rel={item.external ? 'noreferrer' : undefined}
+                    className="liquid-glass flex items-center p-4 rounded-3xl hover:scale-[1.01] transition-all group"
+                  >
+                    <div className="w-11 h-11 rounded-2xl bg-slate-100 flex items-center justify-center mr-4 group-hover:bg-slate-950 group-hover:text-white transition-colors">
+                      <item.icon className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <div className="text-xs font-semibold uppercase tracking-wider text-slate-500">{item.label}</div>
+                      <div className="text-sm sm:text-base text-slate-950 font-semibold">{item.value}</div>
+                    </div>
+                  </a>
+                </ScrollReveal>
+              ))}
             </div>
 
-            <GlassCard hover={false}>
-              <h4 className="text-slate-950 font-bold mb-1.5 flex items-center text-sm">
-                <Globe className="w-4 h-4 mr-2 text-slate-900" /> Global Availability
-              </h4>
-              <p className="text-slate-600 text-sm">
-                Working with teams across the US, UK, Canada, and Europe in your preferred timezone.
-              </p>
-            </GlassCard>
-          </div>
+            <ScrollReveal delay={0.25}>
+              <GlassCard hover={false}>
+                <h4 className="text-slate-950 font-bold mb-1.5 flex items-center text-sm">
+                  <Globe className="w-4 h-4 mr-2 text-slate-900" /> Global Availability
+                </h4>
+                <p className="text-slate-600 text-sm">
+                  Working with teams across the US, UK, Canada, and Europe in your preferred timezone.
+                </p>
+              </GlassCard>
+            </ScrollReveal>
+          </ScrollReveal>
 
           {/* Form */}
-          <GlassCard hover={false} className="p-7 md:p-9">
-            <form className="space-y-5" onSubmit={handleSubmit}>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <ScrollReveal delay={0.1}>
+            <GlassCard hover={false} className="p-7 md:p-9">
+              <form className="space-y-5" onSubmit={handleSubmit}>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="space-y-1.5">
+                    <label className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                      Full Name
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      placeholder="John Doe"
+                      className="w-full bg-white/80 border border-slate-200/80 rounded-2xl px-4 py-2.5 text-sm text-slate-950 focus:outline-none focus:border-slate-950 transition-colors"
+                    />
+                  </div>
+                  <div className="space-y-1.5">
+                    <label className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                      Email Address
+                    </label>
+                    <input
+                      type="email"
+                      required
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="john@company.com"
+                      className="w-full bg-white/80 border border-slate-200/80 rounded-2xl px-4 py-2.5 text-sm text-slate-950 focus:outline-none focus:border-slate-950 transition-colors"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="space-y-1.5">
+                    <label className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                      Company Name
+                    </label>
+                    <input
+                      type="text"
+                      value={company}
+                      onChange={(e) => setCompany(e.target.value)}
+                      placeholder="Acme Inc."
+                      className="w-full bg-white/80 border border-slate-200/80 rounded-2xl px-4 py-2.5 text-sm text-slate-950 focus:outline-none focus:border-slate-950 transition-colors"
+                    />
+                  </div>
+                  <div className="space-y-1.5">
+                    <label className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                      Website URL
+                    </label>
+                    <input
+                      type="url"
+                      value={website}
+                      onChange={(e) => setWebsite(e.target.value)}
+                      placeholder="https://acme.com"
+                      className="w-full bg-white/80 border border-slate-200/80 rounded-2xl px-4 py-2.5 text-sm text-slate-950 focus:outline-none focus:border-slate-950 transition-colors"
+                    />
+                  </div>
+                </div>
+
                 <div className="space-y-1.5">
                   <label className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                    Full Name
+                    Project Goals
                   </label>
-                  <input
-                    type="text"
+                  <textarea
+                    rows={4}
                     required
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    placeholder="John Doe"
-                    className="w-full bg-white/80 border border-slate-200/80 rounded-2xl px-4 py-2.5 text-sm text-slate-950 focus:outline-none focus:border-slate-950 transition-colors"
+                    value={goals}
+                    onChange={(e) => setGoals(e.target.value)}
+                    placeholder="Share your target pages, timeline, and SEO goals..."
+                    className="w-full bg-white/80 border border-slate-200/80 rounded-2xl px-4 py-2.5 text-sm text-slate-950 focus:outline-none focus:border-slate-950 transition-colors resize-none"
                   />
                 </div>
-                <div className="space-y-1.5">
-                  <label className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                    Email Address
-                  </label>
-                  <input
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="john@company.com"
-                    className="w-full bg-white/80 border border-slate-200/80 rounded-2xl px-4 py-2.5 text-sm text-slate-950 focus:outline-none focus:border-slate-950 transition-colors"
-                  />
-                </div>
-              </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="space-y-1.5">
-                  <label className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                    Company Name
-                  </label>
-                  <input
-                    type="text"
-                    value={company}
-                    onChange={(e) => setCompany(e.target.value)}
-                    placeholder="Acme Inc."
-                    className="w-full bg-white/80 border border-slate-200/80 rounded-2xl px-4 py-2.5 text-sm text-slate-950 focus:outline-none focus:border-slate-950 transition-colors"
-                  />
-                </div>
-                <div className="space-y-1.5">
-                  <label className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                    Website URL
-                  </label>
-                  <input
-                    type="url"
-                    value={website}
-                    onChange={(e) => setWebsite(e.target.value)}
-                    placeholder="https://acme.com"
-                    className="w-full bg-white/80 border border-slate-200/80 rounded-2xl px-4 py-2.5 text-sm text-slate-950 focus:outline-none focus:border-slate-950 transition-colors"
-                  />
-                </div>
-              </div>
+                <Button type="submit" className="w-full py-3.5">
+                  Send Inquiry <Send className="ml-2 w-4 h-4" />
+                </Button>
 
-              <div className="space-y-1.5">
-                <label className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                  Project Goals
-                </label>
-                <textarea
-                  rows={4}
-                  required
-                  value={goals}
-                  onChange={(e) => setGoals(e.target.value)}
-                  placeholder="Share your target pages, timeline, and SEO goals..."
-                  className="w-full bg-white/80 border border-slate-200/80 rounded-2xl px-4 py-2.5 text-sm text-slate-950 focus:outline-none focus:border-slate-950 transition-colors resize-none"
-                />
-              </div>
-
-              <Button type="submit" className="w-full py-3.5">
-                Send Inquiry <Send className="ml-2 w-4 h-4" />
-              </Button>
-
-              {submitted ? (
-                <p className="text-center text-emerald-700 text-xs font-medium flex items-center justify-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4" /> Your email client opened with your inquiry details.
-                </p>
-              ) : (
-                <p className="text-center text-slate-500 text-xs">Typical response time: under 24 hours.</p>
-              )}
-            </form>
-          </GlassCard>
+                {submitted ? (
+                  <p className="text-center text-emerald-700 text-xs font-medium flex items-center justify-center gap-1.5">
+                    <CheckCircle2 className="w-4 h-4" /> Your email client opened with your inquiry details.
+                  </p>
+                ) : (
+                  <p className="text-center text-slate-500 text-xs">Typical response time: under 24 hours.</p>
+                )}
+              </form>
+            </GlassCard>
+          </ScrollReveal>
         </div>
       </section>
     </div>

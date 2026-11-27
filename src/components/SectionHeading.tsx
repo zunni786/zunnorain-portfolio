@@ -1,4 +1,4 @@
-import { motion } from 'motion/react';
+import ScrollReveal from '@/src/components/ScrollReveal';
 import { cn } from '@/src/lib/utils';
 
 interface SectionHeadingProps {
@@ -23,24 +23,18 @@ export default function SectionHeading({
       )}
     >
       {subtitle && (
-        <motion.span
-          initial={{ opacity: 0, y: 8 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="inline-block text-xs font-semibold tracking-[0.18em] uppercase text-slate-500"
-        >
-          {subtitle}
-        </motion.span>
+        <ScrollReveal variant="scale">
+          <span className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-sky-50 via-indigo-50/70 to-emerald-50/70 border border-sky-200/70 px-3.5 py-1 text-[11px] font-bold tracking-[0.16em] uppercase text-sky-800 shadow-2xs">
+            <span className="w-1.5 h-1.5 rounded-full bg-sky-500" />
+            {subtitle}
+          </span>
+        </ScrollReveal>
       )}
-      <motion.h2
-        initial={{ opacity: 0, y: 12 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ delay: 0.05 }}
-        className="text-3xl md:text-4xl font-bold text-slate-950 tracking-tight"
-      >
-        {title}
-      </motion.h2>
+      <ScrollReveal delay={0.06} variant="up">
+        <h2 className="text-3xl md:text-4xl font-bold text-slate-950 tracking-tight">
+          {title}
+        </h2>
+      </ScrollReveal>
     </div>
   );
 }

@@ -1,13 +1,14 @@
 import { Link } from 'react-router-dom';
 import { Mail, Linkedin, Phone, ArrowUpRight, Facebook, Instagram } from 'lucide-react';
 import { BRAND, NAVIGATION } from '@/src/constants';
+import ScrollReveal from '@/src/components/ScrollReveal';
 
 export default function Footer() {
   return (
     <footer className="bg-white border-t border-slate-200 pt-16 pb-10 text-slate-600">
       <div className="container mx-auto px-6 max-w-6xl">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-14">
-          <div className="space-y-5">
+          <ScrollReveal delay={0} className="space-y-5">
             <Link to="/" className="text-xl font-display font-bold text-slate-950 tracking-tight">
               Zunnorain Ali
             </Link>
@@ -46,9 +47,9 @@ export default function Footer() {
                 <Mail className="w-4 h-4" />
               </a>
             </div>
-          </div>
+          </ScrollReveal>
 
-          <div>
+          <ScrollReveal delay={0.07}>
             <h4 className="text-sm font-semibold text-slate-950 mb-5">Navigation</h4>
             <ul className="space-y-3 text-sm">
               {NAVIGATION.map((item) => (
@@ -63,9 +64,9 @@ export default function Footer() {
                 </li>
               ))}
             </ul>
-          </div>
+          </ScrollReveal>
 
-          <div>
+          <ScrollReveal delay={0.14}>
             <h4 className="text-sm font-semibold text-slate-950 mb-5">SEO Focus</h4>
             <ul className="space-y-3 text-sm">
               <li>
@@ -89,9 +90,9 @@ export default function Footer() {
                 </Link>
               </li>
             </ul>
-          </div>
+          </ScrollReveal>
 
-          <div>
+          <ScrollReveal delay={0.21}>
             <h4 className="text-sm font-semibold text-slate-950 mb-5">Contact</h4>
             <ul className="space-y-3 text-sm">
               <li className="flex items-center space-x-2.5 text-slate-600">
@@ -116,15 +117,15 @@ export default function Footer() {
                 <p className="text-slate-900 text-sm font-medium mt-0.5">Open for new retainers</p>
               </li>
             </ul>
-          </div>
+          </ScrollReveal>
         </div>
 
-        <div className="border-t border-slate-200 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+        <ScrollReveal variant="fade" className="border-t border-slate-200 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-500">
           <p>
             © {new Date().getFullYear()} {BRAND.name}. All rights reserved.
           </p>
           <p>{BRAND.location}</p>
-        </div>
+        </ScrollReveal>
       </div>
     </footer>
   );

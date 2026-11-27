@@ -1,13 +1,21 @@
 import { useState, useMemo, lazy, Suspense } from 'react';
-import { motion } from 'motion/react';
-import { ArrowRight, Check, Mail, Facebook, Instagram, Linkedin, Star, Search } from 'lucide-react';
+import { ArrowRight, Check, Mail, Facebook, Instagram, Linkedin, Star, Search, ShieldCheck } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { BRAND, SERVICES, RESULTS_STATS, PLACEMENTS, TESTIMONIALS, FAQS, CASE_STUDIES } from '@/src/constants';
+import {
+  BRAND,
+  SERVICES,
+  RESULTS_STATS,
+  PLACEMENT_PROFILES,
+  TESTIMONIALS,
+  FAQS,
+  CASE_STUDIES,
+} from '@/src/constants';
 import Button from '@/src/components/Button';
 import GlassCard from '@/src/components/GlassCard';
 import SectionHeading from '@/src/components/SectionHeading';
 import Robot3DViewer from '@/src/components/Robot3DViewer';
 import CertifiedMarquee from '@/src/components/CertifiedMarquee';
+import ScrollReveal from '@/src/components/ScrollReveal';
 import { cn } from '@/src/lib/utils';
 
 const CaseStudyAnalyticsPanel = lazy(() => import('@/src/components/CaseStudyAnalyticsPanel'));
@@ -20,6 +28,18 @@ const HERO_BULLETS = [
   'Technical Core Web Vitals optimization, dev-side SEO fixes & server log file analysis',
 ];
 
+const DR_BADGE_COLORS: Record<string, string> = {
+  'DR 9': 'bg-sky-50 text-sky-700 border-sky-200/80',
+  'DR 8': 'bg-indigo-50 text-indigo-700 border-indigo-200/80',
+  'DR 7': 'bg-emerald-50 text-emerald-700 border-emerald-200/80',
+  'DR 6': 'bg-amber-50 text-amber-700 border-amber-200/80',
+};
+
+function getDrBadgeStyle(dr: string): string {
+  const prefix = dr.slice(0, 4);
+  return DR_BADGE_COLORS[prefix] ?? 'bg-slate-100 text-slate-700 border-slate-200';
+}
+
 export default function Home() {
   const [showAllPlacements, setShowAllPlacements] = useState(false);
   const [placementSearch, setPlacementSearch] = useState('');
@@ -28,9 +48,14 @@ export default function Home() {
   const visiblePlacements = useMemo(() => {
     const query = placementSearch.trim().toLowerCase();
     if (query) {
-      return PLACEMENTS.filter((domain) => domain.toLowerCase().includes(query));
+      return PLACEMENT_PROFILES.filter(
+        (item) =>
+          item.label.toLowerCase().includes(query) ||
+          item.category.toLowerCase().includes(query) ||
+          item.linkType.toLowerCase().includes(query)
+      );
     }
-    return showAllPlacements ? PLACEMENTS : PLACEMENTS.slice(0, 30);
+    return showAllPlacements ? PLACEMENT_PROFILES : PLACEMENT_PROFILES.slice(0, 18);
   }, [showAllPlacements, placementSearch]);
 
   const activeStudy = useMemo(
@@ -44,13 +69,8 @@ export default function Home() {
       <section className="relative bg-white pt-4 pb-8 lg:pt-6 lg:pb-12 overflow-x-clip">
         <div className="container mx-auto px-6 max-w-6xl">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-start">
-            {/* Left Column: Aligned horizontally with Robot's head */}
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35, ease: 'easeOut' }}
-              className="lg:col-span-5 pt-2 lg:pt-7 space-y-6"
-            >
+            {/* Left Column */}
+            <div className="lg:col-span-5 pt-2 lg:pt-7 space-y-6">
               <div className="space-y-3.5">
                 <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-slate-950 leading-[1.12] tracking-tight">
                   SEO Specialist &amp; <span className="whitespace-nowrap">Off-Page</span> Expert
@@ -115,9 +135,9 @@ export default function Home() {
                   <Linkedin className="w-4 h-4" />
                 </a>
               </div>
-            </motion.div>
+            </div>
 
-            {/* Right Column: Clean 3D Robot with full room to extend arms & move */}
+            {/* Right Column: Clean 3D Robot */}
             <div className="lg:col-span-7 flex items-start justify-center lg:justify-end overflow-visible -mt-2 lg:-mt-6">
               <div className="w-full max-w-[680px] lg:max-w-none overflow-visible">
                 <Robot3DViewer className="w-full" />
@@ -131,37 +151,39 @@ export default function Home() {
       <CertifiedMarquee />
 
       {/* Core Expertise */}
-      <section className="cv-section container mx-auto px-6 max-w-6xl">
+      <section className="container mx-auto px-6 max-w-6xl">
         <SectionHeading
           subtitle="Full-Stack SEO"
           title="Core On-Page, Off-Page & Technical SEO Services"
         />
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {SERVICES.slice(0, 6).map((service) => (
-            <GlassCard key={service.id}>
-              <div className="w-11 h-11 rounded-2xl bg-slate-950 text-white flex items-center justify-center mb-5 shadow-xs">
-                <service.icon className="w-5 h-5" />
-              </div>
-              <h3 className="text-lg font-bold text-slate-950 mb-2.5">{service.title}</h3>
-              <p className="text-sm text-slate-600 leading-relaxed mb-5">{service.description}</p>
-              <ul className="space-y-2 border-t border-slate-100/90 pt-4">
-                {service.features.map((feature, i) => (
-                  <li key={i} className="flex items-center text-xs font-medium text-slate-700">
-                    <span className="w-1.5 h-1.5 rounded-full bg-slate-900 mr-2.5" />
-                    {feature}
-                  </li>
-                ))}
-              </ul>
-            </GlassCard>
+          {SERVICES.slice(0, 6).map((service, idx) => (
+            <ScrollReveal key={service.id} delay={(idx % 3) * 0.07}>
+              <GlassCard className="h-full">
+                <div className="w-11 h-11 rounded-2xl bg-slate-950 text-white flex items-center justify-center mb-5 shadow-xs">
+                  <service.icon className="w-5 h-5" />
+                </div>
+                <h3 className="text-lg font-bold text-slate-950 mb-2.5">{service.title}</h3>
+                <p className="text-sm text-slate-600 leading-relaxed mb-5">{service.description}</p>
+                <ul className="space-y-2 border-t border-slate-100/90 pt-4">
+                  {service.features.map((feature, i) => (
+                    <li key={i} className="flex items-center text-xs font-medium text-slate-700">
+                      <span className="w-1.5 h-1.5 rounded-full bg-slate-900 mr-2.5" />
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+              </GlassCard>
+            </ScrollReveal>
           ))}
         </div>
-        <div className="text-center mt-10">
+        <ScrollReveal delay={0.1} className="text-center mt-10">
           <Link to="/services">
             <Button variant="outline">
               Explore All Services <ArrowRight className="ml-2 w-4 h-4" />
             </Button>
           </Link>
-        </div>
+        </ScrollReveal>
       </section>
 
       {/* Results Snapshot */}
@@ -170,74 +192,92 @@ export default function Home() {
           <SectionHeading subtitle="Track Record" title="Measured Campaign Results" />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {RESULTS_STATS.map((stat, index) => (
-              <GlassCard key={index} className="text-center py-8 space-y-2">
-                <div className="text-4xl md:text-5xl font-display font-bold text-slate-950">
-                  {stat.value}
-                </div>
-                <div className="text-xs font-semibold uppercase tracking-wider text-slate-900">
-                  {stat.label}
-                </div>
-                <p className="text-slate-500 text-xs">{stat.subtext}</p>
-              </GlassCard>
+              <ScrollReveal key={index} delay={index * 0.08} variant="scale">
+                <GlassCard className="text-center py-8 space-y-2 h-full">
+                  <div className="text-4xl md:text-5xl font-display font-bold text-slate-950">
+                    {stat.value}
+                  </div>
+                  <div className="text-xs font-semibold uppercase tracking-wider text-slate-900">
+                    {stat.label}
+                  </div>
+                  <p className="text-slate-500 text-xs">{stat.subtext}</p>
+                </GlassCard>
+              </ScrollReveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Selected Link Placements — 200+ Partners with 500+ Quality Placements & Soft Merged Fade */}
-      <section className="cv-section container mx-auto px-6 max-w-6xl">
+      {/* Authority Link Placements — NDA-Protected Niche & DR Tiers */}
+      <section className="container mx-auto px-6 max-w-6xl">
         <SectionHeading
           subtitle="200+ Partners · 500+ Quality Placements"
-          title="Selected Link Placements"
+          title="Authority Placement Tiers & Niches"
         />
 
+        <ScrollReveal className="flex items-center justify-center gap-2 text-xs text-slate-500 -mt-6 mb-7">
+          <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+          <span>Client &amp; partner domains kept confidential under NDA.</span>
+        </ScrollReveal>
+
         {showAllPlacements && (
-          <div className="max-w-md mx-auto mb-6 relative">
+          <ScrollReveal className="max-w-md mx-auto mb-6 relative">
             <Search className="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={placementSearch}
               onChange={(e) => setPlacementSearch(e.target.value)}
-              placeholder="Search across 500+ quality placements..."
+              placeholder="Filter across 500+ placements by niche or DR..."
               className="w-full rounded-full liquid-glass pl-10 pr-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/15"
             />
-          </div>
+          </ScrollReveal>
         )}
 
         <div className="relative">
           <div
             className={cn(
-              'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 transition-all duration-300',
-              !showAllPlacements && 'max-h-[250px] overflow-hidden'
+              'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 transition-all duration-300',
+              !showAllPlacements && 'max-h-[260px] overflow-hidden'
             )}
           >
-            {visiblePlacements.map((domain) => (
-              <div
-                key={domain}
-                className="liquid-glass rounded-full px-3.5 py-2.5 flex items-center justify-center text-center text-xs font-semibold text-slate-700 hover:text-slate-950 hover:-translate-y-0.5 transition-all duration-200"
-              >
-                {domain}
-              </div>
+            {visiblePlacements.map((item, idx) => (
+              <ScrollReveal key={item.label} delay={(idx % 3) * 0.055}>
+                <div className="liquid-glass rounded-2xl px-4 py-3.5 flex items-center justify-between gap-3 hover:-translate-y-0.5 transition-all duration-200">
+                  <div className="min-w-0">
+                    <div className="text-xs sm:text-sm font-bold text-slate-900 truncate">
+                      {item.label}
+                    </div>
+                    <div className="text-[11px] text-slate-500 mt-0.5">{item.linkType}</div>
+                  </div>
+                  <span
+                    className={cn(
+                      'shrink-0 rounded-full border px-2.5 py-0.5 text-[11px] font-bold',
+                      getDrBadgeStyle(item.dr)
+                    )}
+                  >
+                    {item.dr}
+                  </span>
+                </div>
+              </ScrollReveal>
             ))}
           </div>
 
-          {/* Subtle white merge gradient at the bottom when collapsed; clicking reveals the rest */}
           {!showAllPlacements && (
             <button
               type="button"
               onClick={() => setShowAllPlacements(true)}
-              aria-label="Reveal remaining placements"
+              aria-label="Reveal remaining placement categories"
               className="group absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-white via-white/92 to-transparent flex items-end justify-center pb-2 cursor-pointer"
             >
               <span className="text-xs font-semibold text-slate-500 group-hover:text-slate-950 transition-colors">
-                Click to reveal more placements ↓
+                Click to reveal more placement niches ↓
               </span>
             </button>
           )}
         </div>
 
         {showAllPlacements && (
-          <div className="flex flex-wrap items-center justify-center gap-3 mt-8">
+          <ScrollReveal className="flex flex-wrap items-center justify-center gap-3 mt-8">
             <Button
               variant="secondary"
               onClick={() => {
@@ -249,21 +289,21 @@ export default function Home() {
             </Button>
             <Link to="/results">
               <Button variant="outline">
-                Full Placements Directory <ArrowRight className="ml-2 w-4 h-4" />
+                Full Placement Breakdown <ArrowRight className="ml-2 w-4 h-4" />
               </Button>
             </Link>
-          </div>
+          </ScrollReveal>
         )}
       </section>
 
-      {/* Featured Case Studies with GSC, Ahrefs & Semrush Views */}
-      <section className="cv-section container mx-auto px-6 max-w-6xl">
+      {/* Featured Case Studies with GSC, GA4, Ahrefs & Semrush Views */}
+      <section className="container mx-auto px-6 max-w-6xl">
         <SectionHeading
           subtitle="Case Studies"
-          title="AIChief, In-House Sites & Client Case Studies"
+          title="Multi-Platform SEO Campaign Case Studies"
         />
 
-        <div className="flex flex-wrap justify-center gap-2 mb-8">
+        <ScrollReveal className="flex flex-wrap justify-center gap-2 mb-8">
           {CASE_STUDIES.map((study) => (
             <button
               key={study.id}
@@ -279,87 +319,91 @@ export default function Home() {
               {study.name}
             </button>
           ))}
-        </div>
+        </ScrollReveal>
 
-        <GlassCard className="p-0 overflow-hidden" hover={false}>
-          <div className="grid grid-cols-1 lg:grid-cols-12">
-            <div className="lg:col-span-5 p-8 md:p-10 space-y-6">
-              <div className="flex items-center gap-2.5 flex-wrap">
-                <span className="px-3 py-1 rounded-full bg-slate-100/90 text-slate-800 text-xs font-semibold uppercase tracking-wider">
-                  {activeStudy.clientType}
-                </span>
-                <span className="text-xs font-mono text-slate-500">{activeStudy.duration}</span>
-              </div>
+        <ScrollReveal variant="scale">
+          <GlassCard className="p-0 overflow-hidden" hover={false}>
+            <div className="grid grid-cols-1 lg:grid-cols-12">
+              <div className="lg:col-span-5 p-8 md:p-10 space-y-6">
+                <div className="flex items-center gap-2.5 flex-wrap">
+                  <span className="px-3 py-1 rounded-full bg-slate-100/90 text-slate-800 text-xs font-semibold uppercase tracking-wider">
+                    {activeStudy.clientType}
+                  </span>
+                  <span className="text-xs font-mono text-slate-500">{activeStudy.duration}</span>
+                </div>
 
-              <h3 className="text-2xl md:text-3xl font-bold text-slate-950 leading-snug">
-                {activeStudy.title}
-              </h3>
+                <h3 className="text-2xl md:text-3xl font-bold text-slate-950 leading-snug">
+                  {activeStudy.title}
+                </h3>
 
-              <p className="text-slate-600 leading-relaxed text-sm md:text-base">
-                {activeStudy.summary}
-              </p>
+                <p className="text-slate-600 leading-relaxed text-sm md:text-base">
+                  {activeStudy.summary}
+                </p>
 
-              <div className="grid grid-cols-3 gap-4 pt-2 border-t border-slate-100">
-                {activeStudy.highlights.map((item) => (
-                  <div key={item.label}>
-                    <div className="text-xl md:text-2xl font-bold text-slate-950">{item.value}</div>
-                    <div className="text-[11px] text-slate-500 uppercase tracking-wider font-semibold mt-0.5">
-                      {item.label}
+                <div className="grid grid-cols-3 gap-4 pt-2 border-t border-slate-100">
+                  {activeStudy.highlights.map((item) => (
+                    <div key={item.label}>
+                      <div className="text-xl md:text-2xl font-bold text-slate-950">{item.value}</div>
+                      <div className="text-[11px] text-slate-500 uppercase tracking-wider font-semibold mt-0.5">
+                        {item.label}
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
+
+                <div className="pt-2">
+                  <Link to="/case-studies">
+                    <Button>
+                      Inspect Full Case Studies <ArrowRight className="ml-2 w-4 h-4" />
+                    </Button>
+                  </Link>
+                </div>
               </div>
 
-              <div className="pt-2">
-                <Link to="/case-studies">
-                  <Button>
-                    Inspect Full Case Studies <ArrowRight className="ml-2 w-4 h-4" />
-                  </Button>
-                </Link>
+              <div className="lg:col-span-7 bg-slate-50/50 border-t lg:border-t-0 lg:border-l border-slate-200/60 p-6 md:p-8 flex items-center min-h-[360px]">
+                <Suspense
+                  fallback={
+                    <div className="w-full h-[260px] flex items-center justify-center">
+                      <div className="w-6 h-6 rounded-full border-2 border-slate-200 border-t-slate-900 animate-spin" />
+                    </div>
+                  }
+                >
+                  <CaseStudyAnalyticsPanel study={activeStudy} layout="tabs" />
+                </Suspense>
               </div>
             </div>
-
-            <div className="lg:col-span-7 bg-slate-50/50 border-t lg:border-t-0 lg:border-l border-slate-200/60 p-6 md:p-8 flex items-center min-h-[340px]">
-              <Suspense
-                fallback={
-                  <div className="w-full h-[260px] flex items-center justify-center">
-                    <div className="w-6 h-6 rounded-full border-2 border-slate-200 border-t-slate-900 animate-spin" />
-                  </div>
-                }
-              >
-                <CaseStudyAnalyticsPanel study={activeStudy} layout="tabs" />
-              </Suspense>
-            </div>
-          </div>
-        </GlassCard>
+          </GlassCard>
+        </ScrollReveal>
       </section>
 
       {/* Testimonials */}
       <section className="container mx-auto px-6 max-w-6xl">
-        <SectionHeading subtitle="Client Feedback" title="What Partners Say" />
+        <SectionHeading subtitle="Partner Feedback" title="What Teams Say" />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {TESTIMONIALS.map((t, i) => (
-            <GlassCard key={i} className="flex flex-col justify-between">
-              <div className="space-y-4">
-                <div className="flex gap-1 text-slate-900">
-                  {[...Array(5)].map((_, starIdx) => (
-                    <Star key={starIdx} className="w-4 h-4 fill-current" />
-                  ))}
+            <ScrollReveal key={i} delay={i * 0.09}>
+              <GlassCard className="flex flex-col justify-between h-full">
+                <div className="space-y-4">
+                  <div className="flex gap-1 text-amber-500">
+                    {[...Array(5)].map((_, starIdx) => (
+                      <Star key={starIdx} className="w-4 h-4 fill-current" />
+                    ))}
+                  </div>
+                  <p className="text-base text-slate-700 leading-relaxed">&ldquo;{t.content}&rdquo;</p>
                 </div>
-                <p className="text-base text-slate-700 leading-relaxed">"{t.content}"</p>
-              </div>
-              <div className="mt-6 pt-5 border-t border-slate-100 flex items-center gap-3.5">
-                <div className="w-10 h-10 rounded-full bg-slate-950 text-white flex items-center justify-center text-sm font-bold">
-                  {t.name.charAt(0)}
-                </div>
-                <div>
-                  <div className="text-sm font-bold text-slate-950">{t.name}</div>
-                  <div className="text-xs text-slate-500">
-                    {t.role} · {t.company}
+                <div className="mt-6 pt-5 border-t border-slate-100 flex items-center gap-3.5">
+                  <div className="w-10 h-10 rounded-full bg-slate-950 text-white flex items-center justify-center text-sm font-bold">
+                    {t.name.charAt(0)}
+                  </div>
+                  <div>
+                    <div className="text-sm font-bold text-slate-950">{t.name}</div>
+                    <div className="text-xs text-slate-500">
+                      {t.role} · {t.company}
+                    </div>
                   </div>
                 </div>
-              </div>
-            </GlassCard>
+              </GlassCard>
+            </ScrollReveal>
           ))}
         </div>
       </section>
@@ -369,41 +413,45 @@ export default function Home() {
         <SectionHeading subtitle="FAQ" title="Common Questions" />
         <div className="space-y-3">
           {FAQS.map((faq, i) => (
-            <GlassCard key={i} hover={false} className="p-0 overflow-hidden">
-              <details className="group">
-                <summary className="p-5 flex items-center justify-between cursor-pointer list-none">
-                  <span className="text-base font-semibold text-slate-950 pr-4">{faq.question}</span>
-                  <ArrowRight className="w-4 h-4 text-slate-400 group-open:rotate-90 transition-transform shrink-0" />
-                </summary>
-                <div className="px-5 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3.5">
-                  {faq.answer}
-                </div>
-              </details>
-            </GlassCard>
+            <ScrollReveal key={i} delay={i * 0.06}>
+              <GlassCard hover={false} className="p-0 overflow-hidden">
+                <details className="group">
+                  <summary className="p-5 flex items-center justify-between cursor-pointer list-none">
+                    <span className="text-base font-semibold text-slate-950 pr-4">{faq.question}</span>
+                    <ArrowRight className="w-4 h-4 text-slate-400 group-open:rotate-90 transition-transform shrink-0" />
+                  </summary>
+                  <div className="px-5 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3.5">
+                    {faq.answer}
+                  </div>
+                </details>
+              </GlassCard>
+            </ScrollReveal>
           ))}
         </div>
       </section>
 
       {/* Final CTA */}
       <section className="container mx-auto px-6 max-w-6xl">
-        <GlassCard hover={false} className="py-14 px-6 md:px-12 text-center space-y-5">
-          <h2 className="text-3xl md:text-4xl font-bold text-slate-950">
-            Ready to Scale On-Page, Technical &amp; Off-Page SEO?
-          </h2>
-          <p className="text-slate-600 text-base max-w-xl mx-auto">
-            Let&apos;s discuss DR 90+ placements, listicle collaborations, Core Web Vitals, and AEO/GEO growth across search and AI engines.
-          </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
-            <Link to="/contact">
-              <Button size="lg">Book a Strategy Call</Button>
-            </Link>
-            <a href={`mailto:${BRAND.email}`} aria-label="Send an email">
-              <Button variant="outline" size="lg">
-                <Mail className="w-4 h-4 mr-2" /> Send an Email
-              </Button>
-            </a>
-          </div>
-        </GlassCard>
+        <ScrollReveal variant="scale">
+          <GlassCard hover={false} className="py-14 px-6 md:px-12 text-center space-y-5">
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-950">
+              Ready to Scale On-Page, Technical &amp; Off-Page SEO?
+            </h2>
+            <p className="text-slate-600 text-base max-w-xl mx-auto">
+              Let&apos;s discuss DR 90+ placements, listicle collaborations, Core Web Vitals, and AEO/GEO growth across search and AI engines.
+            </p>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+              <Link to="/contact">
+                <Button size="lg">Book a Strategy Call</Button>
+              </Link>
+              <a href={`mailto:${BRAND.email}`} aria-label="Send an email">
+                <Button variant="outline" size="lg">
+                  <Mail className="w-4 h-4 mr-2" /> Send an Email
+                </Button>
+              </a>
+            </div>
+          </GlassCard>
+        </ScrollReveal>
       </section>
     </div>
   );
