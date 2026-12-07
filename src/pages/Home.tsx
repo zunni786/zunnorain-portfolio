@@ -14,6 +14,7 @@ import GlassCard from '@/src/components/GlassCard';
 import SectionHeading from '@/src/components/SectionHeading';
 import Robot3DViewer from '@/src/components/Robot3DViewer';
 import CertifiedMarquee from '@/src/components/CertifiedMarquee';
+import AIAgentsStudioSection from '@/src/components/AIAgentsStudioSection';
 import OutreachToolSection from '@/src/components/OutreachToolSection';
 import CaseStudyAnalyticsPanel from '@/src/components/CaseStudyAnalyticsPanel';
 import ScrollReveal from '@/src/components/ScrollReveal';
@@ -169,6 +170,9 @@ export default function Home() {
           </Link>
         </ScrollReveal>
       </section>
+
+      {/* Autonomous 9-Agent AI Operations & Media Studio Showcase */}
+      <AIAgentsStudioSection />
 
       {/* Custom Outreach, Exchange & Link Removal Protection Tool Showcase */}
       <OutreachToolSection />
