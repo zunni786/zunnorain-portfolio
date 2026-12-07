@@ -6,6 +6,7 @@ import Home from './pages/Home';
 export const routeLoaders = {
   '/about': () => import('./pages/About'),
   '/services': () => import('./pages/Services'),
+  '/ai-tools': () => import('./pages/AiTools'),
   '/case-studies': () => import('./pages/CaseStudies'),
   '/results': () => import('./pages/Results'),
   '/contact': () => import('./pages/Contact'),
@@ -14,6 +15,7 @@ export const routeLoaders = {
 
 const About = lazy(routeLoaders['/about']);
 const Services = lazy(routeLoaders['/services']);
+const AiTools = lazy(routeLoaders['/ai-tools']);
 const CaseStudies = lazy(routeLoaders['/case-studies']);
 const Results = lazy(routeLoaders['/results']);
 const Contact = lazy(routeLoaders['/contact']);
@@ -59,6 +61,7 @@ export default function App() {
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
             <Route path="/services" element={<Services />} />
+            <Route path="/ai-tools" element={<AiTools />} />
             <Route path="/case-studies" element={<CaseStudies />} />
             <Route path="/results" element={<Results />} />
             <Route path="/contact" element={<Contact />} />

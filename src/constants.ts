@@ -24,6 +24,7 @@ export const NAVIGATION = [
   { name: 'Home', path: '/' },
   { name: 'About', path: '/about' },
   { name: 'Services', path: '/services' },
+  { name: 'AI & Tools', path: '/ai-tools' },
   { name: 'Case Studies', path: '/case-studies' },
   { name: 'Results', path: '/results' },
   { name: 'Contact', path: '/contact' },
