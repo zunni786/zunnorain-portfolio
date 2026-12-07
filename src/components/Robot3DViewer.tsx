@@ -1,11 +1,44 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { Component, ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 import Spline from '@splinetool/react-spline';
 
 const SPLINE_SCENE_URL = 'https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode';
+const LOCAL_WASM_PATH = '/spline-wasm';
 
 interface SplineAppLike {
   play?: () => void;
   stop?: () => void;
+}
+
+interface ErrorBoundaryProps {
+  children: ReactNode;
+  onError?: () => void;
+}
+
+interface ErrorBoundaryState {
+  hasError: boolean;
+}
+
+/**
+ * Isolates async WASM / WebGL / scene load failures thrown by @splinetool/react-spline
+ * so the portfolio falls back to the clean vector robot silhouette without crashing.
+ */
+class SplineErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
+  state: ErrorBoundaryState = { hasError: false };
+
+  static getDerivedStateFromError(): ErrorBoundaryState {
+    return { hasError: true };
+  }
+
+  componentDidCatch() {
+    this.props.onError?.();
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return null;
+    }
+    return this.props.children;
+  }
 }
 
 interface Robot3DViewerProps {
@@ -14,13 +47,15 @@ interface Robot3DViewerProps {
 
 /**
  * Clean 3D Robot Viewer embedded directly on a pure white surface.
- * - Shows a crisp lightweight robot silhouette immediately at t=0ms (no blank void or spinning loader)
- * - Defers WebGL/WASM mount by 2 animation frames so Hero paint & page transition never hitch
- * - Automatically pauses Spline's render loop when scrolled off-screen to prevent scroll jitter
+ * - Shows a crisp lightweight robot silhouette immediately at t=0ms (zero blank void or spinner)
+ * - Serves Spline WASM files locally from /spline-wasm so external CDN timeouts cannot block load
+ * - Defers WebGL/WASM mount by 2 animation frames so Hero paint & page transition stay smooth
+ * - Pauses Spline's render loop off-screen via IntersectionObserver to prevent scroll jitter
  */
 export default function Robot3DViewer({ className = '' }: Robot3DViewerProps) {
   const [shouldMountSpline, setShouldMountSpline] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
+  const [splineFailed, setSplineFailed] = useState(false);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const splineAppRef = useRef<SplineAppLike | null>(null);
 
@@ -74,17 +109,22 @@ export default function Robot3DViewer({ className = '' }: Robot3DViewerProps) {
     }
   }, []);
 
+  const handleSplineError = useCallback(() => {
+    setSplineFailed(true);
+    setIsLoaded(false);
+  }, []);
+
   return (
     <div
       ref={containerRef}
       style={{ contain: 'layout style paint', touchAction: 'pan-y' }}
       className={`relative w-full h-[350px] sm:h-[490px] lg:h-[600px] select-none flex items-center justify-center bg-transparent overflow-visible ${className}`}
     >
-      {/* Instant zero-latency minimalist placeholder visible until WebGL canvas paints */}
+      {/* Instant zero-latency minimalist silhouette visible until WebGL canvas paints (or on fallback) */}
       <div
         aria-hidden="true"
         className={`pointer-events-none absolute inset-0 flex items-center justify-center transition-opacity duration-300 motion-reduce:transition-none ${
-          isLoaded ? 'opacity-0' : 'opacity-100'
+          isLoaded && !splineFailed ? 'opacity-0' : 'opacity-100'
         }`}
       >
         <svg
@@ -105,25 +145,30 @@ export default function Robot3DViewer({ className = '' }: Robot3DViewerProps) {
         </svg>
       </div>
 
-      <div
-        className={`w-full h-full relative z-10 transition-opacity duration-200 motion-reduce:transition-none ${
-          isLoaded ? 'opacity-100' : 'opacity-0'
-        }`}
-      >
-        {shouldMountSpline && (
-          <Spline
-            scene={SPLINE_SCENE_URL}
-            className="w-full h-full pointer-events-auto"
-            htmlContentMode="sandbox"
-            onLoad={handleLoad}
-          />
-        )}
-        {/* Soft bottom fade so the robot model blends seamlessly into white */}
+      {!splineFailed && (
         <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-12 sm:h-14 bg-gradient-to-t from-white via-white/80 to-transparent"
-        />
-      </div>
+          className={`w-full h-full relative z-10 transition-opacity duration-200 motion-reduce:transition-none ${
+            isLoaded ? 'opacity-100' : 'opacity-0'
+          }`}
+        >
+          {shouldMountSpline && (
+            <SplineErrorBoundary onError={handleSplineError}>
+              <Spline
+                scene={SPLINE_SCENE_URL}
+                wasmPath={LOCAL_WASM_PATH}
+                className="w-full h-full pointer-events-auto"
+                htmlContentMode="sandbox"
+                onLoad={handleLoad}
+              />
+            </SplineErrorBoundary>
+          )}
+          {/* Soft bottom fade so the robot model blends seamlessly into white */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-12 sm:h-14 bg-gradient-to-t from-white via-white/80 to-transparent"
+          />
+        </div>
+      )}
     </div>
   );
 }
