@@ -18,16 +18,16 @@ export default function About() {
                 {BRAND.title}
               </h1>
               <p className="max-w-xl text-sm sm:text-base md:text-lg text-slate-600 leading-relaxed">
-                I&apos;m {BRAND.name}, helping brands earn DR 90+ editorial placements, listicle mentions, and top organic rankings across Google Search, ChatGPT, Claude, Perplexity, and Grok.
+                I&apos;m {BRAND.name}, an Off-Page SEO &amp; Link Building Specialist with 2.5+ years of experience helping SaaS, AI, and B2B brands earn relevant editorial placements and stronger search visibility.
               </p>
               <p className="max-w-xl text-sm md:text-base text-slate-600 leading-relaxed">
-                Alongside white-hat off-page outreach and vibe-coded link tracking tools, I handle SEO content, keyword research, Core Web Vitals, and server log file analysis.
+                Alongside white-hat off-page outreach and vibe-coded link tracking tools, I handle SEO content, keyword research, Core Web Vitals, and server log file analysis, prioritizing traffic-verified sites over link volume.
               </p>
 
               <div className="flex flex-col sm:flex-row flex-wrap gap-3 pt-1">
                 <Link to="/contact" className="w-full sm:w-auto">
                   <Button size="lg" className="w-full sm:w-auto">
-                    Work With Me <ArrowRight className="ml-2 w-4 h-4" aria-hidden="true" />
+                    Let&apos;s Talk <ArrowRight className="ml-2 w-4 h-4" aria-hidden="true" />
                   </Button>
                 </Link>
                 <a href={`mailto:${BRAND.email}`} aria-label="Send email" className="w-full sm:w-auto">
@@ -39,8 +39,8 @@ export default function About() {
 
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 pt-2 sm:pt-4">
                 {[
-                  { label: 'Authority', value: 'DR 90+ Links', span: '' },
-                  { label: 'AI Search', value: 'AEO & GEO', span: '' },
+                  { label: 'Experience', value: '2.5+ Years SEO', span: '' },
+                  { label: 'Authority Tier', value: 'DR 60-90+ Links', span: '' },
                   { label: 'Method', value: '100% White-Hat', span: 'col-span-2 sm:col-span-1' },
                 ].map((item, i) => (
                   <ScrollReveal key={i} delay={i * 0.07} variant="scale" className={item.span}>

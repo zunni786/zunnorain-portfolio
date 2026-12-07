@@ -46,8 +46,8 @@
   --glass-shadow-hover: oklch(20.5% 0.032 262 / 0.12);
   --glass-highlight: oklch(100% 0 0);
 
-  --nav-bg-start: oklch(100% 0 0 / 0.94);
-  --nav-bg-end: oklch(100% 0 0 / 0.84);
+  --nav-bg-start: oklch(100% 0 0 / 0.97);
+  --nav-bg-end: oklch(98.5% 0.004 250 / 0.95);
   --nav-border: oklch(100% 0 0 / 0.95);
   --nav-shadow: oklch(20.5% 0.032 262 / 0.1);
   --nav-ring: oklch(20.5% 0.032 262 / 0.05);
@@ -275,7 +275,7 @@
   }
 
   .liquid-nav-pill {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.97) 0%, rgba(248, 250, 252, 0.95) 100%);
+    background: linear-gradient(180deg, var(--nav-bg-start) 0%, var(--nav-bg-end) 100%);
     border: 1px solid var(--nav-border);
     box-shadow:
       0 10px 28px -10px var(--nav-shadow),

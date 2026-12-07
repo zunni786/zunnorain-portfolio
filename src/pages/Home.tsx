@@ -58,7 +58,7 @@ export default function Home() {
                   SEO Specialist &amp; <span className="whitespace-nowrap">Off-Page</span> Expert
                 </h1>
                 <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-md">
-                  SEO content, keyword research, DR 90+ editorial placements, and AEO/GEO optimization built to rank across Google Search, ChatGPT, Claude, Perplexity, and Grok.
+                  I help SaaS, AI, and B2B brands grow organic traffic with relevant DR 60+ to 90+ editorial backlinks, 500+ quality placements across 2.5+ years, and AEO/GEO visibility.
                 </p>
               </div>
 
@@ -71,10 +71,15 @@ export default function Home() {
                 ))}
               </ul>
 
-              <div className="flex flex-wrap items-center gap-3 pt-1">
+              <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 pt-1">
                 <Link to="/contact" className="w-full sm:w-auto">
                   <Button size="md" className="w-full sm:w-auto">
-                    Book a Strategy Call <ArrowRight className="ml-2 w-4 h-4" aria-hidden="true" />
+                    Let&apos;s Talk <ArrowRight className="ml-2 w-4 h-4" aria-hidden="true" />
+                  </Button>
+                </Link>
+                <Link to="/case-studies" className="w-full sm:w-auto">
+                  <Button variant="outline" size="md" className="w-full sm:w-auto">
+                    View Case Studies
                   </Button>
                 </Link>
               </div>
@@ -333,6 +338,73 @@ export default function Home() {
         </ScrollReveal>
       </section>
 
+      {/* About Me Trust Section (Visible on Scroll Below Case Studies; Hero 3D Robot remains above) */}
+      <section className="container mx-auto px-4 sm:px-6 max-w-6xl">
+        <ScrollReveal variant="up">
+          <GlassCard hover={false} className="p-6 sm:p-8 md:p-10">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 items-center">
+              <div className="lg:col-span-5">
+                <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-50 max-w-sm mx-auto lg:max-w-none">
+                  <picture>
+                    <source srcSet="/profile.avif" type="image/avif" />
+                    <source srcSet="/profile.webp" type="image/webp" />
+                    <img
+                      src="/profile.png"
+                      alt="Portrait of Zunnorain Ali, Off-Page SEO & Link Building Specialist"
+                      width={600}
+                      height={600}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full aspect-square object-cover block"
+                    />
+                  </picture>
+                </div>
+              </div>
+
+              <div className="lg:col-span-7 space-y-4 sm:space-y-5">
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-950 tracking-tight">
+                  About Zunnorain Ali
+                </h2>
+                <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                  With <strong>2.5+ years of specialized off-page SEO experience</strong>, I help SaaS, AI tools, and B2B companies grow organic visibility through contextual editorial backlinks, partner collaborations, and answer-engine positioning.
+                </p>
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  I prioritize site relevance, real organic traffic, and durable publisher relationships over low-value link volume, backed by custom internal tracking tools so placed backlinks stay live and accountable.
+                </p>
+
+                <div className="grid grid-cols-3 gap-2.5 sm:gap-4 pt-2 border-t border-slate-100">
+                  <div>
+                    <div className="text-lg sm:text-2xl font-bold text-slate-950 tabular-nums">2.5+ Years</div>
+                    <div className="text-[11px] sm:text-xs text-slate-500 font-medium">Off-Page SEO Focus</div>
+                  </div>
+                  <div>
+                    <div className="text-lg sm:text-2xl font-bold text-slate-950 tabular-nums">500+</div>
+                    <div className="text-[11px] sm:text-xs text-slate-500 font-medium">Earned Placements</div>
+                  </div>
+                  <div>
+                    <div className="text-lg sm:text-2xl font-bold text-slate-950 tabular-nums">DR 60-90+</div>
+                    <div className="text-[11px] sm:text-xs text-slate-500 font-medium">Outreach Quality Tier</div>
+                  </div>
+                </div>
+
+                <div className="flex flex-col sm:flex-row flex-wrap gap-3 pt-1">
+                  <Link to="/about" className="w-full sm:w-auto">
+                    <Button size="md" className="w-full sm:w-auto">
+                      Full Background &amp; Certifications <ArrowRight className="ml-2 w-4 h-4" aria-hidden="true" />
+                    </Button>
+                  </Link>
+                  <a href={`mailto:${BRAND.email}`} className="w-full sm:w-auto">
+                    <Button variant="outline" size="md" className="w-full sm:w-auto">
+                      <Mail className="w-4 h-4 mr-2" aria-hidden="true" /> Send an Email
+                    </Button>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </GlassCard>
+        </ScrollReveal>
+      </section>
+
       {/* FAQ */}
       <section className="container mx-auto px-4 sm:px-6 max-w-3xl">
         <SectionHeading title="Common Questions" />
@@ -360,14 +432,14 @@ export default function Home() {
         <ScrollReveal variant="scale">
           <GlassCard hover={false} className="py-10 sm:py-14 px-5 sm:px-8 md:px-12 text-center space-y-4 sm:space-y-5">
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-950">
-              Ready to Scale On-Page, Technical &amp; Off-Page SEO?
+              Ready to Grow Organic Traffic &amp; Authority?
             </h2>
             <p className="text-slate-600 text-sm sm:text-base max-w-xl mx-auto">
-              Let&apos;s discuss DR 90+ placements, listicle collaborations, Core Web Vitals, and AEO/GEO growth across search and AI engines.
+              Let&apos;s discuss relevant editorial placements, linkable content collaborations, Core Web Vitals, and AEO/GEO visibility.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
               <Link to="/contact" className="w-full sm:w-auto">
-                <Button size="lg" className="w-full sm:w-auto">Book a Strategy Call</Button>
+                <Button size="lg" className="w-full sm:w-auto">Let&apos;s Talk</Button>
               </Link>
               <a href={`mailto:${BRAND.email}`} aria-label="Send an email" className="w-full sm:w-auto">
                 <Button variant="outline" size="lg" className="w-full sm:w-auto">

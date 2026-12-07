@@ -121,7 +121,13 @@ export default function Footer() {
         </div>
 
         <ScrollReveal variant="fade" className="border-t border-slate-200 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-500">
-          <p>© {new Date().getFullYear()} {BRAND.name}</p>
+          <div className="flex flex-wrap items-center gap-3">
+            <p>© {new Date().getFullYear()} {BRAND.name}</p>
+            <span aria-hidden="true" className="text-slate-300">|</span>
+            <Link to="/privacy-policy" className="hover:text-slate-950 transition-colors">
+              Privacy Policy
+            </Link>
+          </div>
           <p>{BRAND.location}</p>
         </ScrollReveal>
       </div>

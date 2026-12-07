@@ -17,7 +17,7 @@ export const BRAND = {
   linkedin: 'https://www.linkedin.com/in/zunnorain-ali/',
   location: 'Pakistan (Serving Global Clients)',
   tagline:
-    'SEO content, keyword research, DR 90+ editorial placements, AEO/GEO for ChatGPT, Claude, Perplexity & Grok, and Core Web Vitals optimization.',
+    'I help SaaS, AI, and B2B brands grow organic traffic with relevant DR 60+ to 90+ backlinks, AEO/GEO visibility, and technical SEO backed by 2.5+ years of execution.',
 };
 
 export const NAVIGATION = [
@@ -32,27 +32,27 @@ export const NAVIGATION = [
 export const SERVICES = [
   {
     id: 'seo-outreach',
-    title: 'DR 90+ Outreach & Collaborations',
+    title: 'Link Building & Editorial Outreach',
     description:
-      'White-hat manual outreach for DR 90+ editorial placements, top-tier listicle articles, link exchanges, and free content collaborations.',
+      'I research relevant, traffic-verified publications in your niche and earn contextual one-way placements to build lasting domain authority, prioritizing site quality over inflated link volume.',
     icon: LinkIcon,
     features: [
-      'DR 90+ editorial placements',
-      'Top-tier listicle articles',
+      'Monthly backlink delivery',
+      'DR 60-90+ relevant outreach',
+      'Top-tier listicle mentions',
       'Free content collaborations',
-      '100% white-hat execution',
     ],
   },
   {
     id: 'aeo-geo-llm',
     title: 'AEO, GEO & LLM Rankings',
     description:
-      'Answer-based semantic SEO content engineered to get brands cited and ranked inside ChatGPT, Claude, Perplexity, Grok, and AI Overviews.',
+      'Structured comparison content and authoritative third-party mentions so AI answer engines recommend your brand accurately in commercial queries.',
     icon: Sparkles,
     features: [
-      'ChatGPT, Claude & Perplexity citations',
-      'Grok & AI Overview visibility',
-      'Top-tier comparison listicles',
+      'ChatGPT & Claude brand citations',
+      'Perplexity & Grok visibility',
+      'Linkable comparison assets',
       'Answer-based semantic briefs',
     ],
   },
@@ -60,12 +60,12 @@ export const SERVICES = [
     id: 'seo-content-keywords',
     title: 'SEO Content & Keyword Research',
     description:
-      'Full-funnel keyword research, competitor analysis, and topical keyword clusters built to capture commercial and informational search intent.',
+      'Full-funnel keyword clustering and competitor gap analysis built so new articles and landing pages capture high-intent commercial traffic without cannibalization.',
     icon: Search,
     features: [
-      'Keyword topical clusters',
+      'Linkable assets created',
       'Competitor gap analysis',
-      'High-intent BOFU/MOFU mapping',
+      'BOFU/MOFU keyword mapping',
       'Internal link architecture',
     ],
   },
@@ -73,24 +73,24 @@ export const SERVICES = [
     id: 'vibe-coded-tools',
     title: 'Outreach & Link Protection Tools',
     description:
-      'Custom-built outreach and off-page tools to organize manual campaigns, manage link exchanges, track live placements, and catch link removals.',
+      'Custom in-house software to organize manual outreach, coordinate two-way/three-way exchanges, verify live URLs, and protect earned links from silent removal.',
     icon: Cpu,
     features: [
       'Outreach & follow-up queues',
-      'Link exchange CRM workflows',
-      'Live placement status tracking',
-      'Link removal & attribute checks',
+      'Link exchange partner tracking',
+      'Live placement audit logs',
+      'Link removal & rel checks',
     ],
   },
   {
     id: 'technical-cwv',
     title: 'Technical SEO, CWV & Log Analysis',
     description:
-      'Development-side collaboration to improve Core Web Vitals, resolve crawl traps via server log file analysis, and ship clean schema.',
+      'Development-ready audits improving Core Web Vitals, crawl efficiency via server log analysis, and structured schema so search engines index priority pages cleanly.',
     icon: Gauge,
     features: [
       'Core Web Vitals tuning',
-      'Log file analysis',
+      'Server log file analysis',
       'Dev-side SEO fixes',
       'Schema & indexation audits',
     ],
@@ -99,7 +99,7 @@ export const SERVICES = [
     id: 'content-automation',
     title: 'Content Publication & Automation',
     description:
-      'Scalable content publication pipelines combining writer editorial QA, automation workflows, and structured CMS publishing.',
+      'Repeatable editorial and CMS publishing workflows that keep writer QA tight and maintain consistent monthly publishing velocity.',
     icon: FileText,
     features: [
       'Automated publishing flows',
@@ -110,14 +110,14 @@ export const SERVICES = [
   },
   {
     id: 'guest-posting',
-    title: 'Guest Posting & Link Audits',
+    title: 'Guest Posts, Niche Edits & Audits',
     description:
-      'Strategic niche guest contributions, link gap reverse-engineering, and natural anchor profile balancing across SaaS and B2B.',
+      'Relevant contextual guest posts, competitor backlink reverse-engineering, and natural anchor ratio planning so link velocity grows safely.',
     icon: Target,
     features: [
       'Competitor backlink audits',
-      'Topical guest contributions',
-      'Authority benchmarking',
+      'Niche contextual guest posts',
+      'Spam & toxicity filtering',
       'Natural anchor ratios',
     ],
   },
@@ -125,7 +125,7 @@ export const SERVICES = [
     id: 'content-optimization',
     title: 'Content Refresh & Semantic Upgrades',
     description:
-      'Upgrading existing articles and landing pages with entity-rich headings, FAQ answers, and structured comparison blocks.',
+      'Updating underperforming articles and commercial pages with entity-rich headings, FAQ blocks, and clear CTR framing to recover lost rankings.',
     icon: PenTool,
     features: [
       'SERP decay recovery',

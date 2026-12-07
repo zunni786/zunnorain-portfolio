@@ -9,6 +9,7 @@ export const routeLoaders = {
   '/case-studies': () => import('./pages/CaseStudies'),
   '/results': () => import('./pages/Results'),
   '/contact': () => import('./pages/Contact'),
+  '/privacy-policy': () => import('./pages/PrivacyPolicy'),
 };
 
 const About = lazy(routeLoaders['/about']);
@@ -16,6 +17,7 @@ const Services = lazy(routeLoaders['/services']);
 const CaseStudies = lazy(routeLoaders['/case-studies']);
 const Results = lazy(routeLoaders['/results']);
 const Contact = lazy(routeLoaders['/contact']);
+const PrivacyPolicy = lazy(routeLoaders['/privacy-policy']);
 
 export function prefetchRoute(path: string) {
   const loader = routeLoaders[path as keyof typeof routeLoaders];
@@ -60,6 +62,7 @@ export default function App() {
             <Route path="/case-studies" element={<CaseStudies />} />
             <Route path="/results" element={<Results />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/privacy-policy" element={<PrivacyPolicy />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </Suspense>
