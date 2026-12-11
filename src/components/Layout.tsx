@@ -17,7 +17,7 @@ export default function Layout({ children }: LayoutProps) {
   return (
     <div className="relative min-h-screen flex flex-col bg-white text-slate-900 overflow-x-clip">
       <Navbar />
-      <main className="flex-grow pt-20 sm:pt-24 lg:pt-28 bg-white">
+      <main className="flex-grow pt-16 sm:pt-20 lg:pt-24 bg-white">
         <div key={pathname} className="page-bounce-enter">
           {children}
         </div>
